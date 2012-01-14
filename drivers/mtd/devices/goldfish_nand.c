@@ -29,6 +29,7 @@
 struct goldfish_nand {
 	spinlock_t              lock;
 	unsigned char __iomem  *base;
+	struct batch_data       *batch_data;
 	size_t                  mtd_count;
 	struct mtd_info         mtd[0];
 };
@@ -37,18 +38,49 @@ static uint32_t goldfish_nand_cmd(struct mtd_info *mtd, enum nand_cmd cmd,
                               uint64_t addr, uint32_t len, void *ptr)
 {
 	struct goldfish_nand *nand = mtd->priv;
+	struct batch_data *bd = nand->batch_data;
 	uint32_t rv;
+	uint8_t batch = 0;
 	unsigned long irq_flags;
 	unsigned char __iomem  *base = nand->base;
 
 	spin_lock_irqsave(&nand->lock, irq_flags);
-	writel(mtd - nand->mtd, base + NAND_DEV);
-	writel((uint32_t)(addr >> 32), base + NAND_ADDR_HIGH);
-	writel((uint32_t)addr, base + NAND_ADDR_LOW);
-	writel(len, base + NAND_TRANSFER_SIZE);
-	writel((unsigned long)ptr, base + NAND_DATA);
-	writel(cmd, base + NAND_COMMAND);
-	rv = readl(base + NAND_RESULT);
+	if (bd) {
+		switch(cmd) {
+		case NAND_CMD_ERASE:
+			cmd = NAND_CMD_ERASE_BATCH;
+			batch = 1;
+		        break;
+		case NAND_CMD_READ:
+			cmd = NAND_CMD_READ_BATCH;
+			batch = 1;
+			break;
+		case NAND_CMD_WRITE:
+			cmd = NAND_CMD_WRITE_BATCH;
+			batch = 1;
+			break;
+		default:
+			break;
+		}
+	}
+
+	if (!batch) {
+		writel(mtd - nand->mtd, base + NAND_DEV);
+		writel((uint32_t)(addr >> 32), base + NAND_ADDR_HIGH);
+		writel((uint32_t)addr, base + NAND_ADDR_LOW);
+		writel(len, base + NAND_TRANSFER_SIZE);
+        writel((unsigned long)ptr, base + NAND_DATA);
+        writel(cmd, base + NAND_COMMAND);
+        rv = readl(base + NAND_RESULT);
+	} else {
+		bd->dev = mtd - nand->mtd;
+		bd->addr_high = (uint32_t)(addr >> 32);
+		bd->addr_low = (uint32_t)addr;
+		bd->transfer_size = len;
+		bd->data = (uint32_t)ptr;
+		writel(cmd, base + NAND_COMMAND);
+		rv = bd->result;
+	}
 	spin_unlock_irqrestore(&nand->lock, irq_flags);
 	return rv;
 }
@@ -294,6 +326,20 @@ static int goldfish_nand_init_device(struct goldfish_nand *nand, int id)
 	if(flags & NAND_DEV_FLAG_READ_ONLY)
 		mtd->flags &= ~MTD_WRITEABLE;
 
+	if(flags & NAND_DEV_FLAG_BATCH_CAP) {
+		uint64_t paddr;
+		nand->batch_data = kmalloc(sizeof(struct batch_data), GFP_KERNEL);
+		if (!nand->batch_data) {
+			kfree(mtd->name);
+			mtd->name = NULL;
+			return -ENOMEM;
+		}
+		paddr = __pa(nand->batch_data);
+		writel((uint32_t)(paddr >> 32), base + NAND_BATCH_ADDR_HIGH);
+		writel((uint32_t)paddr, base + NAND_BATCH_ADDR_LOW);
+	} else
+		nand->batch_data = NULL;
+
 	mtd->owner = THIS_MODULE;
 	mtd->erase = goldfish_nand_erase;
 	mtd->read = goldfish_nand_read;
@@ -388,6 +434,8 @@ static int goldfish_nand_remove(struct platform_device *pdev)
 			del_mtd_device(&nand->mtd[i]);
 			kfree(nand->mtd[i].name);
 		}
+		if (nand->batch_data)
+			kfree(nand->batch_data);
 	}
 	iounmap(nand->base);
 	kfree(nand);
