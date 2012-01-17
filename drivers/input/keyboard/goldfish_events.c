@@ -33,6 +33,7 @@ enum {
 	PAGE_NAME       = 0x00000,
 	PAGE_EVBITS     = 0x10000,
 	PAGE_ABSDATA    = 0x20000 | EV_ABS,
+	PAGE_STATUS     = 0x40000,
 };
 
 struct event_dev {
@@ -41,6 +42,11 @@ struct event_dev {
     void __iomem *addr;
     char name[0];
 };
+
+/*Check QEMU goldfish_events_device.c for definition */
+#define REG_STATUS_INITIATING   (0x4)
+#define REG_STATUS_INITIATED    (0x8)
+
 
 static irqreturn_t events_interrupt(int irq, void *dev_id)
 {
@@ -74,6 +80,15 @@ static void events_import_bits(struct event_dev *edev, unsigned long bits[], uns
 	}
 }
 
+static void events_update_status(void __iomem *addr, int val)
+{
+    uint32_t status;
+
+    __raw_writel(PAGE_STATUS, addr + REG_SET_PAGE);
+    __raw_writel(status, addr + REG_DATA);
+
+}
+
 static int events_probe(struct platform_device *pdev)
 {
     struct input_dev *input_dev;
@@ -99,6 +114,8 @@ static int events_probe(struct platform_device *pdev)
 
     if(!addr) goto fail;
     if(irq < 0) goto fail;
+
+    events_update_status(addr, REG_STATUS_INITIATING);
 
     __raw_writel(PAGE_NAME, addr + REG_SET_PAGE);
     keymapnamelen = __raw_readl(addr + REG_LEN);
@@ -154,6 +171,7 @@ static int events_probe(struct platform_device *pdev)
         kfree(edev);
         return -EINVAL;
     }
+    events_update_status(addr, REG_STATUS_INITIATED);
 
     return 0;
 
