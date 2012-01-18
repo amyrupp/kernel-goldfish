@@ -13,7 +13,9 @@
  *
  */
 
+#ifdef __arm__
 #include <asm/mach/time.h>
+#endif
 #include <linux/android_alarm.h>
 #include <linux/device.h>
 #include <linux/miscdevice.h>
@@ -354,7 +356,11 @@ int alarm_suspend(struct platform_device *pdev, pm_message_t state)
 		rtc_current_timespec.tv_nsec = 0;
 		rtc_tm_to_time(&rtc_current_rtc_time,
 			       &rtc_current_timespec.tv_sec);
+		#ifndef __i386__
 		save_time_delta(&rtc_delta, &rtc_current_timespec);
+		#else
+		set_normalized_timespec(&rtc_delta, xtime.tv_sec - rtc_current_timespec.tv_sec, xtime.tv_nsec - rtc_current_timespec.tv_nsec);
+		#endif
 		set_normalized_timespec(&elapsed_realtime_alarm_time,
 			alarm_time[ANDROID_ALARM_ELAPSED_REALTIME_WAKEUP]
 			.tv_sec + elapsed_rtc_delta.tv_sec,
