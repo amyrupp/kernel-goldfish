@@ -1582,6 +1582,25 @@ static void setup_IO_APIC_irq(int apic, int pin, unsigned int irq, struct irq_de
 	if (irq < NR_IRQS_LEGACY)
 		disable_8259A_irq(irq);
 
+    /*
+     * In Goldfish emulator platform, the goldfish event device
+     * can inject an interrupt in the goldfish event driver's events_probe()
+     * before the goldfish driver have setup the irq handler. And also
+     * current QEMU goldfish event device model can't handle lost interrupt
+     * situation. If interrupt is lost, no interrupt anymore, no event added
+     * to the event queue.
+     * That means we have to mask the interrupt during the booting, otherwise,
+     * the interrupt will be injected right before goldfish event driver
+     * request_irq, and cause the interrupt lost.
+     * Mask the interrupt during booting should be ok because kernel will
+     * unmask the interrupt when the IRQ is enabled (i.e. when goldfish event
+     * driver or other goldfish event driver do request_irq()).
+     * With this changes, the IOAPIC goldfish kernel will work with old emultor
+     * only if the IRQ number < 16
+     */
+#ifdef CONFIG_ARCH_GOLDFISH
+    entry.mask = 1;
+#endif
 	ioapic_write_entry(apic, pin, entry);
 }
 
