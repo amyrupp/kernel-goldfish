@@ -28,26 +28,55 @@
 struct goldfish_nand {
 	spinlock_t              lock;
 	unsigned char __iomem  *base;
+	struct cmd_params       *cmd_params;
 	size_t                  mtd_count;
 	struct mtd_info         mtd[0];
 };
 
 static uint32_t goldfish_nand_cmd(struct mtd_info *mtd, enum nand_cmd cmd,
-                              uint64_t addr, uint32_t len, void *ptr)
+				  uint64_t addr, uint32_t len, void *ptr)
 {
 	struct goldfish_nand *nand = mtd->priv;
+	struct cmd_params *params = nand->cmd_params;
+	int cmd_has_params = 0;
 	uint32_t rv;
 	unsigned long irq_flags;
 	unsigned char __iomem  *base = nand->base;
 
+	if (params != NULL) {
+		switch (cmd) {
+		case NAND_CMD_ERASE:
+			cmd = NAND_CMD_ERASE_WITH_PARAMS;
+			cmd_has_params = 1;
+			break;
+		case NAND_CMD_READ:
+			cmd = NAND_CMD_READ_WITH_PARAMS;
+			cmd_has_params = 1;
+			break;
+		case NAND_CMD_WRITE:
+			cmd = NAND_CMD_WRITE_WITH_PARAMS;
+			cmd_has_params = 1;
+			break;
+		}
+	}
 	spin_lock_irqsave(&nand->lock, irq_flags);
-	writel(mtd - nand->mtd, base + NAND_DEV);
-	writel((uint32_t)(addr >> 32), base + NAND_ADDR_HIGH);
-	writel((uint32_t)addr, base + NAND_ADDR_LOW);
-	writel(len, base + NAND_TRANSFER_SIZE);
-	writel((unsigned long)ptr, base + NAND_DATA);
-	writel(cmd, base + NAND_COMMAND);
-	rv = readl(base + NAND_RESULT);
+	if (cmd_has_params) {
+		params->dev = mtd - nand->mtd;
+		params->addr_high = (uint32_t)(addr >> 32);
+		params->addr_low = (uint32_t)addr;
+		params->transfer_size = len;
+		params->data = (uint32_t)ptr;
+		writel(cmd, base + NAND_COMMAND);
+		rv = params->result;
+	} else {
+		writel(mtd - nand->mtd, base + NAND_DEV);
+		writel((uint32_t)(addr >> 32), base + NAND_ADDR_HIGH);
+		writel((uint32_t)addr, base + NAND_ADDR_LOW);
+		writel(len, base + NAND_TRANSFER_SIZE);
+		writel((unsigned long)ptr, base + NAND_DATA);
+		writel(cmd, base + NAND_COMMAND);
+		rv = readl(base + NAND_RESULT);
+	}
 	spin_unlock_irqrestore(&nand->lock, irq_flags);
 	return rv;
 }
@@ -61,15 +90,15 @@ static int goldfish_nand_erase(struct mtd_info *mtd, struct erase_info *instr)
 	if (ofs + len > mtd->size)
 		goto invalid_arg;
 	rem = do_div(ofs, mtd->writesize);
-	if(rem)
+	if (rem)
 		goto invalid_arg;
 	ofs *= (mtd->writesize + mtd->oobsize);
 	
-	if(len % mtd->writesize)
+	if (len % mtd->writesize)
 		goto invalid_arg;
 	len = len / mtd->writesize * (mtd->writesize + mtd->oobsize);
 
-	if(goldfish_nand_cmd(mtd, NAND_CMD_ERASE, ofs, len, NULL) != len) {
+	if (goldfish_nand_cmd(mtd, NAND_CMD_ERASE, ofs, len, NULL) != len) {
 		printk("goldfish_nand_erase: erase failed, start %llx, len %x, dev_size "
 		       "%llx, erase_size %x\n", ofs, len, mtd->size, mtd->erasesize);
 		return -EIO;
@@ -87,29 +116,29 @@ invalid_arg:
 }
 
 static int goldfish_nand_read_oob(struct mtd_info *mtd, loff_t ofs,
-                              struct mtd_oob_ops *ops)
+				  struct mtd_oob_ops *ops)
 {
 	uint32_t rem;
 
-	if(ofs + ops->len > mtd->size)
+	if (ofs + ops->len > mtd->size)
 		goto invalid_arg;
-	if(ops->datbuf && ops->len && ops->len != mtd->writesize)
+	if (ops->datbuf && ops->len && ops->len != mtd->writesize)
 		goto invalid_arg;
-	if(ops->ooblen + ops->ooboffs > mtd->oobsize)
+	if (ops->ooblen + ops->ooboffs > mtd->oobsize)
 		goto invalid_arg;
 
 	rem = do_div(ofs, mtd->writesize);
-	if(rem)
+	if (rem)
 		goto invalid_arg;
 	ofs *= (mtd->writesize + mtd->oobsize);
 
-	if(ops->datbuf)
+	if (ops->datbuf)
 		ops->retlen = goldfish_nand_cmd(mtd, NAND_CMD_READ, ofs,
-		                            ops->len, ops->datbuf);
+						ops->len, ops->datbuf);
 	ofs += mtd->writesize + ops->ooboffs;
-	if(ops->oobbuf)
+	if (ops->oobbuf)
 		ops->oobretlen = goldfish_nand_cmd(mtd, NAND_CMD_READ, ofs,
-		                               ops->ooblen, ops->oobbuf);
+						   ops->ooblen, ops->oobbuf);
 	return 0;
 
 invalid_arg:
@@ -120,29 +149,29 @@ invalid_arg:
 }
 
 static int goldfish_nand_write_oob(struct mtd_info *mtd, loff_t ofs,
-                               struct mtd_oob_ops *ops)
+				   struct mtd_oob_ops *ops)
 {
 	uint32_t rem;
 
-	if(ofs + ops->len > mtd->size)
+	if (ofs + ops->len > mtd->size)
 		goto invalid_arg;
-	if(ops->len && ops->len != mtd->writesize)
+	if (ops->len && ops->len != mtd->writesize)
 		goto invalid_arg;
-	if(ops->ooblen + ops->ooboffs > mtd->oobsize)
+	if (ops->ooblen + ops->ooboffs > mtd->oobsize)
 		goto invalid_arg;
 	
 	rem = do_div(ofs, mtd->writesize);
-	if(rem)
+	if (rem)
 		goto invalid_arg;
 	ofs *= (mtd->writesize + mtd->oobsize);
 
-	if(ops->datbuf)
+	if (ops->datbuf)
 		ops->retlen = goldfish_nand_cmd(mtd, NAND_CMD_WRITE, ofs,
-		                            ops->len, ops->datbuf);
+						ops->len, ops->datbuf);
 	ofs += mtd->writesize + ops->ooboffs;
-	if(ops->oobbuf)
+	if (ops->oobbuf)
 		ops->oobretlen = goldfish_nand_cmd(mtd, NAND_CMD_WRITE, ofs,
-		                               ops->ooblen, ops->oobbuf);
+						   ops->ooblen, ops->oobbuf);
 	return 0;
 
 invalid_arg:
@@ -153,17 +182,17 @@ invalid_arg:
 }
 
 static int goldfish_nand_read(struct mtd_info *mtd, loff_t from, size_t len,
-                          size_t *retlen, u_char *buf)
+			      size_t *retlen, u_char *buf)
 {
 	uint32_t rem;
 
-	if(from + len > mtd->size)
+	if (from + len > mtd->size)
 		goto invalid_arg;
-	if(len != mtd->writesize)
+	if (len != mtd->writesize)
 		goto invalid_arg;
 
 	rem = do_div(from, mtd->writesize);
-	if(rem)
+	if (rem)
 		goto invalid_arg;
 	from *= (mtd->writesize + mtd->oobsize);
 
@@ -177,17 +206,17 @@ invalid_arg:
 }
 
 static int goldfish_nand_write(struct mtd_info *mtd, loff_t to, size_t len,
-                           size_t *retlen, const u_char *buf)
+			       size_t *retlen, const u_char *buf)
 {
 	uint32_t rem;
 
-	if(to + len > mtd->size)
+	if (to + len > mtd->size)
 		goto invalid_arg;
-	if(len != mtd->writesize)
+	if (len != mtd->writesize)
 		goto invalid_arg;
 
 	rem = do_div(to, mtd->writesize);
-	if(rem)
+	if (rem)
 		goto invalid_arg;
 	to *= (mtd->writesize + mtd->oobsize);
 
@@ -204,11 +233,11 @@ static int goldfish_nand_block_isbad(struct mtd_info *mtd, loff_t ofs)
 {
 	uint32_t rem;
 
-	if(ofs >= mtd->size)
+	if (ofs >= mtd->size)
 		goto invalid_arg;
 
 	rem = do_div(ofs, mtd->erasesize);
-	if(rem)
+	if (rem)
 		goto invalid_arg;
 	ofs *= mtd->erasesize / mtd->writesize;
 	ofs *= (mtd->writesize + mtd->oobsize);
@@ -225,16 +254,16 @@ static int goldfish_nand_block_markbad(struct mtd_info *mtd, loff_t ofs)
 {
 	uint32_t rem;
 
-	if(ofs >= mtd->size)
+	if (ofs >= mtd->size)
 		goto invalid_arg;
 
 	rem = do_div(ofs, mtd->erasesize);
-	if(rem)
+	if (rem)
 		goto invalid_arg;
 	ofs *= mtd->erasesize / mtd->writesize;
 	ofs *= (mtd->writesize + mtd->oobsize);
 
-	if(goldfish_nand_cmd(mtd, NAND_CMD_BLOCK_BAD_SET, ofs, 0, NULL) != 1)
+	if (goldfish_nand_cmd(mtd, NAND_CMD_BLOCK_BAD_SET, ofs, 0, NULL) != 1)
 		return -EIO;
 	return 0;
 
@@ -242,6 +271,21 @@ invalid_arg:
 	printk("goldfish_nand_block_markbad: invalid arg, ofs %llx, dev_size %llx, "
 	       "write_size %x\n", ofs, mtd->size, mtd->writesize);
 	return -EINVAL;
+}
+
+static int nand_setup_cmd_params(struct goldfish_nand *nand)
+{
+	uint64_t paddr;
+	unsigned char __iomem  *base = nand->base;
+
+	nand->cmd_params = kmalloc(sizeof(struct cmd_params), GFP_KERNEL);
+	if (!nand->cmd_params)
+		return -1;
+
+	paddr = __pa(nand->cmd_params);
+	writel((uint32_t)(paddr >> 32), base + NAND_CMD_PARAMS_ADDR_HIGH);
+	writel((uint32_t)paddr, base + NAND_CMD_PARAMS_ADDR_LOW);
+	return 0;
 }
 
 static int goldfish_nand_init_device(struct goldfish_nand *nand, int id)
@@ -264,7 +308,7 @@ static int goldfish_nand_init_device(struct goldfish_nand *nand, int id)
 	mtd->oobsize = readl(base + NAND_DEV_EXTRA_SIZE);
 	mtd->oobavail = mtd->oobsize;
 	mtd->erasesize = readl(base + NAND_DEV_ERASE_SIZE) /
-	                 (mtd->writesize + mtd->oobsize) * mtd->writesize;
+			 (mtd->writesize + mtd->oobsize) * mtd->writesize;
 	do_div(mtd->size, mtd->writesize + mtd->oobsize);
 	mtd->size *= mtd->writesize;
 	printk("goldfish nand dev%d: size %llx, page %d, extra %d, erase %d\n",
@@ -274,11 +318,11 @@ static int goldfish_nand_init_device(struct goldfish_nand *nand, int id)
 	mtd->priv = nand;
 
 	mtd->name = name = kmalloc(name_len + 1, GFP_KERNEL);
-	if(name == NULL)
+	if (name == NULL)
 		return -ENOMEM;
 
 	result = goldfish_nand_cmd(mtd, NAND_CMD_GET_DEV_NAME, 0, name_len, name);
-	if(result != name_len) {
+	if (result != name_len) {
 		kfree(mtd->name);
 		mtd->name = NULL;
 		printk("goldfish_nand_init_device failed to get dev name %d != %d\n",
@@ -290,8 +334,10 @@ static int goldfish_nand_init_device(struct goldfish_nand *nand, int id)
 	/* Setup the MTD structure */
 	mtd->type = MTD_NANDFLASH;
 	mtd->flags = MTD_CAP_NANDFLASH;
-	if(flags & NAND_DEV_FLAG_READ_ONLY)
+	if (flags & NAND_DEV_FLAG_READ_ONLY)
 		mtd->flags &= ~MTD_WRITEABLE;
+	if (flags & NAND_DEV_FLAG_CMD_PARAMS_CAP)
+	    nand_setup_cmd_params(nand);
 
 	mtd->owner = THIS_MODULE;
 	mtd->_erase = goldfish_nand_erase;
@@ -323,31 +369,31 @@ static int goldfish_nand_probe(struct platform_device *pdev)
 	unsigned char __iomem  *base;
 
 	r = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	if(r == NULL) {
+	if (r == NULL) {
 		err = -ENODEV;
 		goto err_no_io_base;
 	}
 
 	base = ioremap(r->start, PAGE_SIZE);
-	if(base == NULL) {
+	if (base == NULL) {
 		err = -ENOMEM;
 		goto err_ioremap;
 	}
 	version = readl(base + NAND_VERSION);
-	if(version != NAND_VERSION_CURRENT) {
+	if (version != NAND_VERSION_CURRENT) {
 		printk("goldfish_nand_init: version mismatch, got %d, expected %d\n",
 		       version, NAND_VERSION_CURRENT);
 		err = -ENODEV;
 		goto err_no_dev;
 	}
 	num_dev = readl(base + NAND_NUM_DEV);
-	if(num_dev == 0) {
+	if (num_dev == 0) {
 		err = -ENODEV;
 		goto err_no_dev;
 	}
 
 	nand = kzalloc(sizeof(*nand) + sizeof(struct mtd_info) * num_dev, GFP_KERNEL);
-	if(nand == NULL) {
+	if (nand == NULL) {
 		err = -ENOMEM;
 		goto err_nand_alloc_failed;
 	}
@@ -357,12 +403,12 @@ static int goldfish_nand_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, nand);
 
 	num_dev_working = 0;
-	for(i = 0; i < num_dev; i++) {
+	for (i = 0; i < num_dev; i++) {
 		err = goldfish_nand_init_device(nand, i);
-		if(err == 0)
+		if (err == 0)
 			num_dev_working++;
 	}
-	if(num_dev_working == 0) {
+	if (num_dev_working == 0) {
 		err = -ENODEV;
 		goto err_no_working_dev;
 	}
@@ -382,12 +428,14 @@ static int goldfish_nand_remove(struct platform_device *pdev)
 {
 	struct goldfish_nand *nand = platform_get_drvdata(pdev);
 	int i;
-	for(i = 0; i < nand->mtd_count; i++) {
-		if(nand->mtd[i].name) {
+	for (i = 0; i < nand->mtd_count; i++) {
+		if (nand->mtd[i].name) {
 			mtd_device_unregister(&nand->mtd[i]);
 			kfree(nand->mtd[i].name);
 		}
 	}
+	if (nand->cmd_params)
+	    kfree(nand->cmd_params);
 	iounmap(nand->base);
 	kfree(nand);
 	return 0;
