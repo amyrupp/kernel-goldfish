@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAGT3///yU\u003d",
+        "filename": "drivers/input/serio/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003360
+      },
+      "writtenOn": "2012-06-06T05:50:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure that this is the best way to condition this.\n\nI think that it is \u0027selected\u0027 somewhere for some x86 devices... it would be better to fix that selection clause than to completely disable it with the depends clause.",
+      "revId": "eb9b4f0fa0854f50ef985942ca303b46d0f85a9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
