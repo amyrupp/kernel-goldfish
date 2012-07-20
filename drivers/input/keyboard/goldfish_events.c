@@ -20,6 +20,7 @@
 #include <linux/input.h>
 #include <linux/kernel.h>
 #include <linux/platform_device.h>
+#include <linux/slab.h>
 
 #include <asm/irq.h>
 #include <asm/io.h>
@@ -85,7 +86,7 @@ static int events_probe(struct platform_device *pdev)
     int irq;
     void __iomem *addr;
     int ret;
-    
+
     printk("*** events probe ***\n");
 
     input_dev = input_allocate_device();
@@ -109,7 +110,7 @@ static int events_probe(struct platform_device *pdev)
     edev->input = input_dev;
     edev->addr = addr;
     edev->irq = irq;
-    
+
     for (i = 0; i < keymapnamelen; i++) {
         edev->name[i] = __raw_readb(edev->addr + REG_DATA + i);
     }
@@ -130,7 +131,7 @@ static int events_probe(struct platform_device *pdev)
     if (count > ABS_MAX)
         count = ABS_MAX;
     for(i = 0; i < count; i++) {
-        int val[4]; 
+        int val[4];
         int j;
         if (!test_bit(i, input_dev->absbit))
             continue;
@@ -138,12 +139,12 @@ static int events_probe(struct platform_device *pdev)
             val[j] = __raw_readl(edev->addr + REG_DATA + (i * ARRAY_SIZE(val) + j) * 4);
         input_set_abs_params(input_dev, i, val[0], val[1], val[2], val[3]);
     }
-    
+
     platform_set_drvdata(pdev, edev);
 
     input_dev->name = edev->name;
     input_set_drvdata(input_dev, edev);
-    
+
     ret = input_register_device(input_dev);
     if (ret)
         goto fail;
@@ -160,7 +161,7 @@ static int events_probe(struct platform_device *pdev)
 fail:
     kfree(edev);
     input_free_device(input_dev);
-    
+
     return -EINVAL;
 }
 
