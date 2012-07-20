@@ -19,6 +19,7 @@
 #include <linux/interrupt.h>
 #include <linux/irq.h>
 #include <linux/platform_device.h>
+#include <linux/slab.h>
 
 #include <asm/io.h>
 #include <asm/mach-goldfish/irqs.h>
@@ -82,7 +83,7 @@ static void goldfish_pdev_remove(void)
 {
 	struct pdev_bus_dev *pos, *n;
 	uint32_t base;
-	
+
 	base = readl(pdev_bus_base + PDEV_BUS_IO_BASE);
 
 	list_for_each_entry_safe(pos, n, &pdev_bus_new_devices, list) {
@@ -144,7 +145,7 @@ static int goldfish_new_pdev(void)
 	printk("goldfish_new_pdev %s at %x irq %d\n", name, base, irq);
 	list_add_tail(&dev->list, &pdev_bus_new_devices);
 	schedule_work(&pdev_bus_worker);
-	
+
 	return 0;
 }
 
@@ -230,7 +231,7 @@ static struct resource goldfish_pdev_bus_resources[] = {
 		.start	= IRQ_PDEV_BUS,
 		.end	= IRQ_PDEV_BUS,
 		.flags	= IORESOURCE_IRQ,
-	} 
+	}
 };
 
 struct platform_device goldfish_pdev_bus_device = {

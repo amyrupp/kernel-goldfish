@@ -17,6 +17,8 @@
 #include <linux/miscdevice.h>
 #include <linux/fs.h>
 #include <linux/platform_device.h>
+#include <linux/sched.h>
+#include <linux/slab.h>
 
 #include <linux/types.h>
 #include <linux/pci.h>
@@ -35,11 +37,11 @@ MODULE_LICENSE("GPL");
 MODULE_VERSION("1.0");
 
 struct goldfish_audio {
-	char __iomem *reg_base;  
+	char __iomem *reg_base;
 	int irq;
 	spinlock_t lock;
 	wait_queue_head_t wait;
-	
+
 	char __iomem *buffer_virt;      /* combined buffer virtual address */
 	unsigned long buffer_phys;      /* combined buffer physical address */
 
@@ -66,7 +68,7 @@ static struct goldfish_audio* audio_data;
 
 enum {
 	/* audio status register */
-	AUDIO_INT_STATUS	= 0x00, 
+	AUDIO_INT_STATUS	= 0x00,
 	/* set this to enable IRQ */
 	AUDIO_INT_ENABLE	= 0x04,
 	/* set these to specify buffer addresses */
@@ -80,7 +82,7 @@ enum {
 	AUDIO_READ_SUPPORTED = 0x18,
 	/* buffer to use for audio input */
 	AUDIO_SET_READ_BUFFER = 0x1C,
-	
+
 	/* driver writes number of bytes to read */
 	AUDIO_START_READ  = 0x20,
 
@@ -88,14 +90,14 @@ enum {
 	AUDIO_READ_BUFFER_AVAILABLE  = 0x24,
 
 	/* AUDIO_INT_STATUS bits */
-	
+
 	/* this bit set when it is safe to write more bytes to the buffer */
 	AUDIO_INT_WRITE_BUFFER_1_EMPTY	= 1U << 0,
 	AUDIO_INT_WRITE_BUFFER_2_EMPTY	= 1U << 1,
 	AUDIO_INT_READ_BUFFER_FULL      = 1U << 2,
-	
-	AUDIO_INT_MASK                  = AUDIO_INT_WRITE_BUFFER_1_EMPTY | 
-	                                  AUDIO_INT_WRITE_BUFFER_2_EMPTY | 
+
+	AUDIO_INT_MASK                  = AUDIO_INT_WRITE_BUFFER_1_EMPTY |
+	                                  AUDIO_INT_WRITE_BUFFER_2_EMPTY |
 	                                  AUDIO_INT_READ_BUFFER_FULL,
 };
 
@@ -109,7 +111,7 @@ static ssize_t goldfish_audio_read(struct file *fp, char __user *buf,
 	struct goldfish_audio* data = fp->private_data;
 	int length;
 	int result = 0;
-	
+
 	if (!data->read_supported)
 		return -ENODEV;
 
@@ -120,14 +122,14 @@ static ssize_t goldfish_audio_read(struct file *fp, char __user *buf,
 		wait_event_interruptible(data->wait, (data->buffer_status & AUDIO_INT_READ_BUFFER_FULL));
 
 		length = GOLDFISH_AUDIO_READ(data, AUDIO_READ_BUFFER_AVAILABLE);
-   
+
 		/* copy data to user space */
 		if (copy_to_user(buf, data->read_buffer, length))
 		{
 			printk("copy_from_user failed!\n");
 			return -EFAULT;
 		}
-		
+
 		result += length;
 		buf += length;
 		count -= length;
@@ -149,9 +151,9 @@ static ssize_t goldfish_audio_write(struct file *fp, const char __user *buf,
 		ssize_t copy = count;
 		if (copy > WRITE_BUFFER_SIZE)
 			copy = WRITE_BUFFER_SIZE;
-		wait_event_interruptible(data->wait, 
+		wait_event_interruptible(data->wait,
 				(data->buffer_status & (AUDIO_INT_WRITE_BUFFER_1_EMPTY | AUDIO_INT_WRITE_BUFFER_2_EMPTY)));
-		
+
 		if ((data->buffer_status & AUDIO_INT_WRITE_BUFFER_1_EMPTY) != 0) {
 			kbuf = data->write_buffer1;
 		} else {
@@ -180,7 +182,7 @@ static ssize_t goldfish_audio_write(struct file *fp, const char __user *buf,
 
 			spin_unlock_irqrestore(&data->lock, irq_flags);
 		}
- 
+
 		buf += copy;
 		result += copy;
 		count -= copy;
@@ -194,14 +196,14 @@ static int goldfish_audio_open(struct inode *ip, struct file *fp)
 	if (!audio_data)
 		return -ENODEV;
 
-	if (atomic_inc_return(&open_count) == 1) 
+	if (atomic_inc_return(&open_count) == 1)
 	{
 		fp->private_data = audio_data;
 		audio_data->buffer_status = (AUDIO_INT_WRITE_BUFFER_1_EMPTY | AUDIO_INT_WRITE_BUFFER_2_EMPTY);
 		GOLDFISH_AUDIO_WRITE(audio_data, AUDIO_INT_ENABLE, AUDIO_INT_MASK);
 		return 0;
-	} 
-	else 
+	}
+	else
 	{
 		atomic_dec(&open_count);
 		return -EBUSY;
@@ -214,8 +216,8 @@ static int goldfish_audio_release(struct inode *ip, struct file* fp)
 	GOLDFISH_AUDIO_WRITE(audio_data, AUDIO_INT_ENABLE, 0);
 	return 0;
 }
-	   
-static int goldfish_audio_ioctl(struct inode* ip, struct file* fp, unsigned int cmd, unsigned long arg)
+
+static long goldfish_audio_ioctl(struct file* fp, unsigned int cmd, unsigned long arg)
 {
 	/* temporary workaround, until we switch to the ALSA API */
 	if (cmd == 315)
@@ -232,7 +234,7 @@ goldfish_audio_interrupt(int irq, void *dev_id)
 	uint32_t status;
 
 	spin_lock_irqsave(&data->lock, irq_flags);
-	
+
 	/* read buffer status flags */
 	status = GOLDFISH_AUDIO_READ(data, AUDIO_INT_STATUS);
 	status &= AUDIO_INT_MASK;
@@ -241,7 +243,7 @@ goldfish_audio_interrupt(int irq, void *dev_id)
 		data->buffer_status = status;
 		wake_up(&data->wait);
 	}
-	
+
 	spin_unlock_irqrestore(&data->lock, irq_flags);
 	return status ? IRQ_HANDLED : IRQ_NONE;
 }
@@ -253,10 +255,9 @@ static struct file_operations goldfish_audio_fops = {
 	.write = goldfish_audio_write,
 	.open = goldfish_audio_open,
 	.release = goldfish_audio_release,
-   .ioctl = goldfish_audio_ioctl,
-
+	.unlocked_ioctl = goldfish_audio_ioctl,
 };
-	
+
 static struct miscdevice goldfish_audio_device = {
 	.minor = MISC_DYNAMIC_MINOR,
 	.name = "eac",
@@ -288,7 +289,7 @@ static int goldfish_audio_probe(struct platform_device *pdev)
 	}
 #ifdef CONFIG_ARM
 	data->reg_base = (char __iomem *)IO_ADDRESS(r->start - IO_START);
-#elif CONFIG_X86
+#elif defined(CONFIG_X86)
 	data->reg_base = ioremap(r->start, PAGE_SIZE);
 #endif
 	data->irq = platform_get_irq(pdev, 0);
@@ -300,7 +301,7 @@ static int goldfish_audio_probe(struct platform_device *pdev)
 #ifdef CONFIG_ARM
 	data->buffer_virt = dma_alloc_writecombine(&pdev->dev, COMBINED_BUFFER_SIZE,
 							&buf_addr, GFP_KERNEL);
-#elif   CONFIG_X86
+#elif   defined(CONFIG_X86)
 	data->buffer_virt = dma_alloc_coherent(NULL, COMBINED_BUFFER_SIZE,
 							&buf_addr, GFP_KERNEL);
 #endif
@@ -315,18 +316,18 @@ static int goldfish_audio_probe(struct platform_device *pdev)
 	data->write_buffer1 = data->buffer_virt;
 	data->write_buffer2 = data->buffer_virt + WRITE_BUFFER_SIZE;
 	data->read_buffer = data->buffer_virt + 2 * WRITE_BUFFER_SIZE;
-	
+
 	ret = request_irq(data->irq, goldfish_audio_interrupt, IRQF_SHARED, pdev->name, data);
 	if(ret)
 		goto err_request_irq_failed;
 
-	if((ret = misc_register(&goldfish_audio_device))) 
+	if((ret = misc_register(&goldfish_audio_device)))
 	{
 		printk("misc_register returned %d in goldfish_audio_init\n", ret);
 		goto err_misc_register_failed;
 	}
 
-	
+
 	GOLDFISH_AUDIO_WRITE(data, AUDIO_SET_WRITE_BUFFER_1, buf_addr);
 	GOLDFISH_AUDIO_WRITE(data, AUDIO_SET_WRITE_BUFFER_2, buf_addr + WRITE_BUFFER_SIZE);
 
@@ -341,7 +342,7 @@ err_misc_register_failed:
 err_request_irq_failed:
 #ifdef  CONFIG_ARM
 	dma_free_writecombine(&pdev->dev, COMBINED_BUFFER_SIZE, data->buffer_virt, data->buffer_phys);
-#elif   CONFIG_X86
+#elif   defined(CONFIG_X86)
 	dma_free_coherent(NULL, COMBINED_BUFFER_SIZE, data->buffer_virt, data->buffer_phys);
 #endif
 err_alloc_write_buffer_failed:
@@ -363,7 +364,7 @@ static int goldfish_audio_remove(struct platform_device *pdev)
 	free_irq(data->irq, data);
 #ifdef  CONFIG_ARM
 	dma_free_writecombine(&pdev->dev, COMBINED_BUFFER_SIZE, data->buffer_virt, data->buffer_phys);
-#elif   CONFIG_X86
+#elif   defined(CONFIG_X86)
 	dma_free_coherent(NULL, COMBINED_BUFFER_SIZE, data->buffer_virt, data->buffer_phys);
 	iounmap(data->reg_base);
 #endif
