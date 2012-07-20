@@ -66,18 +66,18 @@
 
 enum {
 	/* status register */
-	MMC_INT_STATUS	        = 0x00, 
+	MMC_INT_STATUS	        = 0x00,
 	/* set this to enable IRQ */
 	MMC_INT_ENABLE	        = 0x04,
 	/* set this to specify buffer address */
 	MMC_SET_BUFFER          = 0x08,
-	
+
 	/* MMC command number */
-	MMC_CMD	                = 0x0C,	
+	MMC_CMD	                = 0x0C,
 
 	/* MMC argument */
 	MMC_ARG	                = 0x10,
-	
+
 	/* MMC response (or R2 bits 0 - 31) */
 	MMC_RESP_0		        = 0x14,
 
@@ -97,7 +97,7 @@ enum {
 	MMC_STATE               = 0x2C,
 
 	/* MMC_INT_STATUS bits */
-	
+
 	MMC_STAT_END_OF_CMD     = 1U << 0,
 	MMC_STAT_END_OF_DATA    = 1U << 1,
 	MMC_STAT_STATE_CHANGE   = 1U << 2,
@@ -233,7 +233,7 @@ goldfish_mmc_xfer_done(struct goldfish_mmc_host *host, struct mmc_data *data)
 
 		dma_unmap_sg(mmc_dev(host->mmc), data->sg, host->sg_len, dma_data_dir);
 	}
-	
+
 	host->data = NULL;
 	host->sg_len = 0;
 
@@ -400,7 +400,7 @@ goldfish_mmc_prepare_data(struct goldfish_mmc_host *host, struct mmc_request *re
 #endif
 	host->dma_done = 0;
 	host->dma_in_use = 1;
-	
+
 	if (dma_data_dir == DMA_TO_DEVICE) {
 		// we don't really have DMA, so we need to copy to our platform driver buffer
 		const uint8_t* src = (uint8_t *)sg_virt(data->sg);
@@ -437,7 +437,7 @@ static int goldfish_mmc_get_ro(struct mmc_host *mmc)
 {
 	uint32_t state;
 	struct goldfish_mmc_host *host = mmc_priv(mmc);
-	
+
 	state = GOLDFISH_MMC_READ(host, MMC_STATE);
 	return ((state & MMC_STATE_READ_ONLY) != 0);
 }
@@ -448,7 +448,7 @@ static const struct mmc_host_ops goldfish_mmc_ops = {
 	.get_ro		= goldfish_mmc_get_ro,
 };
 
-static int __init goldfish_mmc_probe(struct platform_device *pdev)
+static int goldfish_mmc_probe(struct platform_device *pdev)
 {
 	struct mmc_host *mmc;
 	struct goldfish_mmc_host *host = NULL;
@@ -469,7 +469,7 @@ static int __init goldfish_mmc_probe(struct platform_device *pdev)
 	}
 
 	host = mmc_priv(mmc);
-	host->mmc = mmc;	
+	host->mmc = mmc;
 #ifdef CONFIG_ARM
 	host->reg_base = (void __iomem *)IO_ADDRESS(res->start - IO_START);
 	host->virt_base = dma_alloc_writecombine(&pdev->dev, BUFFER_SIZE,
@@ -502,8 +502,7 @@ static int __init goldfish_mmc_probe(struct platform_device *pdev)
 	 * NOTE max_seg_size assumption that small blocks aren't
 	 * normally used (except e.g. for reading SD registers).
 	 */
-	mmc->max_phys_segs = 32;
-	mmc->max_hw_segs = 32;
+	mmc->max_segs = 32;
 	mmc->max_blk_size = 2048;	/* MMC_BLOCK_LENGTH is 11 bits (+1) */
 	mmc->max_blk_count = 2048;	/* MMC_BLOCK_COUNT is 11 bits (+1) */
 	mmc->max_req_size = BUFFER_SIZE;
