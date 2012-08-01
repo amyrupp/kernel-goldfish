@@ -49,8 +49,8 @@
 #include <asm/scatterlist.h>
 #ifdef CONFIG_ARM
 #include <asm/mach-types.h>
+#include <mach/hardware.h>
 #endif
-
 
 #include <asm/types.h>
 #include <asm/io.h>
@@ -465,7 +465,7 @@ static int goldfish_mmc_probe(struct platform_device *pdev)
 	host->reg_base = (void __iomem *)IO_ADDRESS(res->start - IO_START);
 	host->virt_base = dma_alloc_writecombine(&pdev->dev, BUFFER_SIZE,
 						 &buf_addr, GFP_KERNEL);
-#elif	CONFIG_X86
+#elif	defined(CONFIG_X86)
 	host->reg_base = ioremap(res->start, res->end - res->start + 1);
 	host->virt_base = dma_alloc_coherent(&pdev->dev, BUFFER_SIZE, &buf_addr, GFP_KERNEL);
 #endif
@@ -517,7 +517,7 @@ static int goldfish_mmc_probe(struct platform_device *pdev)
 err_request_irq_failed:
 #ifdef	CONFIG_ARM
 	dma_free_writecombine(&pdev->dev, BUFFER_SIZE, host->virt_base, host->phys_base);
-#elif	CONFIG_X86
+#elif	defined(CONFIG_X86)
 	dma_free_coherent(&pdev->dev, BUFFER_SIZE, host->virt_base, host->phys_base);
 #endif
 dma_alloc_failed:
@@ -538,7 +538,7 @@ static int goldfish_mmc_remove(struct platform_device *pdev)
 	free_irq(host->irq, host);
 #ifdef	CONFIG_ARM
 	dma_free_writecombine(&pdev->dev, BUFFER_SIZE, host->virt_base, host->phys_base);
-#elif	CONFIG_X86
+#elif	defined(CONFIG_X86)
 	dma_free_coherent(&pdev->dev, BUFFER_SIZE, host->virt_base, host->phys_base);
 #endif
 	mmc_free_host(host->mmc);

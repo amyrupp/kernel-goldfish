@@ -214,7 +214,7 @@ static int goldfish_fb_probe(struct platform_device *pdev)
 	}
 #ifdef CONFIG_ARM
 	fb->reg_base = (void __iomem *)IO_ADDRESS(r->start - IO_START);
-#elif CONFIG_X86
+#elif defined(CONFIG_X86)
 	fb->reg_base = ioremap(r->start, PAGE_SIZE);
 #endif
 
@@ -258,7 +258,7 @@ static int goldfish_fb_probe(struct platform_device *pdev)
 #ifdef CONFIG_ARM
 	fb->fb.screen_base = dma_alloc_writecombine(&pdev->dev, framesize,
 	                                            &fbpaddr, GFP_KERNEL);
-#elif	CONFIG_X86
+#elif	defined(CONFIG_X86)
 	fb->fb.screen_base = dma_alloc_coherent(NULL, framesize,
 						&fbpaddr, GFP_KERNEL);
 #endif
@@ -303,7 +303,7 @@ err_request_irq_failed:
 err_fb_set_var_failed:
 #ifdef	CONFIG_ARM
 	dma_free_writecombine(&pdev->dev, framesize, fb->fb.screen_base, fb->fb.fix.smem_start);
-#elif	CONFIG_X86
+#elif	defined(CONFIG_X86)
 	dma_free_coherent(NULL, framesize, fb->fb.screen_base, fb->fb.fix.smem_start);
 #endif
 err_alloc_screen_base_failed:
@@ -332,7 +332,7 @@ static int goldfish_fb_remove(struct platform_device *pdev)
 #ifdef	CONFIG_ARM
 	dma_free_writecombine(&pdev->dev, framesize, fb->fb.screen_base, fb->fb.fix.smem_start);
 	kfree(fb);
-#elif	CONFIG_X86
+#elif	defined(CONFIG_X86)
 	dma_free_coherent(NULL, framesize, fb->fb.screen_base, fb->fb.fix.smem_start);
 	iounmap(fb->reg_base);
 #endif
