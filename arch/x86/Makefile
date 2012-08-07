@@ -123,6 +123,11 @@ mflags-$(CONFIG_X86_GOLDFISH):= -Iarch/x86/include/asm/mach-goldfish
 fcore-$(CONFIG_X86_GOLDFISH)	+= arch/x86/mach-goldfish/
 mcore-$(CONFIG_X86_GOLDFISH)	:= arch/x86/mach-default/
 
+# Vbox virtual platform support
+mflags-$(CONFIG_X86_VBOX):= -Iarch/x86/include/asm/mach-vbox
+fcore-$(CONFIG_X86_VBOX)	+= arch/x86/mach-vbox/
+mcore-$(CONFIG_X86_VBOX)	:= arch/x86/mach-default/
+
 # default subarch .h files
 mflags-y += -Iarch/x86/include/asm/mach-default
 
