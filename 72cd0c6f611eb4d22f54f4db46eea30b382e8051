@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAJJ3////A\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1004277
+      },
+      "writtenOn": "2012-09-16T22:16:46Z",
+      "side": 1,
+      "message": "The code that actually implements the /dev interface is not in this patch?  (I don\u0027t know what magic is in the other stuff pulled in by the makefile.)",
+      "revId": "72cd0c6f611eb4d22f54f4db46eea30b382e8051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAJJ3////Q\u003d",
+        "filename": "arch/x86/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1004277
+      },
+      "writtenOn": "2012-09-16T22:16:46Z",
+      "side": 1,
+      "message": "Suggest \"would make\" \u003d\u003e \"makes\"",
+      "revId": "72cd0c6f611eb4d22f54f4db46eea30b382e8051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAJJ3////M\u003d",
+        "filename": "arch/x86/include/asm/mach-vbox/hardware.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1004277
+      },
+      "writtenOn": "2012-09-16T22:16:46Z",
+      "side": 1,
+      "message": "The name \"*_END\" seems like it should be an address (to match \"*_BASE\"), not a size, suggest \"VBOX_PIPE_SIZE\".",
+      "revId": "72cd0c6f611eb4d22f54f4db46eea30b382e8051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAJJ3////E\u003d",
+        "filename": "arch/x86/mach-vbox/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1004277
+      },
+      "writtenOn": "2012-09-16T22:16:46Z",
+      "side": 1,
+      "message": "Suggest a more descriptive comment here.",
+      "revId": "72cd0c6f611eb4d22f54f4db46eea30b382e8051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
