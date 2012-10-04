@@ -330,12 +330,25 @@ static irqreturn_t goldfish_mmc_irq(int irq, void *dev_id)
 	if (end_command) {
 		goldfish_mmc_cmd_done(host, host->cmd);
 	}
+
 	if (transfer_error)
 		goldfish_mmc_xfer_done(host, host->data);
 	else if (end_transfer) {
 		host->dma_done = 1;
 		goldfish_mmc_end_of_data(host, host->data);
+	} else if (host->data != NULL && host->mrq->cmd->opcode == 13) {
+		/*
+		 * WORKAROUND -- after porting this driver from 2.6 to 3.4,
+		 * this case pops up during device initialization. It is the
+		 * only case I've seen where host->data is non-null while
+		 * end_transfer is false. Doing nothing in this case results
+		 * in no further interrupts, and initialization failure.
+		 * TODO -- find the real cause.
+		 */
+		host->dma_done = 1;
+		goldfish_mmc_end_of_data(host, host->data);
 	}
+
 	if (state_changed) {
 		u32 state = GOLDFISH_MMC_READ(host, MMC_STATE);
 		pr_info("%s: Card detect now %d\n", __func__,
