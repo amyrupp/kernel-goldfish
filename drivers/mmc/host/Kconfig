@@ -619,3 +619,11 @@ config MMC_USHC
 
 	  Note: These controllers only support SDIO cards and do not
 	  support MMC or SD memory cards.
+
+config MMC_GOLDFISH
+	tristate "goldfish qemu Multimedia Card Interface support"
+	depends on ARCH_GOLDFISH
+	help
+	  This selects the Goldfish Multimedia card Interface emulation.
+
+	  If unsure, say N.
