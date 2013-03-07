@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RJeBi3Lo",
+        "filename": "arch/arm/configs/goldfish_armv7_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-07T19:17:06Z",
+      "side": 1,
+      "message": "CONFIG_FTRACE is expensive and not necessary for systrace.  All you need is CONFIG_SCHED_TRACER.",
+      "revId": "c6052c274fa676bd09dfb44c5354cbd846e31627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
