@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RWiiI69g",
+        "filename": "drivers/char/goldfish_tty.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T20:53:06Z",
+      "side": 1,
+      "message": "does arm work if you just use ioremap so you don\u0027t need the #ifdef or the #include \u003cmach/hardware.h\u003e?",
+      "revId": "12e1a2b9c68f11005b477dd3ccf8b28d566b03e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWoh49wM",
+        "filename": "drivers/mmc/host/goldfish.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T20:53:06Z",
+      "side": 1,
+      "message": "can arm use ioremap here too?",
+      "revId": "12e1a2b9c68f11005b477dd3ccf8b28d566b03e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWgiNJ.k",
+        "filename": "drivers/mmc/host/goldfish.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T20:53:06Z",
+      "side": 1,
+      "message": "why can arm use writecombine by x86 needs coherent?",
+      "revId": "12e1a2b9c68f11005b477dd3ccf8b28d566b03e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWkiXH-s",
+        "filename": "drivers/power/goldfish_battery.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T20:53:06Z",
+      "side": 1,
+      "message": "can arm use ioremap here too?",
+      "revId": "12e1a2b9c68f11005b477dd3ccf8b28d566b03e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
