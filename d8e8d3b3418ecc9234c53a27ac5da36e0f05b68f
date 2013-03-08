@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RWgscAXY",
+        "filename": "drivers/misc/qemupipe/qemu_pipe.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:36:31Z",
+      "side": 1,
+      "message": "use tabs for indents",
+      "revId": "d8e8d3b3418ecc9234c53a27ac5da36e0f05b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWmsRPV4",
+        "filename": "drivers/misc/qemupipe/qemu_pipe.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:36:31Z",
+      "side": 1,
+      "message": "use:\n\n if (dev-\u003eaps) {\n   access_with_param(...);\n } else {\n   writel(...)\n   ...\n }",
+      "revId": "d8e8d3b3418ecc9234c53a27ac5da36e0f05b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
