@@ -34,6 +34,24 @@
       "revId": "c6052c274fa676bd09dfb44c5354cbd846e31627",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RRQDgSOc",
+        "filename": "arch/arm/configs/goldfish_armv7_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T01:01:27Z",
+      "side": 1,
+      "message": "I should have said CONFIG_FUNCTION_TRACER is expensive and not necessary for systrace.  CONFIG_FUNCTION_TRACER, CONFIG_FUNCTION_GRAPH_TRACER, CONFIG_IRQSOFF_TRACER, and CONFIG_PREEMPT_TRACER should all be off.",
+      "parentUuid": "RUFL9FPQ",
+      "revId": "c6052c274fa676bd09dfb44c5354cbd846e31627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
