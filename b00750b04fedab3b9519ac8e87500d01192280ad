@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RWmtffSM",
+        "filename": "arch/x86/mach-goldfish/pdev_bus.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:42:46Z",
+      "side": 1,
+      "message": "these are correct whitespace fixes, but please leave them out of patches that are changing other things.  if you want to clean them up, use a separate patch of just whitespace cleanup.",
+      "revId": "b00750b04fedab3b9519ac8e87500d01192280ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
