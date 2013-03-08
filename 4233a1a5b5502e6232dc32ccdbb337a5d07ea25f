@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RWamXvdg",
+        "filename": "arch/arm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2013-03-08T19:20:32Z",
+      "side": 1,
+      "message": "This is unnecessary.",
+      "revId": "4233a1a5b5502e6232dc32ccdbb337a5d07ea25f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
