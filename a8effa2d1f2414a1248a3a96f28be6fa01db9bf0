@@ -16,6 +16,24 @@
       "revId": "a8effa2d1f2414a1248a3a96f28be6fa01db9bf0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWY.9mVU",
+        "filename": "fs/yaffs2/yaffs_mtdif.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2013-03-08T22:48:42Z",
+      "side": 1,
+      "message": "No, their single-source patch only works with the latest kernel and cannot be applied to 3.4 kernel.",
+      "parentUuid": "RWosz0Wc",
+      "revId": "a8effa2d1f2414a1248a3a96f28be6fa01db9bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
