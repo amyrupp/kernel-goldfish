@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RRcBsoIA",
+        "filename": "arch/arm/configs/goldfish_armv7_defconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T01:34:27Z",
+      "side": 1,
+      "message": "this should be off",
+      "revId": "8b8b9e4940788dc3824037ade0b0abbfc43fad5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RRaBplG4",
+        "filename": "arch/arm/configs/goldfish_armv7_defconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T01:34:27Z",
+      "side": 1,
+      "message": "this depends on CONFIG_FUNCTION_TRACER, did you run make oldconfig after editing .config to handle dependencies?",
+      "revId": "8b8b9e4940788dc3824037ade0b0abbfc43fad5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
