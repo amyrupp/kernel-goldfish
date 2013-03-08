@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "RWijWK7o",
+        "filename": "drivers/mmc/host/goldfish.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T20:59:19Z",
+      "side": 1,
+      "message": "#ifdef and #elif don\u0027t work the way you think when you combine them like this.  #ifdef will check if CONFIG_ARM is defined, but #elif will check if CONFIG_X86 evaluates to true.  If CONFIG_X86 is defined but set to 0, this will still evaluate to true.  If this can\u0027t just be #else, then use #if defined(CONFIG_ARM) and #elif defined(CONFIG_X86)",
+      "revId": "12e1a2b9c68f11005b477dd3ccf8b28d566b03e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "RWgiNJ.k",
         "filename": "drivers/mmc/host/goldfish.c",
         "patchSetId": 4
