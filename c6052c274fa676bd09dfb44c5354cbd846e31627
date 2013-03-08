@@ -16,6 +16,24 @@
       "revId": "c6052c274fa676bd09dfb44c5354cbd846e31627",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RUFL9FPQ",
+        "filename": "arch/arm/configs/goldfish_armv7_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1005082
+      },
+      "writtenOn": "2013-03-08T00:58:36Z",
+      "side": 1,
+      "message": "CONFIG_SCHED_TRACER can be enabled after CONFIG_FTRACE\u003dy\n\nPlease see http://goo.gl/iMBnc and http://goo.gl/nnwen",
+      "parentUuid": "RJeBi3Lo",
+      "revId": "c6052c274fa676bd09dfb44c5354cbd846e31627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
