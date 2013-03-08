@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RWosz0Wc",
+        "filename": "fs/yaffs2/yaffs_mtdif.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T22:46:57Z",
+      "side": 1,
+      "message": "there are lots of these ifdefs, do they go away if you use the single-source yaffs patch option?",
+      "revId": "a8effa2d1f2414a1248a3a96f28be6fa01db9bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
