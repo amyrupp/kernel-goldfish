@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RWmv4HQY",
+        "filename": "drivers/mtd/devices/goldfish_nand.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:35:00Z",
+      "side": 1,
+      "message": "use tabs for indentation",
+      "revId": "dfd2463fa038fcc5a688ec57acc99f97a405870a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWqsBdRQ",
+        "filename": "drivers/mtd/devices/goldfish_nand.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:35:00Z",
+      "side": 1,
+      "message": "use tabs for indentation\n\nthis is kind of a weird implementation.  can you change it to something like:\n\n if (nand-\u003ecmd_params) {\n   goldfish_nand_cmd_with_params(...)\n } else {\n   writel(...)\n   ...\n }",
+      "revId": "dfd2463fa038fcc5a688ec57acc99f97a405870a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
