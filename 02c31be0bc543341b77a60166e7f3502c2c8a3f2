@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RWkj.-yo",
+        "filename": "arch/x86/configs/goldfish_defconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:01:56Z",
+      "side": 1,
+      "message": "combine this with the previous changes to goldfish_defconfig into one patch after all the drivers.",
+      "revId": "02c31be0bc543341b77a60166e7f3502c2c8a3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWujzc2U",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:01:56Z",
+      "side": 1,
+      "message": "same comment on arm ioremap",
+      "revId": "02c31be0bc543341b77a60166e7f3502c2c8a3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWojmN6U",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:01:56Z",
+      "side": 1,
+      "message": "same comment on #ifdef and #elif\n\nplus, this will leave reg_base undefined if compiled for another architecture",
+      "revId": "02c31be0bc543341b77a60166e7f3502c2c8a3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWsjwL1w",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:01:56Z",
+      "side": 1,
+      "message": "same comment on writecombine vs coherent.",
+      "revId": "02c31be0bc543341b77a60166e7f3502c2c8a3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
