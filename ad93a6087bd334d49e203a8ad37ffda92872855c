@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RWugME4I",
+        "filename": "drivers/mmc/host/goldfish.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:10:46Z",
+      "side": 1,
+      "message": "same comment on #ifdef and #elif",
+      "revId": "ad93a6087bd334d49e203a8ad37ffda92872855c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWmiuYyo",
+        "filename": "drivers/mmc/host/goldfish.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:10:46Z",
+      "side": 1,
+      "message": "tabs instead of spaces",
+      "revId": "ad93a6087bd334d49e203a8ad37ffda92872855c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWqjAW88",
+        "filename": "drivers/mmc/host/goldfish.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:10:46Z",
+      "side": 1,
+      "message": "this seems like a strange requirement.  is there any way to get dma_map_sg to accept the dev?",
+      "revId": "ad93a6087bd334d49e203a8ad37ffda92872855c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWqiXu9g",
+        "filename": "drivers/mmc/host/goldfish.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:10:46Z",
+      "side": 1,
+      "message": "same comment on arm ioremap",
+      "revId": "ad93a6087bd334d49e203a8ad37ffda92872855c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWkizn5I",
+        "filename": "drivers/mmc/host/goldfish.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:10:46Z",
+      "side": 1,
+      "message": "tabs instead of spaces",
+      "revId": "ad93a6087bd334d49e203a8ad37ffda92872855c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RWoiUd9U",
+        "filename": "drivers/mmc/host/goldfish.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-08T21:10:46Z",
+      "side": 1,
+      "message": "same comment on writecombine vs coherent",
+      "revId": "ad93a6087bd334d49e203a8ad37ffda92872855c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
