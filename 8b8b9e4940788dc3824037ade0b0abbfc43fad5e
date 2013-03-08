@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "RUHJGWGc",
+        "filename": "arch/arm/configs/goldfish_armv7_defconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1005082
+      },
+      "writtenOn": "2013-03-08T01:52:34Z",
+      "side": 1,
+      "message": "It should need for -d option(trace disk I/O).\n\nIn goldfish, io trace is not working with builtin flash emulation device.\nBut it can monitor sdcard emulation device.",
+      "parentUuid": "RRcBsoIA",
+      "revId": "8b8b9e4940788dc3824037ade0b0abbfc43fad5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "RRaBplG4",
         "filename": "arch/arm/configs/goldfish_armv7_defconfig",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2013-03-08T01:34:27Z",
       "side": 1,
       "message": "this depends on CONFIG_FUNCTION_TRACER, did you run make oldconfig after editing .config to handle dependencies?",
+      "revId": "8b8b9e4940788dc3824037ade0b0abbfc43fad5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RUFJLVGs",
+        "filename": "arch/arm/configs/goldfish_armv7_defconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1005082
+      },
+      "writtenOn": "2013-03-08T01:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "RRaBplG4",
       "revId": "8b8b9e4940788dc3824037ade0b0abbfc43fad5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
