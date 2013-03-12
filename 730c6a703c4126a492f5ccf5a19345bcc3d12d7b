@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RgRVzJLc",
+        "filename": "drivers/mtd/devices/goldfish_nand.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-12T20:24:20Z",
+      "side": 1,
+      "message": "while these whitespace changes are correct, don\u0027t make unrelated whitespace changes a part of a functionality change, it makes future merges and rebases difficult.  if you want to clean up existing whitespace errors make it a separate patch.",
+      "revId": "730c6a703c4126a492f5ccf5a19345bcc3d12d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RgZWHNE8",
+        "filename": "drivers/mtd/devices/goldfish_nand.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-12T20:24:20Z",
+      "side": 1,
+      "message": "this might be a little cleaner if you break out the switch to a helper function:\n\n enum nand_cmd nand_cmd_has_params(...)\n {\n   if (nand-\u003eparams \u003d\u003d NULL)\n     return -EINVAL;\n   switch (cmd) {\n   case NAND_CMD_ERASE:\n     return NAND_CMD_ERASE_WITH_PARAMS;\n   ...\n   default:\n     return -EINVAL;\n   }\n }\n\n...\n\n   cmd_with_params \u003d nand_cmd_has_params(cmd, nand);\n   if (cmd_with_params \u003e\u003d 0) {\n     /* do command with params using cmd_with_params */\n   } else {\n     /* do command without params using cmd */\n   }",
+      "revId": "730c6a703c4126a492f5ccf5a19345bcc3d12d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
