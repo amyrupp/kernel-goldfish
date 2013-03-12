@@ -33,6 +33,24 @@
       "revId": "dfd2463fa038fcc5a688ec57acc99f97a405870a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RgaRvrDI",
+        "filename": "drivers/mtd/devices/goldfish_nand.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1014249
+      },
+      "writtenOn": "2013-03-12T15:30:40Z",
+      "side": 1,
+      "message": "The way I read it, just testing nand-\u003ecmd_params is not quite sufficient -- you also have to have the right cmd code: ERASE, READ, or WRITE.",
+      "parentUuid": "RWqsBdRQ",
+      "revId": "dfd2463fa038fcc5a688ec57acc99f97a405870a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
