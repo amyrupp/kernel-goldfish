@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "RktP4Jrk",
+        "filename": "drivers/misc/qemupipe/qemu_pipe.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1014249
+      },
+      "writtenOn": "2013-03-13T16:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "RWgscAXY",
+      "revId": "d8e8d3b3418ecc9234c53a27ac5da36e0f05b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "RWmsRPV4",
         "filename": "drivers/misc/qemupipe/qemu_pipe.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2013-03-08T21:36:31Z",
       "side": 1,
       "message": "use:\n\n if (dev-\u003eaps) {\n   access_with_param(...);\n } else {\n   writel(...)\n   ...\n }",
+      "revId": "d8e8d3b3418ecc9234c53a27ac5da36e0f05b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RkrOkgrE",
+        "filename": "drivers/misc/qemupipe/qemu_pipe.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1014249
+      },
+      "writtenOn": "2013-03-13T16:16:09Z",
+      "side": 1,
+      "message": "That would not be equivalent. The current code falls back to access without parameters if access with parameters fails due to no response from qemu. (See the second \u0027return -1\u0027 in access_with_param().",
+      "parentUuid": "RWmsRPV4",
       "revId": "d8e8d3b3418ecc9234c53a27ac5da36e0f05b68f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
