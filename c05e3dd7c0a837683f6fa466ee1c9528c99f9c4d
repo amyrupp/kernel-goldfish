@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RrrSpAIk",
+        "filename": "drivers/misc/goldfish_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000413
+      },
+      "writtenOn": "2013-03-14T07:39:04Z",
+      "side": 1,
+      "message": "man we really should fix the arm machine stuff to provide an ioremap which will just do this for us.",
+      "revId": "c05e3dd7c0a837683f6fa466ee1c9528c99f9c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
