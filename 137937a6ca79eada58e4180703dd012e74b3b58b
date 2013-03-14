@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "RrteJHm8",
+        "filename": "arch/mips/kernel/cevt-r4k.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-14T19:49:16Z",
+      "side": 1,
+      "message": "put this #ifdef outside the if statement to avoid the ; on a line by itself.",
+      "revId": "137937a6ca79eada58e4180703dd012e74b3b58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "RrveOmnQ",
+        "filename": "arch/mips/kernel/proc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-14T19:49:16Z",
+      "side": 1,
+      "message": "you could avoid this by passing androidboot.hardware\u003dgoldfish and androidboot.revision\u003d1 on the kernel command line",
+      "revId": "137937a6ca79eada58e4180703dd012e74b3b58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
