@@ -47,6 +47,7 @@
 #include <linux/module.h>
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
+#include <linux/kref.h>
 #include <linux/spinlock.h>
 #include <linux/miscdevice.h>
 #include <linux/platform_device.h>
@@ -58,6 +59,9 @@
 
 /* Set to 1 for normal debugging, and 2 for extensive one */
 #define PIPE_DEBUG  0
+
+#define PIPE_E(...) printk(KERN_ERR "QEMU Pipe Device:"  __VA_ARGS__)
+#define PIPE_W(...) printk(KERN_WARNING "QEMU Pipe Device:"  __VA_ARGS__)
 
 #if PIPE_DEBUG >= 1
 #  define  PIPE_D(...)  printk(KERN_INFO "QEMU Pipe Device:"  __VA_ARGS__)
@@ -146,6 +150,7 @@ static struct qemu_pipe_dev   pipe_dev[1];
 
 /* This data type models a given pipe instance */
 struct qemu_pipe {
+	struct kref kref;
 	struct qemu_pipe_dev *dev;
 	struct mutex lock;
 	unsigned long flags;
@@ -159,6 +164,13 @@ enum {
 	BIT_WAKE_ON_WRITE  = 1,  /* want to be waked on writes */
 	BIT_WAKE_ON_READ   = 2,  /* want to be waked on reads */
 };
+
+/* release for kref */
+static void qemu_pipe_free(struct kref *kref)
+{
+	struct qemu_pipe *pipe = container_of(kref, struct qemu_pipe, kref);
+	kfree(pipe);
+}
 
 /* This function converts an error code returned by the emulator through
  * the PIPE_REG_STATUS i/o register into a valid negative errno value.
@@ -251,9 +263,10 @@ static ssize_t qemu_pipe_read_write(struct file *filp, char __user *buffer,
 	unsigned long address, address_end;
 	int ret = 0;
 
+	kref_get(&pipe->kref);
 	/* If the emulator already closed the pipe, no need to go further */
 	if (test_bit(BIT_CLOSED_ON_HOST, &pipe->flags)) {
-		PIPE_D("(write=%d) already closed!\n", is_write);
+		PIPE_W("(write=%d) already closed!\n", is_write);
 		ret = -EIO;
 		goto out;
 	}
@@ -271,7 +284,8 @@ static ssize_t qemu_pipe_read_write(struct file *filp, char __user *buffer,
 
 	/* Serialize access to the pipe */
 	if (mutex_lock_interruptible(&pipe->lock)) {
-		PIPE_DD("(write=%d) interrupted!\n", is_write);
+		PIPE_W("(write=%d) interrupted!\n", is_write);
+		kref_put(&pipe->kref, qemu_pipe_free);
 		return -ERESTARTSYS;
 	}
 
@@ -290,8 +304,8 @@ static ssize_t qemu_pipe_read_write(struct file *filp, char __user *buffer,
 			char c;
 			/* Ensure that the page is mapped and readable */
 			if (__get_user(c, (char __user *)address)) {
-				PIPE_D("read fault at address 0x%08x\n",
-					address);
+				PIPE_E("read fault at address 0x%08x\n",
+					(unsigned int)address);
 				if (!ret)
 					ret = -EFAULT;
 				break;
@@ -299,8 +313,8 @@ static ssize_t qemu_pipe_read_write(struct file *filp, char __user *buffer,
 		} else {
 			/* Ensure that the page is mapped and writable */
 			if (__put_user(0, (char __user *)address)) {
-				PIPE_D("write fault at address 0x%08x\n",
-					address);
+				PIPE_E("write fault at address 0x%08x\n",
+					(unsigned int)address);
 				if (!ret)
 					ret = -EFAULT;
 				break;
@@ -388,6 +402,7 @@ static ssize_t qemu_pipe_read_write(struct file *filp, char __user *buffer,
 	}
 	mutex_unlock(&pipe->lock);
 out:
+	kref_put(&pipe->kref, qemu_pipe_free);
 	return ret;
 }
 
@@ -466,9 +481,12 @@ static irqreturn_t qemu_pipe_interrupt(int irq, void *dev_id)
 
 		/* Did the emulator just closed a pipe? */
 		if (wakes & PIPE_WAKE_CLOSED) {
-			set_bit(BIT_CLOSED_ON_HOST, &pipe->flags);
-			wakes |= PIPE_WAKE_READ | PIPE_WAKE_WRITE;
+			PIPE_W("interrupt, pipe already closed\n");
+			/* already closed, don't do anything
+			   as wake-up is done inside release */
+			break;
 		}
+
 		if (wakes & PIPE_WAKE_READ)
 			clear_bit(BIT_WAKE_ON_READ, &pipe->flags);
 		if (wakes & PIPE_WAKE_WRITE)
@@ -492,7 +510,7 @@ static int qemu_pipe_open(struct inode *inode, struct file *file)
 	/* Allocate new pipe kernel object */
 	pipe = kzalloc(sizeof(*pipe), GFP_KERNEL);
 	if (pipe == NULL) {
-		PIPE_D("Not enough kernel memory to allocate new pipe\n");
+		PIPE_E("Not enough kernel memory to allocate new pipe\n");
 		return -ENOMEM;
 	}
 
@@ -500,6 +518,7 @@ static int qemu_pipe_open(struct inode *inode, struct file *file)
 
 	pipe->dev = dev;
 	mutex_init(&pipe->lock);
+	kref_init(&pipe->kref);
 	init_waitqueue_head(&pipe->wake_queue);
 
 	/* Now, tell the emulator we're opening a new pipe. We use the
@@ -512,7 +531,7 @@ static int qemu_pipe_open(struct inode *inode, struct file *file)
 	spin_unlock_irqrestore(&dev->lock, irq_flags);
 
 	if (status < 0) {
-		PIPE_D("Could not open pipe channel, error=%d\n", status);
+		PIPE_E("Could not open pipe channel, error=%d\n", status);
 		kfree(pipe);
 		return status;
 	}
@@ -530,13 +549,19 @@ static int qemu_pipe_release(struct inode *inode, struct file *filp)
 
 	PIPE_D("Closing pipe %p\n", dev);
 
+	/* wake up pending read / write */
+	set_bit(BIT_CLOSED_ON_HOST, &pipe->flags);
+	clear_bit(BIT_WAKE_ON_READ, &pipe->flags);
+	clear_bit(BIT_WAKE_ON_WRITE, &pipe->flags);
+	wake_up_interruptible(&pipe->wake_queue);
+
 	/* The guest is closing the channel, so tell the emulator right now */
 	spin_lock_irqsave(&dev->lock, irq_flags);
 	writel((unsigned long)pipe, dev->base + PIPE_REG_CHANNEL);
 	writel(CMD_CLOSE, dev->base + PIPE_REG_COMMAND);
 	spin_unlock_irqrestore(&dev->lock, irq_flags);
 
-	kfree(pipe);
+	kref_put(&pipe->kref, qemu_pipe_free);
 	filp->private_data = NULL;
 	return 0;
 }
