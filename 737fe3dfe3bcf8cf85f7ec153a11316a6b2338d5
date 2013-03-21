@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "SK3dr8Mw",
+        "filename": "arch/mips/goldfish/pdev_bus.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2013-03-21T03:38:58Z",
+      "side": 1,
+      "message": "at least on arm, these should be void __iomem *, and i assume its the same for mips.",
+      "revId": "737fe3dfe3bcf8cf85f7ec153a11316a6b2338d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
