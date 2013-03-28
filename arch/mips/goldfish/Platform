@@ -1,0 +1,6 @@
+#
+# MIPS Goldfish
+#
+platform-$(CONFIG_MIPS_GOLDFISH)	+= goldfish/
+cflags-$(CONFIG_MIPS_GOLDFISH)	+= -I$(srctree)/arch/mips/include/asm/mach-goldfish -I$(srctree)/arch/mips/goldfish/include
+load-$(CONFIG_MIPS_GOLDFISH)		+= 0x80010000
