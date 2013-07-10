@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27c53079_d9d4d3b3",
+        "filename": "drivers/mtd/devices/goldfish_nand.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-07-10T01:19:50Z",
+      "side": 1,
+      "message": "A similar length check is here. I\u0027m not sure I should remove it or not. It\u0027s not currently causing problems.",
+      "revId": "6dff53caa619cef08ef4cfae48d3f186b0568a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27c53079_f9cf971e",
+        "filename": "drivers/mtd/devices/goldfish_nand.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-07-10T01:19:50Z",
+      "side": 1,
+      "message": "And another length check which doesn\u0027t seem to be causing problems.",
+      "revId": "6dff53caa619cef08ef4cfae48d3f186b0568a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
