@@ -84,7 +84,7 @@ out:
 static void find_start_end(unsigned long flags, unsigned long *begin,
 			   unsigned long *end)
 {
-	if (!test_thread_flag(TIF_ADDR32) && (flags & MAP_32BIT)) {
+	if (!test_thread_flag(TIF_ADDR32) && (flags & (MAP_32BIT | MAP_2G))) {
 		unsigned long new_begin;
 		/* This is usually used needed to map code in small
 		   model, so it needs to be in the first 31bit. Limit
@@ -93,8 +93,13 @@ static void find_start_end(unsigned long flags, unsigned long *begin,
 		   conflicts with the heap, but we assume that glibc
 		   malloc knows how to fall back to mmap. Give it 1GB
 		   of playground for now. -AK */
-		*begin = 0x40000000;
-		*end = 0x80000000;
+		if (flags & MAP_2G) {
+			*begin = 0x08000000;
+			*end = 0x80000000;
+		} else {
+			*begin = 0x40000000;
+			*end = 0x80000000;
+		}
 		if (current->flags & PF_RANDOMIZE) {
 			new_begin = randomize_range(*begin, *begin + 0x02000000, 0);
 			if (new_begin)
