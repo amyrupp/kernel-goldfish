@@ -22,6 +22,16 @@
 
 #include <linux/ioctl.h>
 
+#if defined(__KERNEL__) || !defined(BINDER_ABI64)
+typedef size_t binder_size_t;
+typedef void __user * binder_ptr_t;
+typedef unsigned long binder_ulong_t;
+#else
+typedef __u64 binder_size_t;
+typedef __u64 binder_ptr_t;
+typedef __u64 binder_ulong_t;
+#endif
+
 #define B_PACK_CHARS(c1, c2, c3, c4) \
 	((((c1)<<24)) | (((c2)<<16)) | (((c3)<<8)) | (c4))
 #define B_TYPE_LARGE 0x85
@@ -53,12 +63,12 @@ struct flat_binder_object {
 
 	/* 8 bytes of data. */
 	union {
-		void __user	*binder;	/* local object */
+		binder_ptr_t binder;		/* local object */
 		__u32	    handle;		/* remote object */
 	};
 
 	/* extra data associated with local object */
-	void __user		*cookie;
+	binder_ptr_t cookie;
 };
 
 /*
@@ -67,12 +77,12 @@ struct flat_binder_object {
  */
 
 struct binder_write_read {
-	size_t write_size;	/* bytes to write */
-	size_t write_consumed;	/* bytes consumed by driver */
-	unsigned long	write_buffer;
-	size_t read_size;	/* bytes to read */
-	size_t read_consumed;	/* bytes consumed by driver */
-	unsigned long	read_buffer;
+	binder_size_t write_size;	/* bytes to write */
+	binder_size_t write_consumed;	/* bytes consumed by driver */
+	binder_ulong_t write_buffer;
+	binder_size_t read_size;	/* bytes to read */
+	binder_size_t read_consumed;	/* bytes consumed by driver */
+	binder_ulong_t read_buffer;
 };
 
 /* Use with BINDER_VERSION, driver fills in fields. */
@@ -120,17 +130,17 @@ struct binder_transaction_data {
 	 */
 	union {
 		__u32	handle;	/* target descriptor of command transaction */
-		void	*ptr;	/* target descriptor of return transaction */
+		binder_ptr_t ptr;	/* target descriptor of return transaction */
 	} target;
-	void		*cookie;	/* target object cookie */
+	binder_ptr_t	cookie;	/* target object cookie */
 	__u32		code;		/* transaction command */
 
 	/* General information about the transaction. */
 	__u32	        flags;
 	pid_t		sender_pid;
 	uid_t		sender_euid;
-	size_t		data_size;	/* number of bytes of data */
-	size_t		offsets_size;	/* number of bytes of offsets */
+	binder_size_t	data_size;	/* number of bytes of data */
+	binder_size_t	offsets_size;	/* number of bytes of offsets */
 
 	/* If this transaction is inline, the data immediately
 	 * follows here; otherwise, it ends with a pointer to
@@ -139,17 +149,17 @@ struct binder_transaction_data {
 	union {
 		struct {
 			/* transaction data */
-			const void __user	*buffer;
+			binder_ptr_t buffer;
 			/* offsets from buffer to flat_binder_object structs */
-			const void __user	*offsets;
+			binder_ptr_t offsets;
 		} ptr;
 		__u8	buf[8];
 	} data;
 };
 
 struct binder_ptr_cookie {
-	void *ptr;
-	void *cookie;
+	binder_ptr_t ptr;
+	binder_ptr_t cookie;
 };
 
 struct binder_pri_desc {
@@ -159,8 +169,8 @@ struct binder_pri_desc {
 
 struct binder_pri_ptr_cookie {
 	__s32 priority;
-	void *ptr;
-	void *cookie;
+	binder_ptr_t ptr;
+	binder_ptr_t cookie;
 };
 
 enum binder_driver_return_protocol {
@@ -235,11 +245,11 @@ enum binder_driver_return_protocol {
 	 * stop threadpool thread
 	 */
 
-	BR_DEAD_BINDER = _IOR('r', 15, void *),
+	BR_DEAD_BINDER = _IOR('r', 15, binder_ptr_t),
 	/*
 	 * void *: cookie
 	 */
-	BR_CLEAR_DEATH_NOTIFICATION_DONE = _IOR('r', 16, void *),
+	BR_CLEAR_DEATH_NOTIFICATION_DONE = _IOR('r', 16, binder_ptr_t),
 	/*
 	 * void *: cookie
 	 */
@@ -265,7 +275,7 @@ enum binder_driver_command_protocol {
 	 * Else you have acquired a primary reference on the object.
 	 */
 
-	BC_FREE_BUFFER = _IOW('c', 3, void *),
+	BC_FREE_BUFFER = _IOW('c', 3, binder_ptr_t),
 	/*
 	 * void *: ptr to transaction data received on a read
 	 */
@@ -320,7 +330,7 @@ enum binder_driver_command_protocol {
 	 * void *: cookie
 	 */
 
-	BC_DEAD_BINDER_DONE = _IOW('c', 16, void *),
+	BC_DEAD_BINDER_DONE = _IOW('c', 16, binder_ptr_t),
 	/*
 	 * void *: cookie
 	 */
