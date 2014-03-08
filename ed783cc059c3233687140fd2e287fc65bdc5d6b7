@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cab3158_df13e374",
+        "filename": "drivers/platform/goldfish/pdev_bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2014-03-08T00:58:39Z",
+      "side": 1,
+      "message": "CONFIG_64BIT",
+      "range": {
+        "startLine": 133,
+        "startChar": 7,
+        "endLine": 133,
+        "endChar": 20
+      },
+      "revId": "ed783cc059c3233687140fd2e287fc65bdc5d6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
