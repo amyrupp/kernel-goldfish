@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cab3158_942b12ab",
+        "filename": "drivers/staging/goldfish/goldfish_nand.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2014-03-08T00:57:33Z",
+      "side": 1,
+      "message": "CONFIG_64BIT",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 20
+      },
+      "revId": "a947d603b4556e62693132e8a0bdc8176bd913c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
