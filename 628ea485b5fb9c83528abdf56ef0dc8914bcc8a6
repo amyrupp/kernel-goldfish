@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cab3158_bff3870e",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2014-03-08T00:57:40Z",
+      "side": 1,
+      "message": "CONFIG_64BIT",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "628ea485b5fb9c83528abdf56ef0dc8914bcc8a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
