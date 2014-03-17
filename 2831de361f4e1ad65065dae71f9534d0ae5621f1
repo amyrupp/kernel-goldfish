@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fccd7da7_23ca748b",
+        "filename": "arch/arm/mach-goldfish/pdev_bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2014-03-17T20:14:56Z",
+      "side": 1,
+      "message": "if !irq_count this will overrun the resource array",
+      "revId": "2831de361f4e1ad65065dae71f9534d0ae5621f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
