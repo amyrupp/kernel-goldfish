@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cd6d13f_a13666c1",
+        "filename": "arch/arm/mach-goldfish/pdev_bus.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2014-03-17T20:37:28Z",
+      "side": 1,
+      "message": "this is clearer if you track r as you fill out the resource entries above",
+      "revId": "f1ee46b39f49716c83581bf030b561e1ac9ea486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
