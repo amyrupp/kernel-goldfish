@@ -16,6 +16,24 @@
       "revId": "2831de361f4e1ad65065dae71f9534d0ae5621f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cd6d13f_41cd82a1",
+        "filename": "arch/arm/mach-goldfish/pdev_bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2014-03-17T20:25:29Z",
+      "side": 1,
+      "message": "This is apparently cancelled out by an existing bug that makes the array one element too large; I\u0027ll upload a new patch that fixes both",
+      "parentUuid": "fccd7da7_23ca748b",
+      "revId": "2831de361f4e1ad65065dae71f9534d0ae5621f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
