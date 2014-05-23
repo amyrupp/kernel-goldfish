@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffad7469_099aad61",
+        "filename": "arch/arm/boot/dts/lionhead-motherboard.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2014-05-23T20:36:48Z",
+      "side": 1,
+      "message": "Whitespace error",
+      "revId": "c311161c5f0b3cac47507128f481290f5b5c26b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fb968aa_ca09e3fd",
+        "filename": "drivers/clk/versatile/clk-lionhead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2014-05-23T20:36:48Z",
+      "side": 1,
+      "message": "Removed this since the file is not substantially different from clk-vexpress.c",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 34
+      },
+      "revId": "c311161c5f0b3cac47507128f481290f5b5c26b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
