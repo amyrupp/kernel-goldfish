@@ -132,7 +132,11 @@ struct pt_regs {
 	(!((regs)->pstate & PSR_F_BIT))
 
 #define user_stack_pointer(regs) \
+<<<<<<< HEAD   (1bebc7 platform: goldfish: pipe: don't log when dropping PIPE_ERROR)
 	(!compat_user_mode(regs)) ? ((regs)->sp) : ((regs)->compat_sp)
+=======
+	(!compat_user_mode(regs) ? (regs)->sp : (regs)->compat_sp)
+>>>>>>> BRANCH (597ff3 arm64: Add brackets around user_stack_pointer())
 
 /*
  * Are the current registers suitable for user mode? (used to maintain
