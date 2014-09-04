@@ -16,7 +16,11 @@ config ARM64
 	select DCACHE_WORD_ACCESS
 	select GENERIC_CLOCKEVENTS
 	select GENERIC_CLOCKEVENTS_BROADCAST if SMP
+<<<<<<< HEAD   (1bebc7 platform: goldfish: pipe: don't log when dropping PIPE_ERROR)
 	select GENERIC_EARLY_IOREMAP
+=======
+	select GENERIC_CPU_AUTOPROBE
+>>>>>>> BRANCH (597ff3 arm64: Add brackets around user_stack_pointer())
 	select GENERIC_IOMAP
 	select GENERIC_IRQ_PROBE
 	select GENERIC_IRQ_SHOW
@@ -353,5 +357,8 @@ source "arch/arm64/Kconfig.debug"
 source "security/Kconfig"
 
 source "crypto/Kconfig"
+if CRYPTO
+source "arch/arm64/crypto/Kconfig"
+endif
 
 source "lib/Kconfig"
