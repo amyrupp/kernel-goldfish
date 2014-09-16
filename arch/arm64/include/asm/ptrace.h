@@ -171,6 +171,17 @@ extern unsigned long profile_pc(struct pt_regs *regs);
 #else
 #define profile_pc(regs) instruction_pointer(regs)
 #endif
+<<<<<<< HEAD   (e208a8 Merge branch 'android-3.10' into android-goldfish-3.10)
+=======
+
+/*
+ * True if instr is a 32-bit thumb instruction. This works if instr
+ * is the first or only half-word of a thumb instruction. It also works
+ * when instr holds all 32-bits of a wide thumb instruction if stored
+ * in the form (first_half<<16)|(second_half)
+ */
+#define is_wide_instruction(instr)	((unsigned)(instr) >= 0xe800)
+>>>>>>> BRANCH (3868e7 arm64: restrict effects of ARMV7_COMPAT_CPUINFO to ARMv7 tas)
 
 #endif /* __ASSEMBLY__ */
 #endif

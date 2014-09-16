@@ -271,6 +271,7 @@ static int single_step_handler(unsigned long addr, unsigned int esr,
 	return 0;
 }
 
+<<<<<<< HEAD   (e208a8 Merge branch 'android-3.10' into android-goldfish-3.10)
 /*
  * Breakpoint handler is re-entrant as another breakpoint can
  * hit within breakpoint handler, especically in kprobes.
@@ -314,6 +315,12 @@ static int brk_handler(unsigned long addr, unsigned int esr,
 
 	if (call_break_hook(regs, esr) == DBG_HOOK_HANDLED)
 		return 0;
+=======
+static int brk_handler(unsigned long addr, unsigned int esr,
+		       struct pt_regs *regs)
+{
+	siginfo_t info;
+>>>>>>> BRANCH (3868e7 arm64: restrict effects of ARMV7_COMPAT_CPUINFO to ARMv7 tas)
 
 	if (!user_mode(regs))
 		return -EFAULT;
