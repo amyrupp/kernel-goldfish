@@ -9,7 +9,11 @@ config ARM64
 	select ARM_AMBA
 	select ARM_ARCH_TIMER
 	select ARM_GIC
+<<<<<<< HEAD   (fe058a Revert "goldfish: Disable Seccomp for Intel builds.")
 	select BUILDTIME_EXTABLE_SORT
+=======
+	select AUDIT_ARCH_COMPAT_GENERIC
+>>>>>>> BRANCH (88835a USB: f_rndis: fix compile error)
 	select CLONE_BACKWARDS
 	select COMMON_CLK
 	select CPU_PM if (SUSPEND || CPU_IDLE)
@@ -26,8 +30,12 @@ config ARM64
 	select GENERIC_STRNLEN_USER
 	select GENERIC_TIME_VSYSCALL
 	select HARDIRQS_SW_RESEND
+<<<<<<< HEAD   (fe058a Revert "goldfish: Disable Seccomp for Intel builds.")
 	select HAVE_ARCH_KGDB
 	select HAVE_ARCH_JUMP_LABEL
+=======
+	select HAVE_ARCH_AUDITSYSCALL
+>>>>>>> BRANCH (88835a USB: f_rndis: fix compile error)
 	select HAVE_ARCH_TRACEHOOK
 	select HAVE_DEBUG_BUGVERBOSE
 	select HAVE_DEBUG_KMEMLEAK

@@ -20,14 +20,17 @@
 
 #define pr_fmt(fmt) "hw-breakpoint: " fmt
 
+<<<<<<< HEAD   (fe058a Revert "goldfish: Disable Seccomp for Intel builds.")
 #include <linux/cpu_pm.h>
+=======
+#include <linux/compat.h>
+>>>>>>> BRANCH (88835a USB: f_rndis: fix compile error)
 #include <linux/errno.h>
 #include <linux/hw_breakpoint.h>
 #include <linux/perf_event.h>
 #include <linux/ptrace.h>
 #include <linux/smp.h>
 
-#include <asm/compat.h>
 #include <asm/current.h>
 #include <asm/debug-monitors.h>
 #include <asm/hw_breakpoint.h>
