@@ -179,6 +179,8 @@ void qemu_trace_mmap(struct vm_area_struct *vma)
 	p = d_path(&vma->vm_file->f_path, page, PAGE_SIZE);
 	if (IS_ERR(p))
 		return;
+	if ((vma->vm_flags & VM_EXEC) == 0)
+		return;
 
 	spin_lock_irqsave(&qemu_trace_lock, irq_flags);
 	writel(vma->vm_start, qt_base + (TRACE_DEV_REG_EXECVE_VMSTART << 2));
