@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff081ddb_7a25f949",
+        "filename": "drivers/rtc/rtc-goldfish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2014-12-04T23:24:23Z",
+      "side": 1,
+      "message": "Is there a reason for changing this from \"goldfish_rtc\" to \"goldfish-rtc\"?  I\u0027m not sure it matters in practice (I don\u0027t think anyone\u0027s ever going to probe this from the goldfish bus) but it\u0027s inconsistent with the 3.4 driver and with other goldfish drivers in 3.10.",
+      "range": {
+        "startLine": 150,
+        "startChar": 19,
+        "endLine": 150,
+        "endChar": 20
+      },
+      "revId": "724c35508ba65dae526c3b05229629cb9f81559f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
