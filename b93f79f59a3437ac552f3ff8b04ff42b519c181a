@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44ff9eb8_653406fc",
+        "filename": "drivers/tty/goldfish.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2014-12-12T00:32:18Z",
+      "side": 1,
+      "message": "Can you explain this change?  I don\u0027t like poking at the internals of platform_device.",
+      "range": {
+        "startLine": 253,
+        "startChar": 1,
+        "endLine": 253,
+        "endChar": 44
+      },
+      "revId": "b93f79f59a3437ac552f3ff8b04ff42b519c181a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
