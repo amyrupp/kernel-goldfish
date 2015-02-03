@@ -16,6 +16,24 @@
       "revId": "44f820c281c3e14a9354e287b7e3a53a4d6b2435",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57caf7de_c9bf15dd",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1057369
+      },
+      "writtenOn": "2015-02-03T08:27:56Z",
+      "side": 1,
+      "message": "You\u0027re right. I just updated the commit message.",
+      "parentUuid": "17fddfe8_1fd82777",
+      "revId": "44f820c281c3e14a9354e287b7e3a53a4d6b2435",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
