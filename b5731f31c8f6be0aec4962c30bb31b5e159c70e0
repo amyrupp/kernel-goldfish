@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "50e04e3c_ab6bb99f",
+        "filename": "arch/arm64/configs/ranchu_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1010111
+      },
+      "writtenOn": "2015-04-30T13:13:22Z",
+      "side": 1,
+      "message": "Seem to be missing two other SECMARK config options (CONFIG_NETFILTER_XT_TARGET_CONNSECMARK, CONFIG_NF_CONNTRACK_SECMARK) enabled in android-base.cfg.  Admittedly none of the SECMARK options nor the IP_NF_SECURITY option are hard dependencies for SELinux, but enabled to make network access controls available for use.",
+      "revId": "b5731f31c8f6be0aec4962c30bb31b5e159c70e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50e04e3c_8bc19530",
         "filename": "arch/arm64/configs/ranchu_defconfig",
         "patchSetId": 1
