@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50e04e3c_8bc19530",
+        "filename": "arch/arm64/configs/ranchu_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1010111
+      },
+      "writtenOn": "2015-04-30T12:05:17Z",
+      "side": 1,
+      "message": "Don\u0027t need this last one (selinux\u003d0 support on kernel commandline).",
+      "revId": "b5731f31c8f6be0aec4962c30bb31b5e159c70e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
