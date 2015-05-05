@@ -2111,6 +2111,13 @@ config MIPSR2_TO_R6_EMULATOR
 comment "MIPS R2-to-R6 emulator is only available for UP kernels"
 	depends on SMP && CPU_MIPSR6
 
+config MIPS_GOLDFISH_SWITCH
+	bool "MIPS Goldfish switch class driver"
+	default n
+	depends on MIPS_RANCHU
+	help
+	  Goldfish switch driver implementation for MIPS.
+
 config MIPS_VPE_LOADER
 	bool "VPE loader support."
 	depends on SYS_SUPPORTS_MULTITHREADING && MODULES
