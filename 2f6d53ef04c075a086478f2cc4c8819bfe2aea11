@@ -16,6 +16,24 @@
       "revId": "2f6d53ef04c075a086478f2cc4c8819bfe2aea11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "995834e7_077778fb",
+        "filename": "arch/x86/configs/goldfish_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1057369
+      },
+      "writtenOn": "2015-06-12T15:56:44Z",
+      "side": 0,
+      "message": "See https://android-review.googlesource.com/97021\n\nI didn\u0027t remove these lines manually. If you run\n\n /path/to/aosp/prebuilts/qemu-kernel/build-kernel.sh --arch\u003dx86 --savedefconfig\n\nyou\u0027ll see the same change :) This is just a \"calibration\" step before making any real change to the kernel config.",
+      "parentUuid": "596b1c6a_13b9f6b6",
+      "revId": "2f6d53ef04c075a086478f2cc4c8819bfe2aea11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
