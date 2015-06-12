@@ -34,6 +34,24 @@
       "revId": "2f6d53ef04c075a086478f2cc4c8819bfe2aea11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "997f5421_81a26830",
+        "filename": "arch/x86/configs/goldfish_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2015-06-12T16:25:04Z",
+      "side": 0,
+      "message": "Both of these drivers are gone now, so these config options were no-ops.  Starting with L, the logger runs in userspace, and AlarmManagerService can use timerfd instead of the Android alarm driver.",
+      "parentUuid": "995834e7_077778fb",
+      "revId": "2f6d53ef04c075a086478f2cc4c8819bfe2aea11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
