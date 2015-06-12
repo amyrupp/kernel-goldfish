@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "596b1c6a_13b9f6b6",
+        "filename": "arch/x86/configs/goldfish_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2015-06-12T14:53:14Z",
+      "side": 0,
+      "message": "why this is not needed anymore?",
+      "revId": "2f6d53ef04c075a086478f2cc4c8819bfe2aea11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
