@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e4c398b_2b03fad6",
+        "filename": "arch/mips/goldfish/goldfish-platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-09-25T17:53:39Z",
+      "side": 1,
+      "message": "is there a better place to put this define? Is it goldfish \"hw\" specific?",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "d932d98ecf730718425fecab5b55f56824cb54c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
