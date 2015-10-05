@@ -273,7 +273,12 @@ retry:
 			 * Clear FAULT_FLAG_ALLOW_RETRY to avoid any risk of
 			 * starvation.
 			 */
+<<<<<<< HEAD   (e20f6f ipc/util.c, ipc_rcu_alloc: cacheline align allocation)
 			mm_flags &= ~FAULT_FLAG_ALLOW_RETRY;
+=======
+			flags &= ~FAULT_FLAG_ALLOW_RETRY;
+			flags |= FAULT_FLAG_TRIED;
+>>>>>>> BRANCH (70b780 Initialize msg/shm IPC objects before doing ipc_addid())
 			goto retry;
 		}
 	}
