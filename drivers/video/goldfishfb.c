@@ -142,7 +142,7 @@ static int goldfish_fb_set_par(struct fb_info *info)
 {
 	struct goldfish_fb *fb = container_of(info, struct goldfish_fb, fb);
 	if(fb->rotation != fb->fb.var.rotate) {
-		info->fix.line_length = info->var.xres * 2;
+		info->fix.line_length = info->var.xres * 4;
 		fb->rotation = fb->fb.var.rotate;
 		writel(fb->rotation, fb->reg_base + FB_SET_ROTATION);
 	}
@@ -158,7 +158,7 @@ static int goldfish_fb_pan_display(struct fb_var_screeninfo *var, struct fb_info
 
 	spin_lock_irqsave(&fb->lock, irq_flags);
 	base_update_count = fb->base_update_count;
-	writel(fb->fb.fix.smem_start + fb->fb.var.xres * 2 * var->yoffset, fb->reg_base + FB_SET_BASE);
+	writel(fb->fb.fix.smem_start + fb->fb.var.xres * 4 * var->yoffset, fb->reg_base + FB_SET_BASE);
 	spin_unlock_irqrestore(&fb->lock, irq_flags);
 	wait_event_timeout(fb->wait, fb->base_update_count != base_update_count, HZ / 15);
 	if(fb->base_update_count == base_update_count)
@@ -369,7 +369,7 @@ static int __devinit goldfish_fb_probe(struct platform_device *pdev)
 	//strncpy(fb->fb.fix.id, clcd_name, sizeof(fb->fb.fix.id));
 	fb->fb.fix.type		= FB_TYPE_PACKED_PIXELS;
 	fb->fb.fix.visual = FB_VISUAL_TRUECOLOR;
-	fb->fb.fix.line_length = width * 2;
+	fb->fb.fix.line_length = width * 4;
 	fb->fb.fix.accel	= FB_ACCEL_NONE;
 	fb->fb.fix.ypanstep = 1;
 
@@ -377,20 +377,22 @@ static int __devinit goldfish_fb_probe(struct platform_device *pdev)
 	fb->fb.var.yres		= height;
 	fb->fb.var.xres_virtual	= width;
 	fb->fb.var.yres_virtual	= height * 2;
-	fb->fb.var.bits_per_pixel = 16;
+	fb->fb.var.bits_per_pixel = 32;
 	fb->fb.var.activate	= FB_ACTIVATE_NOW;
 	fb->fb.var.height	= readl(fb->reg_base + FB_GET_PHYS_HEIGHT);
 	fb->fb.var.width	= readl(fb->reg_base + FB_GET_PHYS_WIDTH);
 	fb->fb.var.pixclock	= 10000;
 
-	fb->fb.var.red.offset = 11;
-	fb->fb.var.red.length = 5;
-	fb->fb.var.green.offset = 5;
-	fb->fb.var.green.length = 6;
+	fb->fb.var.transp.offset = 24;
+	fb->fb.var.transp.length = 8;
+	fb->fb.var.red.offset = 16;
+	fb->fb.var.red.length = 8;
+	fb->fb.var.green.offset = 8;
+	fb->fb.var.green.length = 8;
 	fb->fb.var.blue.offset = 0;
-	fb->fb.var.blue.length = 5;
+	fb->fb.var.blue.length = 8;
 
-	framesize = width * height * 2 * 2;
+	framesize = width * height * 2 * 4;
 	ret = goldfish_fb_memblock_map(fb, pdev, framesize);
 	if (ret < 0)
 		ret = goldfish_fb_dma_alloc(fb, pdev, width, height, framesize);
