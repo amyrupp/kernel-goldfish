@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f30ba11_3de76846",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2015-10-14T20:36:03Z",
+      "side": 1,
+      "message": "Indent with tabs",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 4
+      },
+      "revId": "dc39c8b93acdfdd208af7f448c8c5f0c164c1c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa3be81_fb8a6aaa",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2015-10-14T20:36:03Z",
+      "side": 1,
+      "message": "struct fb_config\n\n(The kernel coding standards strongly discourage camel-case and \"typedef struct { ... } type_t\" constructs)",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "dc39c8b93acdfdd208af7f448c8c5f0c164c1c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fa9b65d_13016f84",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2015-10-14T20:36:03Z",
+      "side": 1,
+      "message": "Fix indent",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 4
+      },
+      "revId": "dc39c8b93acdfdd208af7f448c8c5f0c164c1c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fae6a64_f09fedd3",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2015-10-14T20:36:03Z",
+      "side": 1,
+      "message": "Fix indent",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 4
+      },
+      "revId": "dc39c8b93acdfdd208af7f448c8c5f0c164c1c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df39c202_1d62643c",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2015-10-14T20:36:03Z",
+      "side": 1,
+      "message": "Unnecessary",
+      "range": {
+        "startLine": 356,
+        "startChar": 65,
+        "endLine": 356,
+        "endChar": 66
+      },
+      "revId": "dc39c8b93acdfdd208af7f448c8c5f0c164c1c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
