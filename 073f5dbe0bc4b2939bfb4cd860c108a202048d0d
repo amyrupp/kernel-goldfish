@@ -22,6 +22,30 @@
       "revId": "073f5dbe0bc4b2939bfb4cd860c108a202048d0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d952c250_5e0fc546",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2015-10-15T21:04:19Z",
+      "side": 1,
+      "message": "in previous patch, it is using fb-\u003efb.var.bits_per_pixel/8; same crash.",
+      "parentUuid": "1959ba73_3debfb1a",
+      "range": {
+        "startLine": 190,
+        "startChar": 43,
+        "endLine": 190,
+        "endChar": 44
+      },
+      "revId": "073f5dbe0bc4b2939bfb4cd860c108a202048d0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
