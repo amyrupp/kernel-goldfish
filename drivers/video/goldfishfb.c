@@ -48,10 +48,55 @@ enum {
 	FB_SET_BLANK        = 0x18,
 	FB_GET_PHYS_WIDTH   = 0x1c,
 	FB_GET_PHYS_HEIGHT  = 0x20,
+	FB_GET_FORMAT       = 0x24,
 
 	FB_INT_VSYNC             = 1U << 0,
 	FB_INT_BASE_UPDATE_DONE  = 1U << 1
 };
+
+/* These values *must* match the platform definitions found under
+ * hardware/libhardware/include/hardware/hardware.h
+ */
+enum {
+	HAL_PIXEL_FORMAT_RGBA_8888          = 1,
+	HAL_PIXEL_FORMAT_RGBX_8888          = 2,
+	HAL_PIXEL_FORMAT_RGB_888            = 3,
+	HAL_PIXEL_FORMAT_RGB_565            = 4,
+	HAL_PIXEL_FORMAT_BGRA_8888          = 5,
+	HAL_PIXEL_FORMAT_RGBA_5551          = 6,
+	HAL_PIXEL_FORMAT_RGBA_4444          = 7,
+};
+
+struct framebuffer_config {
+	u8 format;
+	u8 bytes_per_pixel;
+	u8 transp_offset;
+	u8 transp_length;
+	u8 red_offset;
+	u8 red_length;
+	u8 green_offset;
+	u8 green_length;
+	u8 blue_offset;
+	u8 blue_length;
+};
+
+static const struct framebuffer_config* get_fb_config_from_format(int format) {
+	// Only configurations supported by the emulator.
+	static const struct framebuffer_config fb_configs[] = {
+		{ HAL_PIXEL_FORMAT_RGB_565, 2, 0, 0, 11, 5, 5, 6, 0, 5 },
+		{ HAL_PIXEL_FORMAT_RGBX_8888, 4, 0, 0, 16, 8, 8, 8, 0, 8 },
+		{ HAL_PIXEL_FORMAT_RGBA_8888, 4, 24, 8, 16, 8, 8, 8, 0, 8 },
+	};
+	const int fb_configs_size =
+		sizeof(fb_configs) / sizeof(fb_configs[0]);
+	int n;
+	for (n = 0; n < fb_configs_size; ++n) {
+		if (format == fb_configs[n].format) {
+			return &fb_configs[n];
+		}
+	}
+	return NULL;
+}
 
 struct goldfish_fb {
 	void __iomem *reg_base;
@@ -63,7 +108,7 @@ struct goldfish_fb {
 	struct fb_info fb;
 	u32			cmap[16];
 #ifdef CONFIG_ANDROID_POWER
-        android_early_suspend_t early_suspend;
+	android_early_suspend_t early_suspend;
 #endif
         bool memblock;
 };
@@ -158,7 +203,9 @@ static int goldfish_fb_pan_display(struct fb_var_screeninfo *var, struct fb_info
 
 	spin_lock_irqsave(&fb->lock, irq_flags);
 	base_update_count = fb->base_update_count;
-	writel(fb->fb.fix.smem_start + fb->fb.var.xres * 2 * var->yoffset, fb->reg_base + FB_SET_BASE);
+	writel(fb->fb.fix.smem_start + fb->fb.var.xres *
+		(fb->fb.var.bits_per_pixel / 8) * var->yoffset,
+		fb->reg_base + FB_SET_BASE);
 	spin_unlock_irqrestore(&fb->lock, irq_flags);
 	wait_event_timeout(fb->wait, fb->base_update_count != base_update_count, HZ / 15);
 	if(fb->base_update_count == base_update_count)
@@ -176,7 +223,7 @@ static void goldfish_fb_early_suspend(android_early_suspend_t *h)
 static void goldfish_fb_late_resume(android_early_suspend_t *h)
 {
 	struct goldfish_fb *fb = container_of(h, struct goldfish_fb, early_suspend);
-        writel(0, fb->reg_base + FB_SET_BLANK);
+	writel(0, fb->reg_base + FB_SET_BLANK);
 }
 #endif
 
@@ -330,7 +377,9 @@ static int __devinit goldfish_fb_probe(struct platform_device *pdev)
 	struct resource *r;
 	struct goldfish_fb *fb;
 	size_t framesize;
-	uint32_t width, height;
+	u32 width, height, format;
+	int bytes_per_pixel;
+	const struct framebuffer_config* fb_config;
 
 	fb = kzalloc(sizeof(*fb), GFP_KERNEL);
 	if(fb == NULL) {
@@ -346,22 +395,27 @@ static int __devinit goldfish_fb_probe(struct platform_device *pdev)
 		ret = -ENODEV;
 		goto err_no_io_base;
 	}
-#if defined(CONFIG_ARM)
-	fb->reg_base = (void __iomem *)IO_ADDRESS(r->start - IO_START);
-#elif defined(CONFIG_X86) || defined(CONFIG_MIPS)
 	fb->reg_base = ioremap(r->start, PAGE_SIZE);
-#else
-#error NOT SUPPORTED
-#endif
+	if (fb->reg_base == NULL) {
+		ret = -ENOMEM;
+		goto err_no_io_base;
+	}
 
 	fb->irq = platform_get_irq(pdev, 0);
-	if(fb->irq < 0) {
+	if (fb->irq <= 0) {
 		ret = -ENODEV;
 		goto err_no_irq;
 	}
 
 	width = readl(fb->reg_base + FB_GET_WIDTH);
 	height = readl(fb->reg_base + FB_GET_HEIGHT);
+	format = readl(fb->reg_base + FB_GET_FORMAT);
+	fb_config = get_fb_config_from_format(format);
+	if (!fb_config) {
+		ret = -EINVAL;
+		goto err_no_irq;
+	}
+	bytes_per_pixel = fb_config->bytes_per_pixel;
 
 	fb->fb.fbops		= &goldfish_fb_ops;
 	fb->fb.flags		= FBINFO_FLAG_DEFAULT;
@@ -369,7 +423,7 @@ static int __devinit goldfish_fb_probe(struct platform_device *pdev)
 	//strncpy(fb->fb.fix.id, clcd_name, sizeof(fb->fb.fix.id));
 	fb->fb.fix.type		= FB_TYPE_PACKED_PIXELS;
 	fb->fb.fix.visual = FB_VISUAL_TRUECOLOR;
-	fb->fb.fix.line_length = width * 2;
+	fb->fb.fix.line_length = width * bytes_per_pixel;
 	fb->fb.fix.accel	= FB_ACCEL_NONE;
 	fb->fb.fix.ypanstep = 1;
 
@@ -377,20 +431,22 @@ static int __devinit goldfish_fb_probe(struct platform_device *pdev)
 	fb->fb.var.yres		= height;
 	fb->fb.var.xres_virtual	= width;
 	fb->fb.var.yres_virtual	= height * 2;
-	fb->fb.var.bits_per_pixel = 16;
+	fb->fb.var.bits_per_pixel = bytes_per_pixel * 8;
 	fb->fb.var.activate	= FB_ACTIVATE_NOW;
 	fb->fb.var.height	= readl(fb->reg_base + FB_GET_PHYS_HEIGHT);
 	fb->fb.var.width	= readl(fb->reg_base + FB_GET_PHYS_WIDTH);
 	fb->fb.var.pixclock	= 10000;
 
-	fb->fb.var.red.offset = 11;
-	fb->fb.var.red.length = 5;
-	fb->fb.var.green.offset = 5;
-	fb->fb.var.green.length = 6;
-	fb->fb.var.blue.offset = 0;
-	fb->fb.var.blue.length = 5;
+	fb->fb.var.red.offset = fb_config->red_offset;
+	fb->fb.var.red.length = fb_config->red_length;
+	fb->fb.var.green.offset = fb_config->green_offset;
+	fb->fb.var.green.length = fb_config->green_length;
+	fb->fb.var.blue.offset = fb_config->blue_offset;
+	fb->fb.var.blue.length = fb_config->blue_length;
+	fb->fb.var.transp.offset = fb_config->transp_offset;
+	fb->fb.var.transp.length = fb_config->transp_length;
 
-	framesize = width * height * 2 * 2;
+	framesize = width * height * 2 * (fb->fb.var.bits_per_pixel / 8);
 	ret = goldfish_fb_memblock_map(fb, pdev, framesize);
 	if (ret < 0)
 		ret = goldfish_fb_dma_alloc(fb, pdev, width, height, framesize);
@@ -440,7 +496,7 @@ static int __devinit goldfish_fb_remove(struct platform_device *pdev)
 	struct goldfish_fb *fb = platform_get_drvdata(pdev);
 
 #ifdef CONFIG_ANDROID_POWER
-        android_unregister_early_suspend(&fb->early_suspend);
+	android_unregister_early_suspend(&fb->early_suspend);
 #endif
 	unregister_framebuffer(&fb->fb);
 	free_irq(fb->irq, fb);
