@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "968019c6_1fc64fa4",
+        "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-10-23T03:56:11Z",
+      "side": 1,
+      "message": "please use struct list_head to link caches.",
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f66f95e4_08b12f19",
+        "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-10-23T03:56:11Z",
+      "side": 1,
+      "message": "might want to use a lock to protect this list",
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56a1415d_65a01ccd",
+        "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-10-23T03:56:11Z",
+      "side": 1,
+      "message": "remove -1 on both sides?",
+      "range": {
+        "startLine": 64,
+        "startChar": 34,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "968019c6_3fcb0bab",
+        "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-10-23T03:56:11Z",
+      "side": 1,
+      "message": "pr_err",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "968019c6_dfcf77b3",
+        "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-10-23T03:56:11Z",
+      "side": 1,
+      "message": "free list or buffer if one of allocs failed.",
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
