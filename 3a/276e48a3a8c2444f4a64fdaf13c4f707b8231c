@@ -1,0 +1,8 @@
+Code-Review+1: Jason Hu <jia-cheng.hu@intel.com>
+Code-Review+2: Jin Qian <jinqian@google.com>
+Verified+1: Jin Qian <jinqian@google.com>
+Submitted-by: Jin Qian <jinqian@google.com>
+Submitted-at: Tue, 27 Oct 2015 18:56:48 +0000
+Reviewed-on: https://android-review.googlesource.com/178612
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.10-l-mr1-dev
