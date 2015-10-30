@@ -58,4 +58,8 @@ obj-$(CONFIG_DEBUG_KMEMLEAK) += kmemleak.o
 obj-$(CONFIG_DEBUG_KMEMLEAK_TEST) += kmemleak-test.o
 obj-$(CONFIG_CLEANCACHE) += cleancache.o
 obj-$(CONFIG_MEMORY_ISOLATION) += page_isolation.o
+<<<<<<< HEAD   (cd2bd0 ranchu: 32 bit framebuffer support)
 obj-$(CONFIG_GENERIC_EARLY_IOREMAP) += early_ioremap.o
+=======
+obj-$(CONFIG_ZSMALLOC)	+= zsmalloc.o
+>>>>>>> BRANCH (52687d selinux: Android kernel compatibility with M userspace)
