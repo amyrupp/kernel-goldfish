@@ -22,6 +22,30 @@
       "revId": "e0ad84a648d3ecc9fe83722ab26f14751a4217df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_6be681d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-11-04T19:04:04Z",
+      "side": 1,
+      "message": "right, the list is a bit long (~38) so not included here. \n\nThis might work better but remote name can still be different from origin.\n\ngit log --oneline remotes/origin/android-goldfish-3.4 ^remotes/origin/android-3.4 -- arch/arm\n\nThe cmd is just to show an idea on how to get the list, i.e. excluding \"android 3.4\" patches from \"goldfish 3.4\" branch, and limit the directory in arch/arm. We will need to replace android-goldfish-3.4 and android-3.4 with actual branch names.",
+      "parentUuid": "76df26f3_23930240",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "e0ad84a648d3ecc9fe83722ab26f14751a4217df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
