@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "36892e3b_e109aeb1",
+        "filename": "drivers/mtd/devices/goldfish_nand.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2015-11-05T20:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f66f95e4_c8ba57f3",
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56a1415d_85a528de",
         "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-23T03:58:43Z",
       "side": 1,
       "message": "move struct defines to header file?",
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36892e3b_331950c8",
+        "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2015-11-05T20:10:07Z",
+      "side": 1,
+      "message": "I prefer to hide the internal structure of the cache from the users, as it is possible to do so in this case.",
+      "parentUuid": "56a1415d_85a528de",
       "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1698aa84_767d7d96",
+        "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2015-11-05T20:10:07Z",
+      "side": 1,
+      "message": "Done. Thanks for the suggestion.",
+      "parentUuid": "968019c6_1fc64fa4",
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f66f95e4_08b12f19",
         "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "f6195673_bf08523c",
+        "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2015-11-05T20:10:07Z",
+      "side": 1,
+      "message": "Updated the comment to document that the caller is responsible to make sure the change to the list is thread-safe.",
+      "parentUuid": "f66f95e4_08b12f19",
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56a1415d_65a01ccd",
         "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
         "patchSetId": 3
@@ -81,6 +153,30 @@
       "writtenOn": "2015-10-23T03:56:11Z",
       "side": 1,
       "message": "remove -1 on both sides?",
+      "range": {
+        "startLine": 64,
+        "startChar": 34,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d69a9277_586c35a1",
+        "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2015-11-05T20:10:07Z",
+      "side": 1,
+      "message": "I prefer leaves optimization to the compiler.\n\nI want to compare the indices of the last items. Added a comment.",
+      "parentUuid": "56a1415d_65a01ccd",
       "range": {
         "startLine": 64,
         "startChar": 34,
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "568ea242_7782e2b8",
+        "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2015-11-05T20:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "968019c6_3fcb0bab",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "968019c6_dfcf77b3",
         "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
         "patchSetId": 3
@@ -127,6 +247,24 @@
       "writtenOn": "2015-10-23T03:56:11Z",
       "side": 1,
       "message": "free list or buffer if one of allocs failed.",
+      "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1698aa84_3b2763f7",
+        "filename": "drivers/mtd/devices/goldfish_nand_cache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2015-11-05T20:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "968019c6_dfcf77b3",
       "revId": "cb45a44f672ae364abd382c3081a86c9fa01fe59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
