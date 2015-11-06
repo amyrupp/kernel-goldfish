@@ -1,0 +1,8 @@
+Code-Review+1: Thomas Keel <thomas.keel@intel.com>
+Code-Review+2: Jin Qian <jinqian@google.com>
+Verified+1: Jin Qian <jinqian@google.com>
+Submitted-by: Jin Qian <jinqian@google.com>
+Submitted-at: Fri, 06 Nov 2015 23:42:57 +0000
+Reviewed-on: https://android-review.googlesource.com/180260
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.18-dev
