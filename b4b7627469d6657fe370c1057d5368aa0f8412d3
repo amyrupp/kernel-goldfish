@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b2597a9_7ee08fbc",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-11-17T18:57:19Z",
+      "side": 0,
+      "message": "R offset 16\nG offset 8\nB offset 0",
+      "range": {
+        "startLine": 78,
+        "startChar": 42,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "b4b7627469d6657fe370c1057d5368aa0f8412d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

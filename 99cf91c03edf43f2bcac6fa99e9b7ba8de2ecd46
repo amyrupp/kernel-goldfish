@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b3453db_5e4f1368",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-11-17T18:57:19Z",
+      "side": 1,
+      "message": "RGB888 and BGRA8888 are new here. Do you know who\u0027s using them and if emulator supports those formats?",
+      "range": {
+        "startLine": 71,
+        "startChar": 40,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "99cf91c03edf43f2bcac6fa99e9b7ba8de2ecd46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b6aafda_c0b794a1",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-11-17T18:57:19Z",
+      "side": 1,
+      "message": "RGB offsets are from higher to lower on left. Is it intended to change them from lower to higher, R offset 0, G offset 8, B offset 16?",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "99cf91c03edf43f2bcac6fa99e9b7ba8de2ecd46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
