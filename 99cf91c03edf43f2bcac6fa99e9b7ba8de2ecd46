@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "db847bce_e5a73a28",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-11-19T20:24:05Z",
+      "side": 1,
+      "message": "emulator doesn\u0027t support those two formats according to external/qemu/hw/android/goldfish/fb.c. It will return \"Unsupported display pixel format\" and exit. I guess it\u0027s not a big issue if no one is really using them but just fyi.",
+      "parentUuid": "db6d5bee_60900675",
+      "range": {
+        "startLine": 71,
+        "startChar": 40,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "99cf91c03edf43f2bcac6fa99e9b7ba8de2ecd46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b6aafda_c0b794a1",
         "filename": "drivers/video/goldfishfb.c",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Yes, this is intended. I believe the code on the left was incorrect. I\u0027ll verify with SwiftShader when I get the chance...",
       "parentUuid": "7b6aafda_c0b794a1",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "99cf91c03edf43f2bcac6fa99e9b7ba8de2ecd46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b816bc7_76ee8574",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2015-11-19T20:24:05Z",
+      "side": 1,
+      "message": "just found out emulator defines rgb from higher bit to lower bit for some reason...\n\n    static const FbConfig fb_configs[] \u003d {\n        { HAL_PIXEL_FORMAT_RGB_565, 16, 2, 0xf800, 0x7e0, 0x1f, 0x0 },\n        { HAL_PIXEL_FORMAT_RGBX_8888, 32, 4, 0xff0000, 0xff00, 0xff, 0x0 },\n        { HAL_PIXEL_FORMAT_RGBA_8888, 32, 4, 0xff0000, 0xff00, 0xff, 0xff000000 },\n        { -1, }",
+      "parentUuid": "d63372d5_5024848b",
       "range": {
         "startLine": 73,
         "startChar": 7,
