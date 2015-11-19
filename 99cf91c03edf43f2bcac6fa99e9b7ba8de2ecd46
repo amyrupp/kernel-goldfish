@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db6d5bee_60900675",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1084468
+      },
+      "writtenOn": "2015-11-19T17:38:47Z",
+      "side": 1,
+      "message": "There are no currently known uses, but these formats are standard Android HAL formats. It would be quite sensible to use them. BGRA_8888 matches the display format on most desktops, so it wouldn\u0027t require any conversion or byte shuffling. RGB_888 saves some memory, so that might also have a future use case.",
+      "parentUuid": "1b3453db_5e4f1368",
+      "range": {
+        "startLine": 71,
+        "startChar": 40,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "99cf91c03edf43f2bcac6fa99e9b7ba8de2ecd46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b6aafda_c0b794a1",
         "filename": "drivers/video/goldfishfb.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-17T18:57:19Z",
       "side": 1,
       "message": "RGB offsets are from higher to lower on left. Is it intended to change them from lower to higher, R offset 0, G offset 8, B offset 16?",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "99cf91c03edf43f2bcac6fa99e9b7ba8de2ecd46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d63372d5_5024848b",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1084468
+      },
+      "writtenOn": "2015-11-19T17:38:47Z",
+      "side": 1,
+      "message": "Yes, this is intended. I believe the code on the left was incorrect. I\u0027ll verify with SwiftShader when I get the chance...",
+      "parentUuid": "7b6aafda_c0b794a1",
       "range": {
         "startLine": 73,
         "startChar": 7,
