@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7b91cf0c_b324308e",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1084468
+      },
+      "writtenOn": "2015-11-20T05:34:03Z",
+      "side": 1,
+      "message": "Indeed it\u0027s no issue. Note that it\u0027s the kernel which retrieves the format to use from the emulator, using the FB_GET_FORMAT register offset (see line 266 below). So making the kernel support more formats just makes it more future proof.",
+      "parentUuid": "db847bce_e5a73a28",
+      "range": {
+        "startLine": 71,
+        "startChar": 40,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "99cf91c03edf43f2bcac6fa99e9b7ba8de2ecd46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b6aafda_c0b794a1",
         "filename": "drivers/video/goldfishfb.c",
         "patchSetId": 1
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "just found out emulator defines rgb from higher bit to lower bit for some reason...\n\n    static const FbConfig fb_configs[] \u003d {\n        { HAL_PIXEL_FORMAT_RGB_565, 16, 2, 0xf800, 0x7e0, 0x1f, 0x0 },\n        { HAL_PIXEL_FORMAT_RGBX_8888, 32, 4, 0xff0000, 0xff00, 0xff, 0x0 },\n        { HAL_PIXEL_FORMAT_RGBA_8888, 32, 4, 0xff0000, 0xff00, 0xff, 0xff000000 },\n        { -1, }",
       "parentUuid": "d63372d5_5024848b",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "99cf91c03edf43f2bcac6fa99e9b7ba8de2ecd46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f642362f_b713e3a7",
+        "filename": "drivers/video/goldfishfb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1084468
+      },
+      "writtenOn": "2015-11-20T05:34:03Z",
+      "side": 1,
+      "message": "Thanks for pointing that out. I don\u0027t think that table is correct though. Note that external/mesa3d/src/egl/drivers/dri2/platform_android.c uses a different layout. I think the authority here is PixelFlinger. See system/core/libpixelflinger/format.cpp. The order of those formats perfectly matches those of the HAL formats (including the 5551 and 4444 formats, which got deprecated from the HAL).\n\nThe seemingly reverse order for RGB_565 is explained by the fact that OpenGL defines pixel layouts by a component type (byte, short, int, float), and a format (RGB, RGBA, RGBX, BGRA, etc). For RGB_565 there isn\u0027t really a component type, so they use GL_UNSINGED_SHORT_5_6_5 to describe the \"type\" of the entire pixel. The red component then comes \"first\" when writing a value from highest to lowest significance.\n\nI think the fb.c table might be a result of two wrongs making a right. :-/ I\u0027ll look into it some more...",
+      "parentUuid": "5b816bc7_76ee8574",
       "range": {
         "startLine": 73,
         "startChar": 7,
