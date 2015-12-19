@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cabe6790_499bc18d",
+        "filename": "arch/arm64/configs/ranchu_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1057368
+      },
+      "writtenOn": "2015-12-19T06:32:20Z",
+      "side": 1,
+      "message": "Ther kernel config language requires that line is \"# CONFIG_X is not set\", as opposed to \"# CONFIG_X\u003dy\"",
+      "revId": "cef99bc08d7ffb5abbc36d0946800b6846251f92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aadcd3fd_5045ac4c",
+        "filename": "arch/arm64/configs/ranchu_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1057368
+      },
+      "writtenOn": "2015-12-19T06:32:20Z",
+      "side": 1,
+      "message": "you have to put \"is not set\" at the end of the line - not just comment out the line, if you want to specifically disable the feature.  To leave it at its default, delete the line completely.",
+      "revId": "cef99bc08d7ffb5abbc36d0946800b6846251f92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
