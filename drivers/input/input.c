@@ -1,7 +1,7 @@
 /*
  * The input core
  *
- * Copyright (c) 1999-2002 Vojtech Pavlik
+ * Copyright (c) 1999-2015 Vojtech Pavlik
  */
 
 /*
@@ -263,18 +263,32 @@ static void input_handle_event(struct input_dev *dev,
 		break;
 
 	case EV_KEY:
-		if (is_event_supported(code, dev->keybit, KEY_MAX) &&
-		    !!test_bit(code, dev->key) != value) {
+		// Kludge:
+		//   The System checks if the 'Q' key is supported. If 'Q' is
+		//   supported, the System deduces that the device has a
+		//   hardware keyboard and does not display the pop-up
+		//   keyboard. (See frameworks/native/services/inputflinger/
+		//   EventHub.cpp)
+		//   In the Emulator, we want to support key input AND have
+		//   the System display the pop-up keyboard. The Emulator
+		//   sets 'Q' as "not supported" (to get the pop-up), but
+		//   expects this code to process the 'Q' if the other similar
+		//   keys are set as "supported."
+		if (is_event_supported(code, dev->keybit, KEY_MAX) ||
+			(code == KEY_Q &&
+			is_event_supported(KEY_P, dev->keybit, KEY_MAX) ) )
+		{
+			if ( !!test_bit(code, dev->key) != value ) {
+				if (value != 2) {
+					__change_bit(code, dev->key);
+					if (value)
+						input_start_autorepeat(dev, code);
+					else
+						input_stop_autorepeat(dev);
+				}
 
-			if (value != 2) {
-				__change_bit(code, dev->key);
-				if (value)
-					input_start_autorepeat(dev, code);
-				else
-					input_stop_autorepeat(dev);
+				disposition = INPUT_PASS_TO_HANDLERS;
 			}
-
-			disposition = INPUT_PASS_TO_HANDLERS;
 		}
 		break;
 
