@@ -1,7 +1,7 @@
 /*
  * The input core
  *
- * Copyright (c) 1999-2002 Vojtech Pavlik
+ * Copyright (c) 1999-2015 Vojtech Pavlik
  */
 
 /*
@@ -279,8 +279,21 @@ static int input_get_disposition(struct input_dev *dev,
 		break;
 
 	case EV_KEY:
-		if (is_event_supported(code, dev->keybit, KEY_MAX)) {
-
+		// Kludge:
+		//   The System checks if the 'Q' key is supported. If 'Q' is
+		//   supported, the System deduces that the device has a
+		//   hardware keyboard and does not display the pop-up
+		//   keyboard. (See frameworks/native/services/inputflinger/
+		//   EventHub.cpp)
+		//   In the Emulator, we want to support key input AND have
+		//   the System display the pop-up keyboard. The Emulator
+		//   sets 'Q' as "not supported" (to get the pop-up), but
+		//   expects this code to process the 'Q' if the other similar
+		//   keys are set as "supported."
+		if (is_event_supported(code, dev->keybit, KEY_MAX) ||
+			(code == KEY_Q &&
+			is_event_supported(KEY_P, dev->keybit, KEY_MAX) ) )
+		{
 			/* auto-repeat bypasses state updates */
 			if (value == 2) {
 				disposition = INPUT_PASS_TO_HANDLERS;
