@@ -478,6 +478,7 @@ config FRONTSWAP
 
 	  If unsure, say Y to enable frontswap.
 
+<<<<<<< HEAD   (c59a99 arm64: ranchu: disable CONFIG_ARCH_VEXPRESS)
 config GENERIC_EARLY_IOREMAP
 	bool
 
@@ -504,6 +505,14 @@ config CMA_DEBUG
 	  messages for every CMA call as well as various messages while
 	  processing calls such as dma_alloc_from_contiguous().
 	  This option does not affect warning and error messages.
+=======
+config ZPOOL
+	tristate "Common API for compressed memory storage"
+	default n
+	help
+	  Compressed memory storage API.  This allows using either zbud or
+	  zsmalloc.
+>>>>>>> BRANCH (5bf739 net: tcp: check for SOCK_DEAD again in tcp_nuke_addr)
 
 config ZSMALLOC
 	bool "Memory allocator for compressed pages"
@@ -527,5 +536,15 @@ config PGTABLE_MAPPING
 	  then you should select this. This causes zsmalloc to use page table
 	  mapping rather than copying for object mapping.
 
-	  You can check speed with zsmalloc benchmark[1].
-	  [1] https://github.com/spartacus06/zsmalloc
+	  You can check speed with zsmalloc benchmark:
+	  https://github.com/spartacus06/zsmapbench
+
+config ZSMALLOC_STAT
+	bool "Export zsmalloc statistics"
+	depends on ZSMALLOC
+	select DEBUG_FS
+	help
+	  This option enables code in the zsmalloc to collect various
+	  statistics about whats happening in zsmalloc and exports that
+	  information to userspace via debugfs.
+	  If unsure, say N.

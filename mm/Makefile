@@ -58,5 +58,9 @@ obj-$(CONFIG_DEBUG_KMEMLEAK) += kmemleak.o
 obj-$(CONFIG_DEBUG_KMEMLEAK_TEST) += kmemleak-test.o
 obj-$(CONFIG_CLEANCACHE) += cleancache.o
 obj-$(CONFIG_MEMORY_ISOLATION) += page_isolation.o
+<<<<<<< HEAD   (c59a99 arm64: ranchu: disable CONFIG_ARCH_VEXPRESS)
 obj-$(CONFIG_GENERIC_EARLY_IOREMAP) += early_ioremap.o
+=======
+obj-$(CONFIG_ZPOOL)	+= zpool.o
+>>>>>>> BRANCH (5bf739 net: tcp: check for SOCK_DEAD again in tcp_nuke_addr)
 obj-$(CONFIG_ZSMALLOC)	+= zsmalloc.o
