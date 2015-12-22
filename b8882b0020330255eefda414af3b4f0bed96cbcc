@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ab2aff4_7773b0ed",
+        "filename": "drivers/input/keyboard/goldfish_events.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2015-12-22T16:47:00Z",
+      "side": 1,
+      "message": "thank you!",
+      "revId": "b8882b0020330255eefda414af3b4f0bed96cbcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
