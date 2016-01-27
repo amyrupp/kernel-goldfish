@@ -22,6 +22,30 @@
       "revId": "868d9855ec6e12c01a5c473923f1892c1bcb35d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14beeac6_5c26cc60",
+        "filename": "build.config.x86_64_ranchu",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2016-01-27T01:36:18Z",
+      "side": 1,
+      "message": "once built, where it is going to be placed? in the prebuilt/qemu-kernel/x86_64/ranchu ?",
+      "parentUuid": "f4b5d6da_f407b8a0",
+      "range": {
+        "startLine": 5,
+        "startChar": 12,
+        "endLine": 5,
+        "endChar": 48
+      },
+      "revId": "868d9855ec6e12c01a5c473923f1892c1bcb35d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
