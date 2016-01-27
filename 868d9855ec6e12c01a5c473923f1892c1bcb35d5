@@ -46,6 +46,30 @@
       "revId": "868d9855ec6e12c01a5c473923f1892c1bcb35d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54c4e260_0a8a4702",
+        "filename": "build.config.x86_64_ranchu",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-01-27T01:39:26Z",
+      "side": 1,
+      "message": "it\u0027s on build server. still need to copy from build server website and create a patch for gerrit.\ne.g. https://android-build-uber.corp.google.com/builds.html?branch\u003dkernel-m-dev-msm-angler-3.10",
+      "parentUuid": "14beeac6_5c26cc60",
+      "range": {
+        "startLine": 5,
+        "startChar": 12,
+        "endLine": 5,
+        "endChar": 48
+      },
+      "revId": "868d9855ec6e12c01a5c473923f1892c1bcb35d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
