@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4b5d6da_f407b8a0",
+        "filename": "build.config.x86_64_ranchu",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-01-27T01:33:25Z",
+      "side": 1,
+      "message": "rename it to kernel-qemu for now. Need to change name to kernel-ranchu once emulator can support new names as we discussed sometime ago, i.e. kernel-goldfish for qmeu1 and kernel-ranchu for qemu2.",
+      "range": {
+        "startLine": 5,
+        "startChar": 12,
+        "endLine": 5,
+        "endChar": 48
+      },
+      "revId": "868d9855ec6e12c01a5c473923f1892c1bcb35d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
