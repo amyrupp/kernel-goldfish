@@ -885,8 +885,13 @@ static int __cpuinit hw_breakpoint_reset_notify(struct notifier_block *self,
 						void *hcpu)
 {
 	int cpu = (long)hcpu;
+<<<<<<< HEAD   (38c922 x86: Enable HIGHMEM support in ranchu defconfig)
 	if (action == CPU_ONLINE)
 		smp_call_function_single(cpu, hw_breakpoint_reset, NULL, 1);
+=======
+	if ((action & ~CPU_TASKS_FROZEN) == CPU_ONLINE)
+		smp_call_function_single(cpu, reset_ctrl_regs, NULL, 1);
+>>>>>>> BRANCH (de7f25 ANDROID: recommended.cfg: Setup verity root A/B)
 	return NOTIFY_OK;
 }
 
