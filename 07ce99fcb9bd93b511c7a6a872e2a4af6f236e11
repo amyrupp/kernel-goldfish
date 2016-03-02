@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e211990a_ed3ca97a",
+        "filename": "arch/arm64/kernel/hw_breakpoint.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2016-03-02T20:32:10Z",
+      "side": 0,
+      "message": "is this merge conflict on the left hand side ?",
+      "revId": "07ce99fcb9bd93b511c7a6a872e2a4af6f236e11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
