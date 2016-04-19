@@ -101,7 +101,7 @@ static void goldfish_pdev_remove(void)
 	pr_err("goldfish_pdev_remove could not find device at %x\n", base);
 }
 
-static int goldfish_new_pdev(void)
+static int goldfish_new_pdev(voidd)
 {
 	struct pdev_bus_dev *dev;
 	u32 name_len;
@@ -109,6 +109,8 @@ static int goldfish_new_pdev(void)
 	int resource_count = 2;
 	u32 base;
 	char *name;
+
+    printk(KERN_ERR "%s: call\n", __FUNCTION__);
 
 	base = readl(pdev_bus_base + PDEV_BUS_IO_BASE);
 
