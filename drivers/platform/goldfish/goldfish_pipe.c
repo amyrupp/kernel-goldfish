@@ -112,6 +112,18 @@
 #define PIPE_WAKE_READ         (1 << 1)  /* pipe can now be read from */
 #define PIPE_WAKE_WRITE        (1 << 2)  /* pipe can now be written to */
 
+#define MAX_PAGES_TO_GRAB 32
+
+#define DEBUG 0
+
+#if DEBUG
+#define DPRINT(dev, ...) { dev_dbg(dev, __VA_ARGS__); }
+#define DERR(dev, ...) { dev_err(dev, __VA_ARGS__); }
+#else
+#define DPRINT(...)
+#define DERR(...)
+#endif
+
 struct access_params {
 	unsigned long channel;
 	u32 size;
@@ -276,6 +288,7 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 	struct goldfish_pipe *pipe = filp->private_data;
 	struct goldfish_pipe_dev *dev = pipe->dev;
 	unsigned long address, address_end;
+	struct page* pages[MAX_PAGES_TO_GRAB] = {};
 	int count = 0, ret = -EINVAL;
 
 	/* If the emulator already closed the pipe, no need to go further */
@@ -300,61 +313,80 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 
 	while (address < address_end) {
 		unsigned long page_end = (address & PAGE_MASK) + PAGE_SIZE;
-		unsigned long next     = page_end < address_end ? page_end
-								: address_end;
-		unsigned long avail    = next - address;
-		int status, wakeBit;
-		struct page *page;
-
-		/* Either vaddr or paddr depending on the device version */
-		unsigned long xaddr;
+		unsigned long next, avail;
+		int status, wakeBit, page_i, num_contiguous_pages;
+		int first_page, last_page, requested_pages;
+		unsigned long paddr, paddr_prev, paddr_i;
 
 		/*
-		 * We grab the pages on a page-by-page basis in case user
-		 * space gives us a potentially huge buffer but the read only
-		 * returns a small amount, then there's no need to pin that
-		 * much memory to the process.
+		 * Attempt to grab multiple physically contiguous pages.
 		 */
 		down_read(&current->mm->mmap_sem);
-		ret = get_user_pages(current, current->mm, address, 1,
-				     !is_write, 0, &page, NULL);
+		first_page = address & PAGE_MASK;
+		last_page = (address_end - 1) & PAGE_MASK;
+		requested_pages = min(last_page - first_page + 1, MAX_PAGES_TO_GRAB);
+		ret = get_user_pages(current, current->mm, first_page,
+				requested_pages, !is_write, 0, pages, NULL);
 		up_read(&current->mm->mmap_sem);
-		if (ret < 0)
-			return ret;
 
-		if (dev->version) {
-			/* Device version 1 or newer (qemu-android) expects the
-			 * physical address. */
-			xaddr = page_to_phys(page) | (address & ~PAGE_MASK);
-		} else {
-			/* Device version 0 (classic emulator) expects the
-			 * virtual address. */
-			xaddr = address;
+		DPRINT(dev, "%s: requested pages: %d %d\n", __FUNCTION__, ret, requested_pages);
+		if (ret == 0) {
+			DERR(dev, "%s: error: (requested pages == 0) (wanted %d)\n",
+					__FUNCTION__, requested_pages);
+			return ret;
 		}
+		if (ret < 0) {
+			DERR(dev, "%s: (requested pages < 0) %d \n",
+				 	__FUNCTION__, requested_pages);
+			return ret;
+		}
+
+		paddr = page_to_phys(pages[0]) | (address & ~PAGE_MASK);
+		paddr_prev = paddr;
+		num_contiguous_pages = ret == 0 ? 0 : 1;
+		for (page_i = 1; page_i < ret; page_i++) {
+			paddr_i = page_to_phys(pages[page_i]) | (address & ~PAGE_MASK);
+			if (paddr_i == paddr_prev + PAGE_SIZE) {
+				page_end += PAGE_SIZE;
+				paddr_prev = paddr_i;
+				num_contiguous_pages++;
+			} else {
+				DPRINT(dev, "%s: discontinuous page boundary: %d pages instead\n",
+						__FUNCTION__, page_i);
+				break;
+			}
+		}
+		DPRINT(dev, "%s: got %d contiguous pages\n", __FUNCTION__, num_contiguous_pages);
+		next = page_end < address_end ? page_end : address_end;
+		avail = next - address;
 
 		/* Now, try to transfer the bytes in the current page */
 		spin_lock_irqsave(&dev->lock, irq_flags);
 		if (access_with_param(dev,
-				      is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
-				      xaddr, avail, pipe, &status)) {
+					is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
+					paddr, avail, pipe, &status)) {
 			writel((u32)(u64)pipe, dev->base + PIPE_REG_CHANNEL);
 #ifdef CONFIG_64BIT
 			writel((u32)((u64)pipe >> 32), dev->base + PIPE_REG_CHANNEL_HIGH);
 #endif
 			writel(avail, dev->base + PIPE_REG_SIZE);
-			writel(xaddr, dev->base + PIPE_REG_ADDRESS);
+			writel(paddr, dev->base + PIPE_REG_ADDRESS);
 #ifdef CONFIG_64BIT
-			writel((u32)((u64)xaddr >> 32), dev->base + PIPE_REG_ADDRESS_HIGH);
+			writel((u32)((u64)paddr >> 32), dev->base + PIPE_REG_ADDRESS_HIGH);
 #endif
 			writel(is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
-			       dev->base + PIPE_REG_COMMAND);
+					dev->base + PIPE_REG_COMMAND);
 			status = readl(dev->base + PIPE_REG_STATUS);
 		}
 		spin_unlock_irqrestore(&dev->lock, irq_flags);
 
-		if (status > 0 && !is_write)
-			set_page_dirty(page);
-		put_page(page);
+		for (page_i = 0; page_i < ret; page_i++) {
+			if (status > 0 && !is_write &&
+				page_i < num_contiguous_pages) {
+				set_page_dirty(pages[page_i]);
+			}
+			put_page(pages[page_i]);
+		}
 
 		if (status > 0) { /* Correct transfer */
 			count += status;
@@ -400,7 +432,7 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 
 		/* Tell the emulator we're going to wait for a wake event */
 		goldfish_cmd(pipe,
-		             is_write ? CMD_WAKE_ON_WRITE : CMD_WAKE_ON_READ);
+		            is_write ? CMD_WAKE_ON_WRITE : CMD_WAKE_ON_READ);
 
 		/* Unlock the pipe, then wait for the wake signal */
 		mutex_unlock(&pipe->lock);
@@ -552,6 +584,7 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 
 	pipe->dev = dev;
 	mutex_init(&pipe->lock);
+	// spin lock init, write head of list, i guess
 	init_waitqueue_head(&pipe->wake_queue);
 
 	/*
