@@ -112,6 +112,18 @@
 #define PIPE_WAKE_READ         (1 << 1)  /* pipe can now be read from */
 #define PIPE_WAKE_WRITE        (1 << 2)  /* pipe can now be written to */
 
+#define MAX_PAGES_TO_GRAB 32
+
+#define DEBUG 0
+
+#if DEBUG
+#define DPRINT(dev, ...) { dev_dbg(dev, __VA_ARGS__); }
+#define DERR(dev, ...) { dev_err(dev, __VA_ARGS__); }
+#else
+#define DPRINT(...)
+#define DERR(...)
+#endif
+
 struct access_params {
 	unsigned long channel;
 	u32 size;
@@ -250,8 +262,9 @@ static int access_with_param(struct goldfish_pipe_dev *dev, const int cmd,
 {
 	struct access_params *aps = dev->aps;
 
-	if (aps == NULL)
+	if (aps == NULL) {
 		return -1;
+	}
 
 	aps->result = INITIAL_BATCH_RESULT;
 	aps->channel = (unsigned long)pipe;
@@ -263,8 +276,9 @@ static int access_with_param(struct goldfish_pipe_dev *dev, const int cmd,
 	 * If the aps->result has not changed, that means
 	 * that the batch command failed
 	 */
-	if (aps->result == INITIAL_BATCH_RESULT)
+	if (aps->result == INITIAL_BATCH_RESULT) {
 		return -1;
+	}
 	*status = aps->result;
 	return 0;
 }
@@ -276,6 +290,8 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 	struct goldfish_pipe *pipe = filp->private_data;
 	struct goldfish_pipe_dev *dev = pipe->dev;
 	unsigned long address, address_end;
+	struct page* pages[MAX_PAGES_TO_GRAB] = {};
+
 	int count = 0, ret = -EINVAL;
 
 	/* If the emulator already closed the pipe, no need to go further */
@@ -299,71 +315,132 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 	address_end = address + bufflen;
 
 	while (address < address_end) {
-		unsigned long page_end = (address & PAGE_MASK) + PAGE_SIZE;
-		unsigned long next     = page_end < address_end ? page_end
-								: address_end;
-		unsigned long avail    = next - address;
-		int status, wakeBit;
-		struct page *page;
-
-		/* Either vaddr or paddr depending on the device version */
-		unsigned long xaddr;
+		unsigned long page_end = (address & PAGE_MASK);
+		unsigned long next, avail;
+		int status, wakeBit, page_i, seg_i, num_contiguous_segments;
+		int first_page, last_page, requested_pages;
+		unsigned long paddr, paddr_start, paddr_prev, paddr_i;
 
 		/*
-		 * We grab the pages on a page-by-page basis in case user
-		 * space gives us a potentially huge buffer but the read only
-		 * returns a small amount, then there's no need to pin that
-		 * much memory to the process.
+		 * Attempt to grab multiple physically contiguous pages.
 		 */
 		down_read(&current->mm->mmap_sem);
-		ret = get_user_pages(current, current->mm, address, 1,
-				     !is_write, 0, &page, NULL);
-		up_read(&current->mm->mmap_sem);
-		if (ret < 0)
-			return ret;
-
-		if (dev->version) {
-			/* Device version 1 or newer (qemu-android) expects the
-			 * physical address. */
-			xaddr = page_to_phys(page) | (address & ~PAGE_MASK);
+		first_page = address & PAGE_MASK;
+		last_page = (address_end - 1) & PAGE_MASK;
+		if (first_page - last_page < PAGE_SIZE) {
+			requested_pages = 1;
 		} else {
-			/* Device version 0 (classic emulator) expects the
-			 * virtual address. */
-			xaddr = address;
+			requested_pages = min((last_page - first_page - 1 + PAGE_SIZE) / PAGE_SIZE, MAX_PAGES_TO_GRAB);
+		}
+		ret = get_user_pages(current, current->mm, first_page,
+				requested_pages, !is_write, 0, pages, NULL);
+		up_read(&current->mm->mmap_sem);
+
+		DPRINT(dev, "%s: requested pages: %d %d\n", __FUNCTION__, ret, requested_pages);
+		if (ret == 0) {
+			DERR(dev, "%s: error: (requested pages == 0) (wanted %d)\n",
+					__FUNCTION__, requested_pages);
+			return ret;
+		}
+		if (ret < 0) {
+			DERR(dev, "%s: (requested pages < 0) %d \n",
+				 	__FUNCTION__, requested_pages);
+			return ret;
 		}
 
-		/* Now, try to transfer the bytes in the current page */
+		/* Now, try to transfer the bytes over all requested pages.
+		 * Attempt to send in contiguous segments if the pages themselves
+		 * are physically contiguous. */
 		spin_lock_irqsave(&dev->lock, irq_flags);
-		if (access_with_param(dev,
-				      is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
-				      xaddr, avail, pipe, &status)) {
-			writel((u32)(u64)pipe, dev->base + PIPE_REG_CHANNEL);
-#ifdef CONFIG_64BIT
-			writel((u32)((u64)pipe >> 32), dev->base + PIPE_REG_CHANNEL_HIGH);
+		status = 0;
+		
+		// State for sending data:
+		// send_current: whether or not to send the current segment.
+		bool send_current = false;
+		// paddr_start: used to track starting physical address
+		// of current longest, unsent contiguous set of pages.
+		paddr_start = page_to_phys(pages[0]);
+		// haserr, errcode: track error codes that pop up and communicate
+		// to the outer loop
+		bool haserr = false;
+		unsigned long errcode = 0;
+		for (page_i = 0; page_i < ret; page_i++) {
+			paddr_i = page_to_phys(pages[page_i]);
+
+			// We send the current segment if:
+			// a. the page is not the last page, but
+			// the next page is physically discontiguous
+			if (ret > 1 && page_i < ret - 1) {
+				send_current =
+					page_to_phys(pages[page_i + 1]) != paddr_i + PAGE_SIZE;
+			// b. if we have run out of pages to send
+			} else {
+				send_current = true;
+			}
+
+			page_end += PAGE_SIZE;
+
+			if (!send_current) { continue; }
+
+			// send current segment. paddr_start refers
+			// to the starting physical address of the current longest
+			// contiguous segment.
+			paddr = paddr_start | (address & ~PAGE_MASK);
+			next = page_end < address_end ? page_end : address_end;
+			avail = next - address;
+
+			// how to maintain and reset paddr_start:
+			if (ret > 1 && page_i < ret - 1) {
+				// to the next page's paddr, if available
+				paddr_start = page_to_phys(pages[page_i + 1]);
+			} else {
+				// if not available, it's over anyway
+			}
+
+			if (access_with_param(dev,
+						is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
+						paddr, avail, pipe, &status)) {
+				writel((u32)(u64)pipe, dev->base + PIPE_REG_CHANNEL);
+#ifdef CONFIBIT
+				writel((u32)((u64)pipe >> 32), dev->base + PIPE_REG_CHANNEL_HIGH);
 #endif
-			writel(avail, dev->base + PIPE_REG_SIZE);
-			writel(xaddr, dev->base + PIPE_REG_ADDRESS);
-#ifdef CONFIG_64BIT
-			writel((u32)((u64)xaddr >> 32), dev->base + PIPE_REG_ADDRESS_HIGH);
+				writel(avail, dev->base + PIPE_REG_SIZE);
+				writel(paddr, dev->base + PIPE_REG_ADDRESS);
+#ifdef CONFIBIT
+				writel((u32)((u64)paddr >> 32), dev->base + PIPE_REG_ADDRESS_HIGH);
 #endif
-			writel(is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
-			       dev->base + PIPE_REG_COMMAND);
-			status = readl(dev->base + PIPE_REG_STATUS);
+				writel(is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
+						dev->base + PIPE_REG_COMMAND);
+				status = readl(dev->base + PIPE_REG_STATUS);
+			}
+
+			if (status < 0) {
+				haserr = true;
+				errcode = status;
+				break;
+			} else if (status > 0) {
+				count += status;
+				address += status;
+			} else {
+				break;
+			}
 		}
+
 		spin_unlock_irqrestore(&dev->lock, irq_flags);
 
-		if (status > 0 && !is_write)
-			set_page_dirty(page);
-		put_page(page);
+		for (page_i = 0; page_i < ret; page_i++) {
+			if (status > 0 && !is_write) {
+				set_page_dirty(pages[page_i]);
+			}
+			put_page(pages[page_i]);
+		}
 
-		if (status > 0) { /* Correct transfer */
-			count += status;
-			address += status;
+		if (!haserr && count > 0) { /* Correct transfer */
 			continue;
-		} else if (status == 0) { /* EOF */
+		} else if (!haserr && count == 0) { /* EOF */
 			ret = 0;
 			break;
-		} else if (status < 0 && count > 0) {
+		} else if (errcode < 0 && count > 0) {
 			/*
 			 * An error occured and we already transfered
 			 * something on one of the previous pages.
@@ -374,9 +451,10 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 			 * cannot change it until we check if any user space
 			 * ABI relies on this behavior.
 			 */
-			if (status != PIPE_ERROR_AGAIN)
+			if (errcode != PIPE_ERROR_AGAIN) {
 				pr_info_ratelimited("goldfish_pipe: backend returned error %d on %s\n",
-					    status, is_write ? "write" : "read");
+						errcode, is_write ? "write" : "read");
+			}
 			ret = 0;
 			break;
 		}
@@ -385,9 +463,9 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 		 * If the error is not PIPE_ERROR_AGAIN, or if we are not in
 		 * non-blocking mode, just return the error code.
 		 */
-		if (status != PIPE_ERROR_AGAIN ||
+		if (errcode != PIPE_ERROR_AGAIN ||
 			(filp->f_flags & O_NONBLOCK) != 0) {
-			ret = goldfish_pipe_error_convert(status);
+			ret = goldfish_pipe_error_convert(errcode);
 			break;
 		}
 
@@ -400,7 +478,7 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 
 		/* Tell the emulator we're going to wait for a wake event */
 		goldfish_cmd(pipe,
-		             is_write ? CMD_WAKE_ON_WRITE : CMD_WAKE_ON_READ);
+		            is_write ? CMD_WAKE_ON_WRITE : CMD_WAKE_ON_READ);
 
 		/* Unlock the pipe, then wait for the wake signal */
 		mutex_unlock(&pipe->lock);
@@ -552,6 +630,7 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 
 	pipe->dev = dev;
 	mutex_init(&pipe->lock);
+	// spin lock init, write head of list, i guess
 	init_waitqueue_head(&pipe->wake_queue);
 
 	/*
