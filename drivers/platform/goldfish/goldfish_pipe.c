@@ -278,6 +278,8 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 	unsigned long address, address_end;
 	int count = 0, ret = -EINVAL;
 
+    // printk(KERN_ERR "%s: buf=0x%lx len=%d is_write=%d\n", __FUNCTION__, buffer, bufflen, is_write);
+
 	/* If the emulator already closed the pipe, no need to go further */
 	if (test_bit(BIT_CLOSED_ON_HOST, &pipe->flags))
 		return -EIO;
@@ -305,20 +307,51 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 		unsigned long avail    = next - address;
 		int status, wakeBit;
 		struct page *page;
+		struct page *page2;
+		struct page *page3;
+		struct page *page4;
+		struct page *page5;
+		struct page *page6;
+		struct page *page7;
+		struct page *page8;
+
+        struct page* pages[8] = {page, page2, page3, page4,
+                                 page5, page6, page7, page8};
 
 		/* Either vaddr or paddr depending on the device version */
 		unsigned long xaddr;
+		unsigned long xaddr2;
+		unsigned long xaddr3;
+		unsigned long xaddr4;
+		unsigned long xaddr5;
+		unsigned long xaddr6;
+		unsigned long xaddr7;
+		unsigned long xaddr8;
 
+    // printk(KERN_ERR "%s: address=0x%lx\n", __FUNCTION__, address);
+    
 		/*
 		 * We grab the pages on a page-by-page basis in case user
 		 * space gives us a potentially huge buffer but the read only
 		 * returns a small amount, then there's no need to pin that
 		 * much memory to the process.
 		 */
+    // printk(KERN_ERR "%s: (loop) addr=0x%lx page_end=0x%lx page=0x%lx...\n", __FUNCTION__, page_end, page);
 		down_read(&current->mm->mmap_sem);
-		ret = get_user_pages(current, current->mm, address, 1,
-				     !is_write, 0, &page, NULL);
+		ret = get_user_pages(current, current->mm, address, 8,
+				     !is_write, 0, pages, NULL);
 		up_read(&current->mm->mmap_sem);
+    // printk(KERN_ERR "%s: (loop) addr=0x%lx page_end=0x%lx page=0x%lx\n", __FUNCTION__, page_end, page);
+        page = pages[0];
+        page2 = pages[1];
+        page3 = pages[2];
+        page4 = pages[3];
+        page5 = pages[4];
+        page6 = pages[5];
+        page7 = pages[6];
+        page8 = pages[7];
+
+
 		if (ret < 0)
 			return ret;
 
@@ -331,6 +364,53 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 			 * virtual address. */
 			xaddr = address;
 		}
+
+			xaddr2 = page_to_phys(page2) | (address & ~PAGE_MASK);
+			xaddr3 = page_to_phys(page3) | (address & ~PAGE_MASK);
+			xaddr4 = page_to_phys(page4) | (address & ~PAGE_MASK);
+
+        if (xaddr2 == xaddr + PAGE_SIZE) {
+            page_end += PAGE_SIZE;
+		    next     = page_end < address_end ? page_end
+		      		: address_end;
+		    avail    = next - address;
+        if (xaddr3 == xaddr2 + PAGE_SIZE) {
+            page_end += PAGE_SIZE;
+		    next     = page_end < address_end ? page_end
+		      		: address_end;
+		    avail    = next - address;
+        if (xaddr4 == xaddr3 + PAGE_SIZE) {
+            page_end += PAGE_SIZE;
+		    next     = page_end < address_end ? page_end
+		      		: address_end;
+		    avail    = next - address;
+        if (xaddr5 == xaddr4 + PAGE_SIZE) {
+            page_end += PAGE_SIZE;
+		    next     = page_end < address_end ? page_end
+		      		: address_end;
+		    avail    = next - address;
+        if (xaddr6 == xaddr5 + PAGE_SIZE) {
+            page_end += PAGE_SIZE;
+		    next     = page_end < address_end ? page_end
+		      		: address_end;
+		    avail    = next - address;
+        if (xaddr7 == xaddr6 + PAGE_SIZE) {
+            page_end += PAGE_SIZE;
+		    next     = page_end < address_end ? page_end
+		      		: address_end;
+		    avail    = next - address;
+        if (xaddr8 == xaddr7 + PAGE_SIZE) {
+            page_end += PAGE_SIZE;
+		    next     = page_end < address_end ? page_end
+		      		: address_end;
+		    avail    = next - address;
+        }
+        }
+        }
+        }
+        }
+        }
+        }
 
 		/* Now, try to transfer the bytes in the current page */
 		spin_lock_irqsave(&dev->lock, irq_flags);
@@ -425,6 +505,8 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 			break;
 		}
 	}
+
+    // printk(KERN_ERR "%s: (done loop)\n", __FUNCTION__);
 	mutex_unlock(&pipe->lock);
 
 	if (ret < 0)
@@ -479,10 +561,12 @@ static unsigned int goldfish_pipe_poll(struct file *filp, poll_table *wait)
 
 static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
 {
+
 	struct goldfish_pipe_dev *dev = dev_id;
 	unsigned long irq_flags;
 	int count = 0;
 
+    // printk(KERN_ERR "%s: irq=%d dev_id=0x%lx\n", __FUNCTION__, irq, dev_id);
 	/*
 	 * We're going to read from the emulator a list of (channel,flags)
 	 * pairs corresponding to the wake events that occured on each
@@ -541,6 +625,7 @@ static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
  */
 static int goldfish_pipe_open(struct inode *inode, struct file *file)
 {
+
 	struct goldfish_pipe *pipe;
 	struct goldfish_pipe_dev *dev = pipe_dev;
 	int32_t status;
@@ -552,6 +637,8 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 
 	pipe->dev = dev;
 	mutex_init(&pipe->lock);
+    printk(KERN_ERR "%s: call. pipe_dev pipe_dev=0x%lx new_pipe_addr=0x%lx file=0x%lx\n", __FUNCTION__, pipe_dev, pipe, file);
+    // spin lock init, write head of list, i guess
 	init_waitqueue_head(&pipe->wake_queue);
 
 	/*
@@ -574,6 +661,8 @@ static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 {
 	struct goldfish_pipe *pipe = filp->private_data;
 
+    printk(KERN_ERR "%s: call. pipe=0x%lx file=0x%lx\n",
+            __FUNCTION__, pipe, filp);
 	/* The guest is closing the channel, so tell the emulator right now */
 	goldfish_cmd(pipe, CMD_CLOSE);
 	kfree(pipe);
@@ -598,6 +687,8 @@ static struct miscdevice goldfish_pipe_device = {
 
 static int goldfish_pipe_probe(struct platform_device *pdev)
 {
+    printk(KERN_ERR "%s: call. platform_device=0x%lx\n",
+            __FUNCTION__, pdev);
 	int err;
 	struct resource *r;
 	struct goldfish_pipe_dev *dev = pipe_dev;
@@ -608,12 +699,15 @@ static int goldfish_pipe_probe(struct platform_device *pdev)
 	spin_lock_init(&dev->lock);
 
 	r = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	if (r == NULL || resource_size(r) < PAGE_SIZE) {
+	// if (r == NULL || resource_size(r) < PAGE_SIZE * 4) {
+	if (r == NULL) {
+    printk(KERN_ERR "%s: call. can't even\n", __FUNCTION__);
 		dev_err(&pdev->dev, "can't allocate i/o page\n");
 		return -EINVAL;
 	}
-	dev->base = devm_ioremap(&pdev->dev, r->start, PAGE_SIZE);
+	dev->base = devm_ioremap(&pdev->dev, r->start, PAGE_SIZE * 8);
 	if (dev->base == NULL) {
+    printk(KERN_ERR "%s: call. can't ioremap 2 pages...\n", __FUNCTION__);
 		dev_err(&pdev->dev, "ioremap failed\n");
 		return -EINVAL;
 	}
