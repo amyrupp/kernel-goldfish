@@ -112,6 +112,18 @@
 #define PIPE_WAKE_READ         (1 << 1)  /* pipe can now be read from */
 #define PIPE_WAKE_WRITE        (1 << 2)  /* pipe can now be written to */
 
+// TODO: Find out why checksum fails when this is set to 16
+// This could be exposing a more general pipe bug
+#define MAX_PAGES_TO_GRAB 8
+
+#define DEBUG 0
+
+#if DEBUG
+#define DPRINT(...) { printk(KERN_ERR __VA_ARGS__); }
+#else
+#define DPRINT(...) 0
+#endif
+
 struct access_params {
 	unsigned long channel;
 	u32 size;
@@ -298,133 +310,151 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 	address = (unsigned long)(void *)buffer;
 	address_end = address + bufflen;
 
-	while (address < address_end) {
-		unsigned long page_end = (address & PAGE_MASK) + PAGE_SIZE;
-		unsigned long next     = page_end < address_end ? page_end
-								: address_end;
-		unsigned long avail    = next - address;
-		int status, wakeBit;
-		struct page *page;
+    while (address < address_end) {
+        unsigned long page_end = (address & PAGE_MASK) + PAGE_SIZE;
+        unsigned long next, avail;
+        int status, wakeBit, page_i, working_ret;
 
-		/* Either vaddr or paddr depending on the device version */
-		unsigned long xaddr;
+        unsigned long xaddr, xaddr_prev, xaddr_i;
 
-		/*
-		 * We grab the pages on a page-by-page basis in case user
-		 * space gives us a potentially huge buffer but the read only
-		 * returns a small amount, then there's no need to pin that
-		 * much memory to the process.
-		 */
-		down_read(&current->mm->mmap_sem);
-		ret = get_user_pages(current, current->mm, address, 1,
-				     !is_write, 0, &page, NULL);
-		up_read(&current->mm->mmap_sem);
-		if (ret < 0)
-			return ret;
+        struct page* pages[MAX_PAGES_TO_GRAB] = {};
 
-		if (dev->version) {
-			/* Device version 1 or newer (qemu-android) expects the
-			 * physical address. */
-			xaddr = page_to_phys(page) | (address & ~PAGE_MASK);
-		} else {
-			/* Device version 0 (classic emulator) expects the
-			 * virtual address. */
-			xaddr = address;
-		}
+        /*
+         * Attempt to grab multiple physically contiguous pages.
+         */
+        down_read(&current->mm->mmap_sem);
+        // Don't grab past the end of bufflen,
+        // or the host will get a unexpectedly big buffer.
+        int requested_pages =
+            MAX_PAGES_TO_GRAB * PAGE_SIZE > bufflen ?
+            (bufflen / PAGE_SIZE + 1) : MAX_PAGES_TO_GRAB;
+        ret = get_user_pages(current, current->mm, address,
+                requested_pages, !is_write, 0, pages, NULL);
+        up_read(&current->mm->mmap_sem);
 
-		/* Now, try to transfer the bytes in the current page */
-		spin_lock_irqsave(&dev->lock, irq_flags);
-		if (access_with_param(dev,
-				      is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
-				      xaddr, avail, pipe, &status)) {
-			writel((u32)(u64)pipe, dev->base + PIPE_REG_CHANNEL);
+        DPRINT("%s: requested pages: %d %d\n", __FUNCTION__, ret, requested_pages);
+        if (ret == 0) {
+            DPRINT("%s: (requested pages == 0) %d %d\n", __FUNCTION__, ret);
+        }
+        if (ret < 0) {
+            DPRINT( "%s: (requested pages < 0) %d %d\n", __FUNCTION__, ret);
+            return ret;
+        }
+
+        xaddr = page_to_phys(pages[0]) | (address & ~PAGE_MASK);
+        xaddr_prev = xaddr;
+        if (ret > 1) {
+            for (page_i = 1; page_i < ret; page_i++) {
+                xaddr_i = page_to_phys(pages[page_i]) | (address & ~PAGE_MASK);
+                if (xaddr_i == xaddr_prev + PAGE_SIZE) {
+                    page_end += PAGE_SIZE;
+                    xaddr_prev = xaddr_i;
+                } else {
+                    DPRINT("%s: discontinuous page boundary: %d pages instead\n",
+                            __FUNCTION__, page_i);
+                    break;
+                }
+            }
+        }
+        next = page_end < address_end ? page_end : address_end;
+        avail = next - address;
+
+        /* Now, try to transfer the bytes in the current page */
+        spin_lock_irqsave(&dev->lock, irq_flags);
+        if (access_with_param(dev,
+                    is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
+                    xaddr, avail, pipe, &status)) {
+            writel((u32)(u64)pipe, dev->base + PIPE_REG_CHANNEL);
 #ifdef CONFIG_64BIT
-			writel((u32)((u64)pipe >> 32), dev->base + PIPE_REG_CHANNEL_HIGH);
+            writel((u32)((u64)pipe >> 32), dev->base + PIPE_REG_CHANNEL_HIGH);
 #endif
-			writel(avail, dev->base + PIPE_REG_SIZE);
-			writel(xaddr, dev->base + PIPE_REG_ADDRESS);
+            writel(avail, dev->base + PIPE_REG_SIZE);
+            writel(xaddr, dev->base + PIPE_REG_ADDRESS);
 #ifdef CONFIG_64BIT
-			writel((u32)((u64)xaddr >> 32), dev->base + PIPE_REG_ADDRESS_HIGH);
+            writel((u32)((u64)xaddr >> 32), dev->base + PIPE_REG_ADDRESS_HIGH);
 #endif
-			writel(is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
-			       dev->base + PIPE_REG_COMMAND);
-			status = readl(dev->base + PIPE_REG_STATUS);
-		}
-		spin_unlock_irqrestore(&dev->lock, irq_flags);
+            writel(is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
+                    dev->base + PIPE_REG_COMMAND);
+            status = readl(dev->base + PIPE_REG_STATUS);
+        }
+        spin_unlock_irqrestore(&dev->lock, irq_flags);
 
-		if (status > 0 && !is_write)
-			set_page_dirty(page);
-		put_page(page);
+        for (page_i = 0; page_i < ret; page_i++) {
+            if (status > 0 && !is_write)
+                set_page_dirty(pages[page_i]);
+            put_page(pages[page_i]);
+        }
 
-		if (status > 0) { /* Correct transfer */
-			count += status;
-			address += status;
-			continue;
-		} else if (status == 0) { /* EOF */
-			ret = 0;
-			break;
-		} else if (status < 0 && count > 0) {
-			/*
-			 * An error occured and we already transfered
-			 * something on one of the previous pages.
-			 * Just return what we already copied and log this
-			 * err.
-			 *
-			 * Note: This seems like an incorrect approach but
-			 * cannot change it until we check if any user space
-			 * ABI relies on this behavior.
-			 */
-			if (status != PIPE_ERROR_AGAIN)
-				pr_info_ratelimited("goldfish_pipe: backend returned error %d on %s\n",
-					    status, is_write ? "write" : "read");
-			ret = 0;
-			break;
-		}
+        if (status > 0) { /* Correct transfer */
+            count += status;
+            address += status;
+            continue;
+        } else if (status == 0) { /* EOF */
+            ret = 0;
+            break;
+        } else if (status < 0 && count > 0) {
+            /*
+             * An error occured and we already transfered
+             * something on one of the previous pages.
+             * Just return what we already copied and log this
+             * err.
+             *
+             * Note: This seems like an incorrect approach but
+             * cannot change it until we check if any user space
+             * ABI relies on this behavior.
+             */
+            if (status != PIPE_ERROR_AGAIN)
+                pr_info_ratelimited("goldfish_pipe: backend returned error %d on %s\n",
+                        status, is_write ? "write" : "read");
+            ret = 0;
+            break;
+        }
 
-		/*
-		 * If the error is not PIPE_ERROR_AGAIN, or if we are not in
-		 * non-blocking mode, just return the error code.
-		 */
-		if (status != PIPE_ERROR_AGAIN ||
-			(filp->f_flags & O_NONBLOCK) != 0) {
-			ret = goldfish_pipe_error_convert(status);
-			break;
-		}
+        /*
+         * If the error is not PIPE_ERROR_AGAIN, or if we are not in
+         * non-blocking mode, just return the error code.
+         */
+        if (status != PIPE_ERROR_AGAIN ||
+                (filp->f_flags & O_NONBLOCK) != 0) {
+            ret = goldfish_pipe_error_convert(status);
+            break;
+        }
 
-		/*
-		 * The backend blocked the read/write, wait until the backend
-		 * tells us it's ready to process more data.
-		 */
-		wakeBit = is_write ? BIT_WAKE_ON_WRITE : BIT_WAKE_ON_READ;
-		set_bit(wakeBit, &pipe->flags);
+        /*
+         * The backend blocked the read/write, wait until the backend
+         * tells us it's ready to process more data.
+         */
+        wakeBit = is_write ? BIT_WAKE_ON_WRITE : BIT_WAKE_ON_READ;
+        set_bit(wakeBit, &pipe->flags);
 
-		/* Tell the emulator we're going to wait for a wake event */
-		goldfish_cmd(pipe,
-		             is_write ? CMD_WAKE_ON_WRITE : CMD_WAKE_ON_READ);
+        /* Tell the emulator we're going to wait for a wake event */
+        goldfish_cmd(pipe,
+                is_write ? CMD_WAKE_ON_WRITE : CMD_WAKE_ON_READ);
 
-		/* Unlock the pipe, then wait for the wake signal */
-		mutex_unlock(&pipe->lock);
+        /* Unlock the pipe, then wait for the wake signal */
+        mutex_unlock(&pipe->lock);
 
-		while (test_bit(wakeBit, &pipe->flags)) {
-			if (wait_event_interruptible(
-					pipe->wake_queue,
-					!test_bit(wakeBit, &pipe->flags))) {
-				ret = -ERESTARTSYS;
-				break;
-			}
+        while (test_bit(wakeBit, &pipe->flags)) {
+            if (wait_event_interruptible(
+                        pipe->wake_queue,
+                        !test_bit(wakeBit, &pipe->flags))) {
+                ret = -ERESTARTSYS;
+                break;
+            }
 
-			if (test_bit(BIT_CLOSED_ON_HOST, &pipe->flags)) {
-				ret = -EIO;
-				break;
-			}
-		}
+            if (test_bit(BIT_CLOSED_ON_HOST, &pipe->flags)) {
+                ret = -EIO;
+                break;
+            }
+        }
 
-		/* Try to re-acquire the lock */
-		if (mutex_lock_interruptible(&pipe->lock)) {
-			ret = -ERESTARTSYS;
-			break;
-		}
-	}
+        /* Try to re-acquire the lock */
+        if (mutex_lock_interruptible(&pipe->lock)) {
+            ret = -ERESTARTSYS;
+            break;
+        }
+    }
+
 	mutex_unlock(&pipe->lock);
 
 	if (ret < 0)
@@ -479,6 +509,7 @@ static unsigned int goldfish_pipe_poll(struct file *filp, poll_table *wait)
 
 static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
 {
+
 	struct goldfish_pipe_dev *dev = dev_id;
 	unsigned long irq_flags;
 	int count = 0;
@@ -541,6 +572,7 @@ static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
  */
 static int goldfish_pipe_open(struct inode *inode, struct file *file)
 {
+
 	struct goldfish_pipe *pipe;
 	struct goldfish_pipe_dev *dev = pipe_dev;
 	int32_t status;
@@ -552,6 +584,8 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 
 	pipe->dev = dev;
 	mutex_init(&pipe->lock);
+    DPRINT("%s: call. pipe_dev pipe_dev=0x%lx new_pipe_addr=0x%lx file=0x%lx\n", __FUNCTION__, pipe_dev, pipe, file);
+    // spin lock init, write head of list, i guess
 	init_waitqueue_head(&pipe->wake_queue);
 
 	/*
@@ -574,6 +608,7 @@ static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 {
 	struct goldfish_pipe *pipe = filp->private_data;
 
+    DPRINT("%s: call. pipe=0x%lx file=0x%lx\n", __FUNCTION__, pipe, filp);
 	/* The guest is closing the channel, so tell the emulator right now */
 	goldfish_cmd(pipe, CMD_CLOSE);
 	kfree(pipe);
@@ -598,6 +633,7 @@ static struct miscdevice goldfish_pipe_device = {
 
 static int goldfish_pipe_probe(struct platform_device *pdev)
 {
+    DPRINT("%s: call. platform_device=0x%lx\n", __FUNCTION__, pdev);
 	int err;
 	struct resource *r;
 	struct goldfish_pipe_dev *dev = pipe_dev;
