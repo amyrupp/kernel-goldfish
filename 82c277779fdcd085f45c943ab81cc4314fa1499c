@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8c4e87d_c2e178b8",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2016-04-19T22:00:33Z",
+      "side": 1,
+      "message": "this block of code needs some refactoring to make it shorter and more straightforward;\nbut can wait till the number is out :)",
+      "revId": "82c277779fdcd085f45c943ab81cc4314fa1499c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
