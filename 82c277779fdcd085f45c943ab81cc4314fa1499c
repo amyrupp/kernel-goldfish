@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e89420c3_fbff2f45",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-04-20T13:00:35Z",
+      "side": 1,
+      "message": "nit: |ret| is the number of pages that are actually pinned by get_user_pages(), and this can be lower than 8, so you will have to consider its value in the code below. It\u0027s probably better at that point to use a common constant definition, and loops to better handle this.",
+      "revId": "82c277779fdcd085f45c943ab81cc4314fa1499c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8c4e87d_c2e178b8",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
@@ -13,6 +30,64 @@
       "writtenOn": "2016-04-19T22:00:33Z",
       "side": 1,
       "message": "this block of code needs some refactoring to make it shorter and more straightforward;\nbut can wait till the number is out :)",
+      "revId": "82c277779fdcd085f45c943ab81cc4314fa1499c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89420c3_3b12777b",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-04-20T13:00:35Z",
+      "side": 1,
+      "message": "Agreed, this needs proper looping. Also, you can compute |next| and |avail| after all the tests, once |page_end| is known for good :)",
+      "parentUuid": "a8c4e87d_c2e178b8",
+      "revId": "82c277779fdcd085f45c943ab81cc4314fa1499c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89420c3_1b15bb62",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-04-20T13:00:35Z",
+      "side": 1,
+      "message": "You also need to call put_page() for every page pinned by get_user_pages() !! See http://www.hep.by/gnu/kernel/kernel-api/API-get-user-pages.html",
+      "revId": "82c277779fdcd085f45c943ab81cc4314fa1499c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89420c3_5b0f4352",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-04-20T13:00:35Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary, since this is used to allocate the I/O memory page used to communicate with the virtual device on the QEMU side, which has nothing to do with the number of pages transferred per operation.",
+      "range": {
+        "startLine": 712,
+        "startChar": 13,
+        "endLine": 712,
+        "endChar": 25
+      },
       "revId": "82c277779fdcd085f45c943ab81cc4314fa1499c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
