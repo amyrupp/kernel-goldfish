@@ -33,6 +33,23 @@
       "revId": "bcbf5b83cceafe716c74cc32fe088aef6bd33873",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89420c3_1bb3fb5c",
+        "filename": "drivers/platform/goldfish/pdev_bus.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-04-21T09:20:48Z",
+      "side": 1,
+      "message": "nit: this should be removed from the final patch.",
+      "revId": "bcbf5b83cceafe716c74cc32fe088aef6bd33873",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
