@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c8e03c3f_18b4b212",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1079748
+      },
+      "writtenOn": "2016-04-21T22:40:16Z",
+      "side": 1,
+      "message": "Actually, the device is supposed to return PIPE_ERROR_AGAIN _only_ if no data was transferred at all.\n\nline 364 should be true in the case of partial transfer. :(",
+      "range": {
+        "startLine": 386,
+        "startChar": 7,
+        "endLine": 386,
+        "endChar": 33
+      },
+      "revId": "a7660105bf8fdbf4995f222c846a6ccfdb8cd8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_d8e40a8a",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
