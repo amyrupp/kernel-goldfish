@@ -83,6 +83,9 @@
 #define PIPE_REG_ACCESS_PARAMS		0x20  /* write: batch access */
 #define PIPE_REG_VERSION		0x24  /* read: device version */
 
+/* track number of bytes sent */
+#define PIPE_REG_SENT_BYTES 0x38
+
 /* list of commands for PIPE_REG_COMMAND */
 #define CMD_OPEN			1  /* open new channel */
 #define CMD_CLOSE			2  /* close channel (from guest) */
@@ -303,12 +306,13 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 		unsigned long next     = page_end < address_end ? page_end
 								: address_end;
 		unsigned long avail    = next - address;
-		int status, wakeBit;
+		int status, wakeBit, sent_bytes;
 		struct page *page;
 
 		/* Either vaddr or paddr depending on the device version */
 		unsigned long xaddr;
 
+        sent_bytes = 0;
 		/*
 		 * We grab the pages on a page-by-page basis in case user
 		 * space gives us a potentially huge buffer but the read only
@@ -349,6 +353,7 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 			writel(is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
 			       dev->base + PIPE_REG_COMMAND);
 			status = readl(dev->base + PIPE_REG_STATUS);
+			sent_bytes = readl(dev->base + PIPE_REG_SENT_BYTES);
 		}
 		spin_unlock_irqrestore(&dev->lock, irq_flags);
 
@@ -376,7 +381,11 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 			 */
 			if (status != PIPE_ERROR_AGAIN)
 				pr_info_ratelimited("goldfish_pipe: backend returned error %d on %s\n",
-					    status, is_write ? "write" : "read");
+						status, is_write ? "write" : "read");
+			// partial send, make goldfish pipe catch up
+			if (status == PIPE_ERROR_AGAIN) {
+				address += sent_bytes;
+			}
 			ret = 0;
 			break;
 		}
