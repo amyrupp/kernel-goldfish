@@ -39,6 +39,24 @@
       "revId": "a7660105bf8fdbf4995f222c846a6ccfdb8cd8cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_98c0c26b",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-04-21T22:41:03Z",
+      "side": 1,
+      "message": "thanks :) not sure if it\u0027s right yet without host side changes, maybe need to change ret as well.",
+      "parentUuid": "c8e03c3f_d8e40a8a",
+      "revId": "a7660105bf8fdbf4995f222c846a6ccfdb8cd8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
