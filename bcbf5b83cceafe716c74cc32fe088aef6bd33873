@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e89420c3_5b7bc348",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-04-21T09:20:24Z",
+      "side": 1,
+      "message": "nit: you probably want to keep leading tabs in this source file, as required by the kernel coding style, for upstreaming purpose.",
+      "revId": "bcbf5b83cceafe716c74cc32fe088aef6bd33873",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89420c3_9bd54b69",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-04-21T09:20:24Z",
+      "side": 1,
+      "message": "nit: I\u0027m not sure this computation is exact, you probably want something like:\n\n   int first_page \u003d address \u0026 PAGE_MASK;\n   int last_page \u003d (address_end - 1) \u0026 PAGE_MASK;\n   int requested_pages \u003d (last_page - first_page + 1);\n   if (requested_pages \u003e MAX_PAGES_TO_GRAB) {\n       requested_pages \u003d MAX_PAGES_TO_GRAB;\n   }\n\n   ret \u003d get_user_pages(current, current-\u003emm, first_page,\n                        requested_pages, !is_write, 0, pages,\n                        NULL);",
+      "revId": "bcbf5b83cceafe716c74cc32fe088aef6bd33873",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
