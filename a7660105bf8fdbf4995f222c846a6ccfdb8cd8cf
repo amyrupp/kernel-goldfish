@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_96ffee75",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-04-22T15:23:06Z",
+      "side": 1,
+      "message": "I guess pipe users have a different idea. Potential alternative solutions might include\n\na) (might imapct performance test on windows) just don\u0027t do the thing where we repeatedly try write() qemu2_send_all, or do it in the outer loop so line 410 can properly handle partial send\nb) (might cause gpu lockup) remove render thread lock and spin on EAGAIN\n\nDoing all of \u0027em doesn\u0027t seem to require much work so.",
+      "parentUuid": "c8e03c3f_18b4b212",
+      "range": {
+        "startLine": 386,
+        "startChar": 7,
+        "endLine": 386,
+        "endChar": 33
+      },
+      "revId": "a7660105bf8fdbf4995f222c846a6ccfdb8cd8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_d8e40a8a",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
