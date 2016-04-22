@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_f6c3daaa",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1079748
+      },
+      "writtenOn": "2016-04-22T16:17:05Z",
+      "side": 1,
+      "message": "Per offline discussion: let\u0027s not loop inside qemu2_send_all.\nLet\u0027s use HANDLE_EINTR there instead.",
+      "parentUuid": "c8e03c3f_96ffee75",
+      "range": {
+        "startLine": 386,
+        "startChar": 7,
+        "endLine": 386,
+        "endChar": 33
+      },
+      "revId": "a7660105bf8fdbf4995f222c846a6ccfdb8cd8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_d8e40a8a",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
