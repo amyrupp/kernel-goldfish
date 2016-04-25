@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e03c3f_e1a82750",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-04-25T22:54:05Z",
+      "side": 1,
+      "message": "did you find out? the define is 32 now",
+      "range": {
+        "startLine": 115,
+        "startChar": 57,
+        "endLine": 115,
+        "endChar": 59
+      },
+      "revId": "84fc358c227fc36bb66ea4e67883647977c925d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_e1c14700",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-04-25T22:54:05Z",
+      "side": 1,
+      "message": "bad format string (or missing an argument)",
+      "range": {
+        "startLine": 337,
+        "startChar": 45,
+        "endLine": 337,
+        "endChar": 51
+      },
+      "revId": "84fc358c227fc36bb66ea4e67883647977c925d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_c1bec37e",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-04-25T22:54:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 341,
+        "startChar": 39,
+        "endLine": 341,
+        "endChar": 43
+      },
+      "revId": "84fc358c227fc36bb66ea4e67883647977c925d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_a190df0b",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-04-25T22:54:05Z",
+      "side": 1,
+      "message": "should this be the new number of pages (calculated in the loop 347-360)?",
+      "range": {
+        "startLine": 383,
+        "startChar": 28,
+        "endLine": 383,
+        "endChar": 31
+      },
+      "revId": "84fc358c227fc36bb66ea4e67883647977c925d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
