@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "289d58d4_61439eef",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-04-25T12:33:40Z",
+      "side": 1,
+      "message": "nit: leading tabs are missing here.",
+      "revId": "891ed5b827cc65a35ca65c2a07bac46b086db66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89420c3_c10fe685",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-04-25T12:33:40Z",
+      "side": 1,
+      "message": "I think |address| should be |first_page| here, otherwise you could overflow (i.e. request more pages than needed).",
+      "revId": "891ed5b827cc65a35ca65c2a07bac46b086db66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c87cbc59_68fef711",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-04-25T12:33:40Z",
+      "side": 1,
+      "message": "If this is an error, you should return immediately, not try to access pages[0] later!",
+      "revId": "891ed5b827cc65a35ca65c2a07bac46b086db66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
