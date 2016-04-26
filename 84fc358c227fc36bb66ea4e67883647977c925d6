@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_044a7651",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-04-26T14:48:30Z",
+      "side": 1,
+      "message": "reason: https://android-review.googlesource.com/#/c/219732/\n\nDone (comment removed)",
+      "parentUuid": "c8e03c3f_e1a82750",
+      "range": {
+        "startLine": 115,
+        "startChar": 57,
+        "endLine": 115,
+        "endChar": 59
+      },
+      "revId": "84fc358c227fc36bb66ea4e67883647977c925d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_e1c14700",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2016-04-25T22:54:05Z",
       "side": 1,
       "message": "bad format string (or missing an argument)",
+      "range": {
+        "startLine": 337,
+        "startChar": 45,
+        "endLine": 337,
+        "endChar": 51
+      },
+      "revId": "84fc358c227fc36bb66ea4e67883647977c925d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_443c7ebc",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-04-26T14:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_e1c14700",
       "range": {
         "startLine": 337,
         "startChar": 45,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_a4310ae7",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-04-26T14:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_c1bec37e",
+      "range": {
+        "startLine": 341,
+        "startChar": 39,
+        "endLine": 341,
+        "endChar": 43
+      },
+      "revId": "84fc358c227fc36bb66ea4e67883647977c925d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_a190df0b",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 8
@@ -82,6 +154,30 @@
       "writtenOn": "2016-04-25T22:54:05Z",
       "side": 1,
       "message": "should this be the new number of pages (calculated in the loop 347-360)?",
+      "range": {
+        "startLine": 383,
+        "startChar": 28,
+        "endLine": 383,
+        "endChar": 31
+      },
+      "revId": "84fc358c227fc36bb66ea4e67883647977c925d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_843686da",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-04-26T14:48:30Z",
+      "side": 1,
+      "message": "According to the docs, it should just be the # pages successfully obtained, which \u003d\u003d ret.",
+      "parentUuid": "c8e03c3f_a190df0b",
       "range": {
         "startLine": 383,
         "startChar": 28,
