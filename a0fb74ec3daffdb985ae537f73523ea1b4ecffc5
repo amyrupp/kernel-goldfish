@@ -16,6 +16,24 @@
       "revId": "a0fb74ec3daffdb985ae537f73523ea1b4ecffc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_b4c37699",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-04-28T16:53:51Z",
+      "side": 1,
+      "message": "Argh! Looks like I updated the commit message, but not the code in the commit :p",
+      "parentUuid": "08c41560_18c70924",
+      "revId": "a0fb74ec3daffdb985ae537f73523ea1b4ecffc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
