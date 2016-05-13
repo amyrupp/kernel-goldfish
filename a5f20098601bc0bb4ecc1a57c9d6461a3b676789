@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_6638e6c3",
+        "filename": "build.config.net_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1098523
+      },
+      "writtenOn": "2016-05-13T23:36:05Z",
+      "side": 1,
+      "message": "For all of them, ARCH\u003dum and SUBARCH\u003dx86_64. These are for the UML and it should work with arm/x86, both 32 and 64-bit. If it fails to build the uml for any of them with this, please let me know i will take a look.",
+      "parentUuid": "d242b02f_46420a53",
+      "revId": "a5f20098601bc0bb4ecc1a57c9d6461a3b676789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_a631eef5",
         "filename": "build.config.net_test",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-13T23:27:28Z",
       "side": 1,
       "message": "is it ok to leave this empty since goldfish does define it to compile.",
+      "revId": "a5f20098601bc0bb4ecc1a57c9d6461a3b676789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_c6051a06",
+        "filename": "build.config.net_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1098523
+      },
+      "writtenOn": "2016-05-13T23:36:05Z",
+      "side": 1,
+      "message": "Yes thats correct.",
+      "parentUuid": "d242b02f_a631eef5",
       "revId": "a5f20098601bc0bb4ecc1a57c9d6461a3b676789",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
