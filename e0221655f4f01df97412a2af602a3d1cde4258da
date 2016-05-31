@@ -22,6 +22,30 @@
       "revId": "e0221655f4f01df97412a2af602a3d1cde4258da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_bcf08dd6",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-05-31T19:58:00Z",
+      "side": 1,
+      "message": "this \u0027access with params\u0027 is an optional feature: emulator and driver both support a fallback interface accessing one 4-byte int at a time\nThat\u0027s why it shouldn\u0027t fail here. Also, that\u0027s why we need to free the allocated memory - because the kernel would keep working and driver won\u0027t be unloaded - we\u0027ll just keep that allocated memory and won\u0027t use it anymore",
+      "parentUuid": "79700dc4_99683b75",
+      "range": {
+        "startLine": 676,
+        "startChar": 1,
+        "endLine": 676,
+        "endChar": 25
+      },
+      "revId": "e0221655f4f01df97412a2af602a3d1cde4258da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
