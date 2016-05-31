@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79700dc4_99683b75",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-05-31T18:03:52Z",
+      "side": 1,
+      "message": "How about checking error from setup_access_params_addr and let probe fail if so. Memory allocated by devm_kalloc will be freed automatically when driver is unloaded.",
+      "range": {
+        "startLine": 676,
+        "startChar": 1,
+        "endLine": 676,
+        "endChar": 25
+      },
+      "revId": "e0221655f4f01df97412a2af602a3d1cde4258da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
