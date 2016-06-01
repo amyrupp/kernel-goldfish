@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19af1163_29e52918",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:38:39Z",
+      "side": 0,
+      "message": "optional, might be safer to fail probe early if we run this kernel with classic emulator.",
+      "revId": "fd293de8f616e88d84615e5f56fad0a93e89b53d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

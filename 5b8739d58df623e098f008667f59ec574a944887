@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79700dc4_39280f1e",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:38:39Z",
+      "side": 1,
+      "message": "use dev_dbg instead?",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_2928c91d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:38:39Z",
+      "side": 1,
+      "message": "how about requested_pages \u003d max(last_page - first_page + 1, MAX_PAGES_TO_GRAB); ?",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 3
+      },
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_c9d2553d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:38:39Z",
+      "side": 1,
+      "message": "dev_err for this line, maybe remove DPRINT @333?\n\nIs ret \u003d\u003d 0 an error or does it mean os doesn\u0027t have enough resource to pin any page? If the later, how about just continue the loop to try again?",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_a9c9198c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:38:39Z",
+      "side": 1,
+      "message": "dev_err",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_4c8af327",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:38:39Z",
+      "side": 1,
+      "message": "now this is always physical. how about rename it to paddr?",
+      "range": {
+        "startLine": 345,
+        "startChar": 2,
+        "endLine": 345,
+        "endChar": 7
+      },
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_2c3d3719",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:38:39Z",
+      "side": 1,
+      "message": "For example, if get_user_pages gets two physically contiguous chunks of pages, current code seems write the first chunk only and put both, then try to get the second chunk with a new start addr? Can we change the code to handle both chunks?",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_a9e6f94e",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:38:39Z",
+      "side": 1,
+      "message": "Does tab change here and below fix error or warning from checkpatch.pl? I\u0027d recommend not modifying format/style unless it fixes something. Reasons are that they\u0027re not related with the change itself and they might cause merge conflicts with android common branch if there\u0027s a change on same line from upstream.",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_c9c815bc",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:38:39Z",
+      "side": 1,
+      "message": "Is this dprint still needed? how about comments @588?",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_29ad29f7",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:38:39Z",
+      "side": 1,
+      "message": "is this still necessary?",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_c9b1f555",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:38:39Z",
+      "side": 1,
+      "message": "is this still necessary?",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
