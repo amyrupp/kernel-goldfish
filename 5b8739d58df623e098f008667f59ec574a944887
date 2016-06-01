@@ -99,6 +99,23 @@
     },
     {
       "key": {
+        "uuid": "19af1163_6c6a4f03",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-01T01:49:21Z",
+      "side": 1,
+      "message": "btw, I \"think\" you can check if pages are physically contiguous by checking page frame numbers. Haven\u0027t verified it myself though.",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_2c3d3719",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 12
