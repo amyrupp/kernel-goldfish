@@ -289,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "1990f1c9_be69190f",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-02T18:01:59Z",
+      "side": 1,
+      "message": "1) Gotcha; working on it at the moment, it seems a bit fiddly but should work.\n2) That agrees with my observations as well, the contiguousness depends highly on luck and shows up more often when pipe traffic is very heavy.",
+      "parentUuid": "1990f1c9_de37c539",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_a9e6f94e",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 12
