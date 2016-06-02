@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59a269c0_099e71cc",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-06-02T17:01:51Z",
+      "side": 1,
+      "message": "you can actually apply this \u0027bitwise or\u0027 later, after checking the pages - it\u0027s needed just to move the pointer inside of the page, always by the same offset. Same for the operation in the loop",
+      "range": {
+        "startLine": 344,
+        "startChar": 32,
+        "endLine": 344,
+        "endChar": 58
+      },
+      "revId": "6476de19e3f53a013d9ef8a6d832865622a1cc91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
