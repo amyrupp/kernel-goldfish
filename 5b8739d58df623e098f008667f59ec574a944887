@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1990f1c9_1e9e8d68",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-02T17:58:02Z",
+      "side": 1,
+      "message": "we can enable dynamic debugging and we can enable/disable output at runtime.\n\nhttps://www.kernel.org/doc/Documentation/dynamic-debug-howto.txt\n\nSorry should be more clear, I meant to replace DPRINT with dev_dbg or dev_err since #if DEBUG is no longer necessary with dynamic debugging.",
+      "parentUuid": "59a269c0_49c11944",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_2928c91d",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 12
@@ -247,6 +265,24 @@
       "side": 1,
       "message": "You mean discontiguous, right? That seems like a good thing to try. I\u0027ll look into it.",
       "parentUuid": "19af1163_2c3d3719",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1990f1c9_de37c539",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-02T17:58:02Z",
+      "side": 1,
+      "message": "Right, to clarify, it\u0027s something like pfn \u003d 1, 2, 3, 6, 7.\n\nMainly two issues here.\n\n1) do 1, 2, 3, 6, 7 in one iteration, instead of that writing 1, 2, 3 only, then call get_user_pages for 6, 7 in next iteration for write. \n\n2) mentioned in another comments, it\u0027s really just lucky to get contiguous pages from get_user_pages, probably when memory pressure is low and fragmentation is low. I\u0027d try tons of transfers and monitor how many contiguous pages we can get over time. But you can do that for next patch on tuning max_pages : )",
+      "parentUuid": "59a269c0_09667117",
       "revId": "5b8739d58df623e098f008667f59ec574a944887",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
