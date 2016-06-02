@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "59a269c0_49c11944",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-02T16:38:24Z",
+      "side": 1,
+      "message": "Done. BTW, how do we show the output of dev_dbg?",
+      "parentUuid": "79700dc4_39280f1e",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_2928c91d",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 12
@@ -30,6 +48,30 @@
       "writtenOn": "2016-06-01T01:38:39Z",
       "side": 1,
       "message": "how about requested_pages \u003d max(last_page - first_page + 1, MAX_PAGES_TO_GRAB); ?",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 3
+      },
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59a269c0_09c2f117",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-02T16:38:24Z",
+      "side": 1,
+      "message": "Done (min)",
+      "parentUuid": "19af1163_2928c91d",
       "range": {
         "startLine": 325,
         "startChar": 2,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "59a269c0_89d601d8",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-02T16:38:24Z",
+      "side": 1,
+      "message": "Yeah, ret \u003d\u003d 0 means we couldn\u0027t get any user pages. In this case, the transfer just fails. Don\u0027t think it\u0027s a good idea to try again, since transfers are re-tried depending on usage case from both host/guest.\n\n(dev_err done)",
+      "parentUuid": "19af1163_c9d2553d",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_a9c9198c",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 12
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "59a269c0_69d3bde9",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-02T16:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19af1163_a9c9198c",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_4c8af327",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 12
@@ -87,6 +165,30 @@
       "writtenOn": "2016-06-01T01:38:39Z",
       "side": 1,
       "message": "now this is always physical. how about rename it to paddr?",
+      "range": {
+        "startLine": 345,
+        "startChar": 2,
+        "endLine": 345,
+        "endChar": 7
+      },
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59a269c0_29ddb5f0",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-02T16:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19af1163_4c8af327",
       "range": {
         "startLine": 345,
         "startChar": 2,
@@ -133,6 +235,24 @@
     },
     {
       "key": {
+        "uuid": "59a269c0_09667117",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-02T16:38:24Z",
+      "side": 1,
+      "message": "You mean discontiguous, right? That seems like a good thing to try. I\u0027ll look into it.",
+      "parentUuid": "19af1163_2c3d3719",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_a9e6f94e",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 12
@@ -144,6 +264,24 @@
       "writtenOn": "2016-06-01T01:38:39Z",
       "side": 1,
       "message": "Does tab change here and below fix error or warning from checkpatch.pl? I\u0027d recommend not modifying format/style unless it fixes something. Reasons are that they\u0027re not related with the change itself and they might cause merge conflicts with android common branch if there\u0027s a change on same line from upstream.",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59a269c0_a97425be",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-02T16:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19af1163_a9e6f94e",
       "revId": "5b8739d58df623e098f008667f59ec574a944887",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -184,6 +322,24 @@
     },
     {
       "key": {
+        "uuid": "59a269c0_897a81a7",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-02T16:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19af1163_29ad29f7",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_c9b1f555",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 12
@@ -195,6 +351,24 @@
       "writtenOn": "2016-06-01T01:38:39Z",
       "side": 1,
       "message": "is this still necessary?",
+      "revId": "5b8739d58df623e098f008667f59ec574a944887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59a269c0_69773dc1",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-02T16:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19af1163_c9b1f555",
       "revId": "5b8739d58df623e098f008667f59ec574a944887",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
