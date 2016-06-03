@@ -22,6 +22,30 @@
       "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_1e98ad2c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-03T00:38:46Z",
+      "side": 1,
+      "message": "complexity and readability are issues with implementation that we need to and can improve. Walking through page tables, vmas are no small overhead and it\u0027s a total waste of precious emulator cpu time that we can save. Not to mention upstream folks will definitely push it back. We all want to optimize this code path in a right way : )",
+      "parentUuid": "2644b287_5e1355a7",
+      "range": {
+        "startLine": 354,
+        "startChar": 38,
+        "endLine": 357,
+        "endChar": 63
+      },
+      "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
