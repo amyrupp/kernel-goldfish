@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "2644b287_fe8221a9",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-03T21:10:16Z",
+      "side": 1,
+      "message": "don\u0027t need this. just pass full size to get_user_pages",
+      "range": {
+        "startLine": 337,
+        "startChar": 2,
+        "endLine": 337,
+        "endChar": 17
+      },
+      "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a682624f_7257184a",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-03T21:10:16Z",
+      "side": 1,
+      "message": "merge to one message \n\ne.g.\n\nif (ret \u003c\u003d 0) {\n   dev_err(dev, \"%s: get_user_pages error: %d (requested %d pages)\\n\",\n           __FUNCTION__, ret, nr_pages);\n   ...\n}",
+      "range": {
+        "startLine": 342,
+        "startChar": 1,
+        "endLine": 352,
+        "endChar": 3
+      },
+      "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_be5ff932",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-03T21:10:16Z",
+      "side": 1,
+      "message": "no need to pre-compute this. just go through pages and update start and size, accordingly, write previous contiguous chunk when current page is not next to previous one.",
+      "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2644b287_5e1355a7",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 18
@@ -42,6 +105,29 @@
         "startChar": 38,
         "endLine": 357,
         "endChar": 63
+      },
+      "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a682624f_12180c10",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-03T21:10:16Z",
+      "side": 1,
+      "message": "not sure why we need to store all status. \n\nBelow might be a cleaner way to do this. Please let me know if anything doesn\u0027t fit your current design.\n\nwhile (addr \u003c end) {\n\n     ret \u003d get_user_pages(..., pages, ...)\n\n     init paddr, size for first page\n\n     for (i \u003d 0; i \u003c ret; i++) {\n           \n           curr_pfn \u003d page_to_pfn(pages[i])\n           if (curr_pfn \u003d\u003d prev_pfn + 1) {\n                 update size\n                 prev_pfn \u003d curr_pfn\n                 continue\n           }\n\n           prev_pfn \u003d curr_pfn\n           fixup size for last page (end)\n\nretry:\n           // move transfer code to a separate function\n           status \u003d transfer (paddr, size)\n\n           if (status \u003e 0) { \n              if (fully transferred) {\n                 update paddr, size to current page, continue\n              }\n              else if (partially transferred) {\n                 update paddr and size for remaining buffer, goto retry\n              }              \n           }\n\n           if (status \u003c\u003d 0) {\n                 if (EOF or not again or non_blocking) { break }\n                 // move wait code to a separate function\n                 wait for pipe and goto retry\n           }\n     }\n\n     for (i \u003d 0; i \u003c ret; i++)\n          set_dirty, put\n\n     if (error)\n          break;\n\n     update addr\n}",
+      "range": {
+        "startLine": 410,
+        "startChar": 10,
+        "endLine": 424,
+        "endChar": 13
       },
       "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
