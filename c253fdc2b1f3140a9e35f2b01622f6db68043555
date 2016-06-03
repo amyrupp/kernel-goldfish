@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2644b287_5e1355a7",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-06-03T00:20:25Z",
+      "side": 1,
+      "message": "I really doubt it is worth the efforts. The only thing that\u0027s duplicated is a call to pin/unpin physical pages. Do we know if it\u0027s really taking that much time?\nThe function is becoming more and more complicated, it\u0027s soon to become unreadable",
+      "range": {
+        "startLine": 354,
+        "startChar": 38,
+        "endLine": 357,
+        "endChar": 63
+      },
+      "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
