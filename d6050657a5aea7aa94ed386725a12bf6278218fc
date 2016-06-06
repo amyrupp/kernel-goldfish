@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63677c0f_38b569f0",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-06-06T17:15:40Z",
+      "side": 1,
+      "message": "nit: let\u0027s not add additional 128/256 byte memset to 0 here, as we will know for sure how many elements in the array are set",
+      "range": {
+        "startLine": 293,
+        "startChar": 38,
+        "endLine": 293,
+        "endChar": 44
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_9b226fee",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-06-06T17:15:40Z",
+      "side": 1,
+      "message": "if ret is 1, the second condition is false anyway: \"0 \u003c 0\"",
+      "range": {
+        "startLine": 366,
+        "startChar": 7,
+        "endLine": 366,
+        "endChar": 18
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_9bd7cf01",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-06-06T17:15:40Z",
+      "side": 1,
+      "message": "min(page_end, address_end)",
+      "range": {
+        "startLine": 382,
+        "startChar": 10,
+        "endLine": 382,
+        "endChar": 58
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_7b1afbbe",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-06-06T17:15:40Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 47
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
