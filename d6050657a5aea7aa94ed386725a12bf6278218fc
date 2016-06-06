@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "63677c0f_fbf92b59",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "plz remove this code. See line 337.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 6
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_fbab6b29",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "kernel style prefers no brace for single line statement. \n\nhttps://www.kernel.org/doc/Documentation/CodingStyle\n\nDo not unnecessarily use braces where a single statement will do.\n\n\tif (condition)\n\t\taction();",
+      "range": {
+        "startLine": 265,
+        "startChar": 18,
+        "endLine": 265,
+        "endChar": 19
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_9ba82f2f",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "no brace.",
+      "range": {
+        "startLine": 279,
+        "startChar": 42,
+        "endLine": 279,
+        "endChar": 43
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63677c0f_38b569f0",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 21
@@ -18,6 +87,190 @@
         "startChar": 38,
         "endLine": 293,
         "endChar": 44
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_fb95ab9a",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "plz remove unused vars.",
+      "range": {
+        "startLine": 320,
+        "startChar": 31,
+        "endLine": 320,
+        "endChar": 61
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8333901f_2108ee85",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 322,
+        "startChar": 36,
+        "endLine": 322,
+        "endChar": 46
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_dbca27b4",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "too many tabs on 331 and 332 : )\n\nWe already check address \u003c address_end on top so last_page \u003e\u003d first_page. Seems (last_page - first_page + PAGE_SIZE) / PAGE_SIZE should do it and we don\u0027t need \"max(1,  \"?",
+      "range": {
+        "startLine": 330,
+        "startChar": 20,
+        "endLine": 332,
+        "endChar": 30
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_9b8fcfe2",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "Note dev_dbg uses \"struct dev\" as first parameter instead of \"struct goldfish_pipe_dev\" here.\n\nIf getting struct dev is a bit trouble, you can use pr_debug(\"%s: ...\") and it will be disabled by default. When you need to enable debug prints, add \"#define DEBUG\" in the beginning of this file or \"CFLAGS_[filename].o :\u003d -DDEBUG\" in Makefile.",
+      "range": {
+        "startLine": 337,
+        "startChar": 2,
+        "endLine": 337,
+        "endChar": 14
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_bb5df308",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "pr_err(\"%s: ... )",
+      "range": {
+        "startLine": 339,
+        "startChar": 3,
+        "endLine": 339,
+        "endChar": 11
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_db6c678e",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "why not set status \u003d 0 at line 320?",
+      "range": {
+        "startLine": 348,
+        "startChar": 2,
+        "endLine": 348,
+        "endChar": 13
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_1ba65f20",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "plz remove this.",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 2
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_dbaf87ef",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "plz use /* */ comments.\n\nhttps://www.kernel.org/doc/Documentation/CodingStyle\n\nLinux style for comments is the C89 \"/* ... */\" style.\nDon\u0027t use C99-style \"// ...\" comments.",
+      "range": {
+        "startLine": 350,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 4
       },
       "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -48,6 +301,29 @@
     },
     {
       "key": {
+        "uuid": "a3bb349f_aa57cf17",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "Seems 363 - 376 is equivalent with moving line 374 up.\n\npage_end +\u003d PAGE_SIZE;\n\nif (ret \u003e 1 \u0026\u0026 page_i \u003c ret - 1 \u0026\u0026\n    page_to_phys(pages[page_i + 1]) \u003d\u003d paddr_i + PAGE_SIZE))              \n          continue;\n\n... resume line 378 ...\n\nand you can remove variable send_current.",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 35
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63677c0f_9bd7cf01",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 21
@@ -71,6 +347,259 @@
     },
     {
       "key": {
+        "uuid": "8333901f_81e45af0",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "page_i + 1 \u003c ret should be sufficient since for loop will end.",
+      "range": {
+        "startLine": 386,
+        "startChar": 7,
+        "endLine": 386,
+        "endChar": 34
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8333901f_61e956c4",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "plz remove else.",
+      "range": {
+        "startLine": 389,
+        "startChar": 4,
+        "endLine": 391,
+        "endChar": 4
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8333901f_21b62ee7",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "one less tab or align it with (",
+      "range": {
+        "startLine": 394,
+        "startChar": 5,
+        "endLine": 394,
+        "endChar": 6
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8333901f_81abba7d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 395,
+        "startChar": 5,
+        "endLine": 395,
+        "endChar": 6
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8333901f_01bfaab5",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 6
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8333901f_211aaebd",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "I feel it looks simpler with below code instead.\n\nif (status \u003c\u003d 0)\n     break;\n\ncount +\u003d status;\naddress +\u003d status;\n\njust pass status to outer loop for errors/eof.",
+      "range": {
+        "startLine": 410,
+        "startChar": 3,
+        "endLine": 419,
+        "endChar": 4
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8333901f_810f3a7e",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "status \u003e 0",
+      "range": {
+        "startLine": 431,
+        "startChar": 7,
+        "endLine": 431,
+        "endChar": 13
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8333901f_417ed2cf",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "status \u003d\u003d 0",
+      "range": {
+        "startLine": 433,
+        "startChar": 13,
+        "endLine": 433,
+        "endChar": 34
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8333901f_a1251efa",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "status \u003c 0",
+      "range": {
+        "startLine": 436,
+        "startChar": 13,
+        "endLine": 436,
+        "endChar": 20
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8333901f_01232af4",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "plz keep brace as you did here. need braces for multi-line statement.",
+      "range": {
+        "startLine": 447,
+        "startChar": 35,
+        "endLine": 447,
+        "endChar": 37
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_9b926fb0",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "plz restore the space so that one less diff : )",
+      "range": {
+        "startLine": 474,
+        "startChar": 13,
+        "endLine": 474,
+        "endChar": 14
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63677c0f_7b1afbbe",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 21
@@ -82,6 +611,30 @@
       "writtenOn": "2016-06-06T17:15:40Z",
       "side": 1,
       "message": "?",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 47
+      },
+      "revId": "d6050657a5aea7aa94ed386725a12bf6278218fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_1b6e5fef",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-06T18:52:22Z",
+      "side": 1,
+      "message": "\u003e ?\n\nAgree with Yuril, please remove it.",
+      "parentUuid": "63677c0f_7b1afbbe",
       "range": {
         "startLine": 626,
         "startChar": 0,
