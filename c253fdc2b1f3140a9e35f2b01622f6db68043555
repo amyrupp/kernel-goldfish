@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "63677c0f_f84051fd",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-06T16:34:58Z",
+      "side": 1,
+      "message": "I guess if we want to allocate that much memory in the kernel, we might as well also figure out how to get this to work with just a huge chunk of kernel-owned physically contiguous pages.",
+      "parentUuid": "66030ac0_2cc7cbac",
+      "range": {
+        "startLine": 337,
+        "startChar": 2,
+        "endLine": 337,
+        "endChar": 17
+      },
+      "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a682624f_7257184a",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 18
