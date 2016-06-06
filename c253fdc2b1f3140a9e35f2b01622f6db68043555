@@ -180,6 +180,30 @@
       "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_9866f5aa",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-06T16:38:11Z",
+      "side": 1,
+      "message": "I think I got something that works similar to this. Thanks for the code sketches!\n\nAlthough, I didn\u0027t put in the retry part, since that doesn\u0027t seem to fit with our semantics at the moment.  (Yeah a bunch of error checking stuff has to stay out of the per-page loop).",
+      "parentUuid": "a682624f_12180c10",
+      "range": {
+        "startLine": 410,
+        "startChar": 10,
+        "endLine": 424,
+        "endChar": 13
+      },
+      "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
