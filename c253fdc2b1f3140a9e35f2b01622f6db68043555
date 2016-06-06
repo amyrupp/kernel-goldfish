@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "63677c0f_180c25e1",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-06T16:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a682624f_7257184a",
+      "range": {
+        "startLine": 342,
+        "startChar": 1,
+        "endLine": 352,
+        "endChar": 3
+      },
+      "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2644b287_be5ff932",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 18
@@ -107,6 +131,24 @@
       "writtenOn": "2016-06-03T21:10:16Z",
       "side": 1,
       "message": "no need to pre-compute this. just go through pages and update start and size, accordingly, write previous contiguous chunk when current page is not next to previous one.",
+      "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63677c0f_780761c1",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-06T16:40:23Z",
+      "side": 1,
+      "message": "Done (except previous/current is now current/next)",
+      "parentUuid": "2644b287_be5ff932",
       "revId": "c253fdc2b1f3140a9e35f2b01622f6db68043555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
