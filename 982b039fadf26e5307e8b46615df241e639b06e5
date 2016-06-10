@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f800813_e7db8280",
+        "filename": "drivers/tty/goldfish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-10T23:42:49Z",
+      "side": 1,
+      "message": "Does this handle physically non-contiguous memory from va address? Lingfeng and Yurii are working on reducing read/write by sending contiguous physical memory area in one call instead of pages. dma_map seems a simpler form.",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "982b039fadf26e5307e8b46615df241e639b06e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
