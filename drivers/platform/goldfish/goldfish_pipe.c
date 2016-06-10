@@ -59,6 +59,7 @@
 #include <linux/io.h>
 #include <linux/mm.h>
 #include <linux/acpi.h>
+#include <linux/wakelock.h>
 
 /*
  * IMPORTANT: The following constants must match the ones used and defined
@@ -128,6 +129,7 @@ struct access_params {
  */
 struct goldfish_pipe_dev {
 	spinlock_t lock;
+	struct wake_lock wake_lock;
 	unsigned char __iomem *base;
 	struct access_params *aps;
 	int irq;
@@ -152,36 +154,49 @@ enum {
 	BIT_WAKE_ON_READ   = 2,  /* want to be woken on reads */
 };
 
+static unsigned long goldfish_pipe_dev_lock(struct goldfish_pipe_dev* dev)
+{
+	unsigned long flags;
+	wake_lock(&dev->wake_lock);
+	spin_lock_irqsave(&dev->lock, flags);
+	return flags;
+}
+
+static void goldfish_pipe_dev_unlock(struct goldfish_pipe_dev* dev,
+                                     unsigned long flags)
+{
+	spin_unlock_irqrestore(&dev->lock, flags);
+	wake_unlock(&dev->wake_lock);
+}
 
 static u32 goldfish_cmd_status(struct goldfish_pipe *pipe, u32 cmd)
 { 
-	unsigned long flags;
 	u32 status;
 	struct goldfish_pipe_dev *dev = pipe->dev;
+	unsigned long flags = goldfish_pipe_dev_lock(dev);
 
-	spin_lock_irqsave(&dev->lock, flags);
 	writel((u32)(u64)pipe, dev->base + PIPE_REG_CHANNEL);
 #ifdef CONFIG_64BIT
 	writel((u32)((u64)pipe >> 32), dev->base + PIPE_REG_CHANNEL_HIGH);
 #endif
 	writel(cmd, dev->base + PIPE_REG_COMMAND);
 	status = readl(dev->base + PIPE_REG_STATUS);
-	spin_unlock_irqrestore(&dev->lock, flags);
+
+	goldfish_pipe_dev_unlock(dev, flags);
 	return status;
 }
 
 static void goldfish_cmd(struct goldfish_pipe *pipe, u32 cmd)
 { 
-	unsigned long flags;
 	struct goldfish_pipe_dev *dev = pipe->dev;
+	unsigned long flags = goldfish_pipe_dev_lock(dev);
 
-	spin_lock_irqsave(&dev->lock, flags);
 	writel((u32)(u64)pipe, dev->base + PIPE_REG_CHANNEL);
 #ifdef CONFIG_64BIT
 	writel((u32)((u64)pipe >> 32), dev->base + PIPE_REG_CHANNEL_HIGH);
 #endif
 	writel(cmd, dev->base + PIPE_REG_COMMAND);
-	spin_unlock_irqrestore(&dev->lock, flags);
+	goldfish_pipe_dev_unlock(dev, flags);
 }
 
 /* This function converts an error code returned by the emulator through
@@ -332,7 +347,7 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 		}
 
 		/* Now, try to transfer the bytes in the current page */
-		spin_lock_irqsave(&dev->lock, irq_flags);
+		irq_flags = goldfish_pipe_dev_lock(dev);
 		if (access_with_param(dev,
 				      is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
 				      xaddr, avail, pipe, &status)) {
@@ -349,7 +364,7 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 			       dev->base + PIPE_REG_COMMAND);
 			status = readl(dev->base + PIPE_REG_STATUS);
 		}
-		spin_unlock_irqrestore(&dev->lock, irq_flags);
+		goldfish_pipe_dev_unlock(dev, irq_flags);
 
 		if (status > 0 && !is_write)
 			set_page_dirty(page);
@@ -479,7 +494,6 @@ static unsigned int goldfish_pipe_poll(struct file *filp, poll_table *wait)
 static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
 {
 	struct goldfish_pipe_dev *dev = dev_id;
-	unsigned long irq_flags;
 	int count = 0;
 
 	/*
@@ -487,7 +501,7 @@ static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
 	 * pairs corresponding to the wake events that occured on each
 	 * blocked pipe (i.e. channel).
 	 */
-	spin_lock_irqsave(&dev->lock, irq_flags);
+	unsigned long flags = goldfish_pipe_dev_lock(dev);
 	for (;;) {
 		/* First read the channel, 0 means the end of the list */
 		struct goldfish_pipe *pipe;
@@ -522,7 +536,7 @@ static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
 		wake_up_interruptible(&pipe->wake_queue);
 		count++;
 	}
-	spin_unlock_irqrestore(&dev->lock, irq_flags);
+	goldfish_pipe_dev_unlock(dev, flags);
 
 	return (count == 0) ? IRQ_NONE : IRQ_HANDLED;
 }
@@ -605,6 +619,7 @@ static int goldfish_pipe_probe(struct platform_device *pdev)
 	WARN_ON(dev->base != NULL);
 
 	spin_lock_init(&dev->lock);
+	wake_lock_init(&dev->wake_lock, WAKE_LOCK_SUSPEND, "goldfish_pipe");
 
 	r = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (r == NULL || resource_size(r) < PAGE_SIZE) {
@@ -653,6 +668,7 @@ static int goldfish_pipe_remove(struct platform_device *pdev)
 {
 	struct goldfish_pipe_dev *dev = pipe_dev;
 	misc_deregister(&goldfish_pipe_device);
+	wake_lock_destroy(&dev->wake_lock);
 	dev->base = NULL;
 	return 0;
 }
