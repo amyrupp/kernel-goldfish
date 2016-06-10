@@ -16,6 +16,24 @@
       "revId": "24c0b28f38bebcf2cbb0d9d3418f5b42bab41ad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f21bce1_eb424d23",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-06-10T19:59:26Z",
+      "side": 1,
+      "message": "Doesn\u0027t interrupt wake the thread? Emulator performs its processing separately, and it always sends an interrupt to notify the guest. It also could take a while for the emulator to process data",
+      "parentUuid": "4f21bce1_6b013dfb",
+      "revId": "24c0b28f38bebcf2cbb0d9d3418f5b42bab41ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
