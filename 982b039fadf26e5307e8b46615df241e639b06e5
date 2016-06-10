@@ -22,6 +22,30 @@
       "revId": "982b039fadf26e5307e8b46615df241e639b06e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f034492_e686be25",
+        "filename": "drivers/tty/goldfish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-10T23:58:51Z",
+      "side": 1,
+      "message": "My question should be do we have iommu to map non-contiguous physical memory to contiguous bus memory so that qemu pipe can access bus address?\n\nI don\u0027t see kernel code to program iommu for goldfish and not sure if emulator side support iommu for x86/arm/mips? Sorry if missed something. Just would like to understand it better. Thanks!",
+      "parentUuid": "2f800813_e7db8280",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "982b039fadf26e5307e8b46615df241e639b06e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
