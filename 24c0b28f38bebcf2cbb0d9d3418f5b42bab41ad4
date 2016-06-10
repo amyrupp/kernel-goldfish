@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f21bce1_6b013dfb",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-10T19:54:09Z",
+      "side": 1,
+      "message": "maybe we should protect this whole loop with wakelock. In theory we don\u0027t want system to sleep when qemu is processing some data and driver is waiting for the interrupt around 423?",
+      "revId": "24c0b28f38bebcf2cbb0d9d3418f5b42bab41ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
