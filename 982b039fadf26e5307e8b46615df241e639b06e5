@@ -46,6 +46,30 @@
       "revId": "982b039fadf26e5307e8b46615df241e639b06e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f1d041b_5c71155c",
+        "filename": "drivers/tty/goldfish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-13T18:03:17Z",
+      "side": 1,
+      "message": "I see, this works here because the mapping size is at most page size. For pipe and other drivers with a bigger virtual memory size (non-contiguous memory regions), dma_map_sg should be used and probably need iommu.",
+      "parentUuid": "0f034492_e686be25",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "982b039fadf26e5307e8b46615df241e639b06e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
