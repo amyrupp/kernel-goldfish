@@ -261,8 +261,11 @@ static struct miscdevice goldfish_audio_device = {
 	.fops = &goldfish_audio_fops,
 };
 
+int goldfish_sync_probe(struct platform_device *pdev);
+    
 static int goldfish_audio_probe(struct platform_device *pdev)
 {
+    printk(KERN_ERR "%s: call\n", __FUNCTION__);
 	int ret;
 	struct resource *r;
 	struct goldfish_audio *data;

@@ -597,6 +597,8 @@ static struct miscdevice goldfish_pipe_device = {
 
 static int goldfish_pipe_probe(struct platform_device *pdev)
 {
+
+    printk(KERN_ERR "%s: call\n", __FUNCTION__);
 	int err;
 	struct resource *r;
 	struct goldfish_pipe_dev *dev = pipe_dev;
