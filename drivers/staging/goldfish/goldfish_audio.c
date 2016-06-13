@@ -261,6 +261,8 @@ static struct miscdevice goldfish_audio_device = {
 	.fops = &goldfish_audio_fops,
 };
 
+int goldfish_sync_probe(struct platform_device *pdev);
+    
 static int goldfish_audio_probe(struct platform_device *pdev)
 {
 	int ret;
