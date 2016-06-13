@@ -4,3 +4,7 @@
 
 obj-$(CONFIG_GOLDFISH_AUDIO) += goldfish_audio.o
 obj-$(CONFIG_MTD_GOLDFISH_NAND)	+= goldfish_nand.o
+
+# and sync lol
+
+obj-$(CONFIG_GOLDFISH_SYNC) += goldfish_sync.o
