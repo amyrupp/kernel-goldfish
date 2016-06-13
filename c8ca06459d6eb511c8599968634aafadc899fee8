@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "748739d2_272c5ef7",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-13T23:26:37Z",
+      "side": 1,
+      "message": "just fyi,\n\nuse \"#define DEBUG\" on top (before first #include) and pr_debug below would save you some code : )",
+      "revId": "c8ca06459d6eb511c8599968634aafadc899fee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
