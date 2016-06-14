@@ -70,6 +70,30 @@
       "revId": "982b039fadf26e5307e8b46615df241e639b06e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "748739d2_f59b808a",
+        "filename": "drivers/tty/goldfish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1050647
+      },
+      "writtenOn": "2016-06-14T09:42:43Z",
+      "side": 1,
+      "message": "Sorry for not responding promptly, I was not near a computer over the weekend. You already figured out all the answers :), but here is my input on the subject (from the docs):\n\n- dma_map_sinle() API does not handle non-contiguous allocations if there is no IOMMU. Here is the explanation:\n- Not all memory regions in a machine can be mapped by dma_map_single(). Further, contiguous kernel virtual space may not be contiguous as physical memory.  Since this API does not provide any scatter/gather capability, it will fail if the user tries to map a non-physically contiguous piece of memory.  For this reason, memory to be mapped by this API should be obtained from sources which guarantee it to be physically contiguous (like kmalloc).\n\n- But, if there is an IOMMU:\n- Note also that the above constraints on physical contiguity and dma_mask may not apply if the platform has an IOMMU (a device which maps an I/O DMA address to a physical memory address). However, to be portable, device driver writers may *not* assume that such an IOMMU exists.\n\n- Maybe it could be done using dma_map_sg() API:\n\nWith scatterlists, you map a region gathered from several regions by:\n\n        int i, count \u003d dma_map_sg(dev, sglist, nents, direction);\n        struct scatterlist *sg;\n\n        for_each_sg(sglist, sg, count, i) {\n                hw_address[i] \u003d sg_dma_address(sg);\n                hw_len[i] \u003d sg_dma_len(sg);\n        }\n\nwhere nents is the number of entries in the sglist.\n\n- Please take a look at:\n[1] https://www.kernel.org/doc/Documentation/DMA-API-HOWTO.txt\n[2] https://www.kernel.org/doc/Documentation/DMA-API.txt",
+      "parentUuid": "0f1d041b_5c71155c",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "982b039fadf26e5307e8b46615df241e639b06e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
