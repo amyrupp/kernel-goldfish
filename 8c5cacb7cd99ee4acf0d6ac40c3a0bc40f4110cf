@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94658dc6_fa7e49c8",
+        "filename": "arch/x86/configs/i386_ranchu_defconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-06-15T08:33:23Z",
+      "side": 1,
+      "message": "nit: For stable defconfig changes use the --savedefconfig option of build-kernel.sh for all architectures.",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94658dc6_1a64dd35",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-06-15T08:33:23Z",
+      "side": 1,
+      "message": "nit: remove this now.",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94658dc6_3a61a126",
+        "filename": "drivers/staging/goldfish/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-06-15T08:33:23Z",
+      "side": 1,
+      "message": "nit: lol? really? :-)",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94658dc6_5a6e5515",
+        "filename": "drivers/staging/goldfish/goldfish_audio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-06-15T08:33:23Z",
+      "side": 1,
+      "message": "nit: tab.",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94658dc6_7a6b1904",
+        "filename": "drivers/staging/goldfish/goldfish_audio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-06-15T08:33:23Z",
+      "side": 1,
+      "message": "nit: please remove this now.",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94658dc6_ba74d1ec",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-06-15T08:33:23Z",
+      "side": 1,
+      "message": "nit: missing copyright disclaimer on top.\n\nA small comment explaining the driver\u0027s purpose would be nice too.",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94658dc6_9a6f0d16",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-06-15T08:33:23Z",
+      "side": 1,
+      "message": "nit: probably use either printk() or DPRINT() but not both?",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
