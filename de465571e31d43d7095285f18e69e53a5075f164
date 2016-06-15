@@ -22,6 +22,30 @@
       "revId": "de465571e31d43d7095285f18e69e53a5075f164",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3406a1d0_fde9ff20",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-15T19:40:51Z",
+      "side": 1,
+      "message": "Hmm, I tried pr_debug again but couldn\u0027t get it to work either by #define DEBUG or -DDEBUG..",
+      "parentUuid": "3406a1d0_1d07930f",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "de465571e31d43d7095285f18e69e53a5075f164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
