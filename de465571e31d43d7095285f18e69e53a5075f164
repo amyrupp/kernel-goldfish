@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3406a1d0_1d07930f",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-15T19:17:00Z",
+      "side": 1,
+      "message": "pr_debug is exactly this except \\n",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "de465571e31d43d7095285f18e69e53a5075f164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
