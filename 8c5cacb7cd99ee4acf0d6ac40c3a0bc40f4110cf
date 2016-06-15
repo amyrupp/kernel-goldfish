@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3406a1d0_ddc7db9e",
+        "filename": "arch/x86/configs/i386_ranchu_defconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-15T19:40:51Z",
+      "side": 1,
+      "message": "That\u0027s pretty cool. Thanks!",
+      "parentUuid": "94658dc6_fa7e49c8",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94658dc6_1a64dd35",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-15T08:33:23Z",
       "side": 1,
       "message": "nit: remove this now.",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3406a1d0_5d58eb0c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-15T19:40:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94658dc6_1a64dd35",
       "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3406a1d0_9d9603b7",
+        "filename": "drivers/staging/goldfish/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-15T19:40:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94658dc6_3a61a126",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94658dc6_5a6e5515",
         "filename": "drivers/staging/goldfish/goldfish_audio.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2016-06-15T08:33:23Z",
       "side": 1,
       "message": "nit: tab.",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3406a1d0_dda07b0e",
+        "filename": "drivers/staging/goldfish/goldfish_audio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-15T19:40:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94658dc6_5a6e5515",
       "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3406a1d0_fd9bbfdc",
+        "filename": "drivers/staging/goldfish/goldfish_audio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-15T19:40:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94658dc6_7a6b1904",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94658dc6_ba74d1ec",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 4
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "3406a1d0_fd745f74",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-15T19:40:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94658dc6_ba74d1ec",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94658dc6_9a6f0d16",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 4
@@ -115,6 +223,24 @@
       "writtenOn": "2016-06-15T08:33:23Z",
       "side": 1,
       "message": "nit: probably use either printk() or DPRINT() but not both?",
+      "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3406a1d0_dd799b6a",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-15T19:40:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94658dc6_9a6f0d16",
       "revId": "8c5cacb7cd99ee4acf0d6ac40c3a0bc40f4110cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
