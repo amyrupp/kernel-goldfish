@@ -59,6 +59,7 @@
 #include <linux/io.h>
 #include <linux/mm.h>
 #include <linux/acpi.h>
+#include <linux/freezer.h>
 
 /*
  * IMPORTANT: The following constants must match the ones used and defined
@@ -152,6 +153,11 @@ enum {
 	BIT_WAKE_ON_READ   = 2,  /* want to be woken on reads */
 };
 
+static void spin_unlock_irqrestore_and_try_freeze(spinlock_t* spin_lock,
+                                                  unsigned long flags) {
+        spin_unlock_irqrestore(spin_lock, flags);
+        try_to_freeze();
+}
 
 static u32 goldfish_cmd_status(struct goldfish_pipe *pipe, u32 cmd)
 { 
@@ -166,7 +172,7 @@ static u32 goldfish_cmd_status(struct goldfish_pipe *pipe, u32 cmd)
 #endif
 	writel(cmd, dev->base + PIPE_REG_COMMAND);
 	status = readl(dev->base + PIPE_REG_STATUS);
-	spin_unlock_irqrestore(&dev->lock, flags);
+	spin_unlock_irqrestore_and_try_freeze(&dev->lock, flags);
 	return status;
 }
 
@@ -181,7 +187,7 @@ static void goldfish_cmd(struct goldfish_pipe *pipe, u32 cmd)
 	writel((u32)((u64)pipe >> 32), dev->base + PIPE_REG_CHANNEL_HIGH);
 #endif
 	writel(cmd, dev->base + PIPE_REG_COMMAND);
-	spin_unlock_irqrestore(&dev->lock, flags);
+	spin_unlock_irqrestore_and_try_freeze(&dev->lock, flags);
 }
 
 /* This function converts an error code returned by the emulator through
@@ -349,7 +355,7 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 			       dev->base + PIPE_REG_COMMAND);
 			status = readl(dev->base + PIPE_REG_STATUS);
 		}
-		spin_unlock_irqrestore(&dev->lock, irq_flags);
+		spin_unlock_irqrestore_and_try_freeze(&dev->lock, irq_flags);
 
 		if (status > 0 && !is_write)
 			set_page_dirty(page);
@@ -522,7 +528,7 @@ static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
 		wake_up_interruptible(&pipe->wake_queue);
 		count++;
 	}
-	spin_unlock_irqrestore(&dev->lock, irq_flags);
+	spin_unlock_irqrestore_and_try_freeze(&dev->lock, irq_flags);
 
 	return (count == 0) ? IRQ_NONE : IRQ_HANDLED;
 }
