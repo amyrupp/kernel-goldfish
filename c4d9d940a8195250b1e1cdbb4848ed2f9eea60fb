@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a97a3831_57e8bf89",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-06-20T23:54:31Z",
+      "side": 1,
+      "message": "do we need to track partially sent data here, e.g. if we\u0027ve sent a chunk and were trying to send more?",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 411,
+        "endChar": 24
+      },
+      "revId": "c4d9d940a8195250b1e1cdbb4848ed2f9eea60fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
