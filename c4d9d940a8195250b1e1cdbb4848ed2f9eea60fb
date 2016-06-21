@@ -22,6 +22,30 @@
       "revId": "c4d9d940a8195250b1e1cdbb4848ed2f9eea60fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a97a3831_d74eef7d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-21T00:03:15Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I also would like to hear more feedback from reviews. If Chris\u0027s patch is meant to return count, I should follow his change to goto the end of this function and return count instead. \n\nLine 372-374 seems state that we wanted to change this behavior to error out early. It was what we had originally so I\u0027m confused if we wanted to keep it or change it. I\u0027m ok with either way if ABI works fine.",
+      "parentUuid": "a97a3831_57e8bf89",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 411,
+        "endChar": 24
+      },
+      "revId": "c4d9d940a8195250b1e1cdbb4848ed2f9eea60fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
