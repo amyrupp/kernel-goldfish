@@ -118,6 +118,30 @@
       "revId": "c4d9d940a8195250b1e1cdbb4848ed2f9eea60fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a97a3831_b7b9e302",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-06-21T00:39:39Z",
+      "side": 1,
+      "message": "Am I understanding things properly:\n(1) If we\u0027re in this wait_event_interruptible, and a freeze attempt happens, it returns a non-zero value (in fact, ERESTARTSYS).\n(2) We need to get out of the system call from which this is called in order for the calling thread to be frozen.\n\nSo it seems like in this situation, we want the final outcome to be that this routine returns 0.  (I agree with Jin\u0027s assessment that we only get here if count \u003c\u003d 0; since count starts at 0, and is only incremented, then it must be 0 (modulo integer overflow).\n\nI think we want to return 0 to cause the caller to retry -- we have to return the caller because of (2), but this is a recoverable error, at the higher level.\n\nI\u0027m glad we get to talk about this tomorrow morning :-)!",
+      "parentUuid": "a97a3831_778cdb9c",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 411,
+        "endChar": 24
+      },
+      "revId": "c4d9d940a8195250b1e1cdbb4848ed2f9eea60fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
