@@ -70,6 +70,30 @@
       "revId": "c4d9d940a8195250b1e1cdbb4848ed2f9eea60fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a97a3831_778cdb9c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-21T00:22:13Z",
+      "side": 1,
+      "message": "Yeah, it seems safer to me where if we get -ERESTARTSYS, return count if count \u003e 0, so we don\u0027t get retransmissions. That would keep the exiting behavior while keeping the interfaces the same.",
+      "parentUuid": "a97a3831_d76cafbb",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 411,
+        "endChar": 24
+      },
+      "revId": "c4d9d940a8195250b1e1cdbb4848ed2f9eea60fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
