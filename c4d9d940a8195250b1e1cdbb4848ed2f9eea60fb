@@ -94,6 +94,30 @@
       "revId": "c4d9d940a8195250b1e1cdbb4848ed2f9eea60fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a97a3831_173b177c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-21T00:33:45Z",
+      "side": 1,
+      "message": "@Lingfeng, count is always \u003c\u003d 0 if we get -ERESTARTSYS. See the if condition at line 365 - 380.",
+      "parentUuid": "a97a3831_778cdb9c",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 411,
+        "endChar": 24
+      },
+      "revId": "c4d9d940a8195250b1e1cdbb4848ed2f9eea60fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
