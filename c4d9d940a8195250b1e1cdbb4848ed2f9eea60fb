@@ -142,6 +142,30 @@
       "revId": "c4d9d940a8195250b1e1cdbb4848ed2f9eea60fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a97a3831_8a96fe4f",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-21T00:59:40Z",
+      "side": 1,
+      "message": "\u003e Am I understanding things properly:\n \u003e (1) If we\u0027re in this wait_event_interruptible, and a freeze attempt\n \u003e happens, it returns a non-zero value (in fact, ERESTARTSYS).\n\nYes, that\u0027s right.\n\n \u003e (2) We need to get out of the system call from which this is called\n \u003e in order for the calling thread to be frozen.\n \u003e \n\nYes, exactly. This is the case where we\u0027re not deadlocked on spinlock but why it\u0027s still busy looping.\n\n \u003e So it seems like in this situation, we want the final outcome to be\n \u003e that this routine returns 0.  (I agree with Jin\u0027s assessment that\n \u003e we only get here if count \u003c\u003d 0; since count starts at 0, and is\n \u003e only incremented, then it must be 0 (modulo integer overflow).\n \u003e \n \u003e I think we want to return 0 to cause the caller to retry -- we have\n \u003e to return the caller because of (2), but this is a recoverable\n \u003e error, at the higher level.\n \u003e \n \u003e I\u0027m glad we get to talk about this tomorrow morning :-)!\n\nERESTARTSYS is meant to let kernel \"retry\" the syscall. This error is not returned to userspace.\n\nHow to handle ERESTARTSYS depends on arch, flags, etc. Some will restore system state and redo the syscall. Some translates it to userspace error (EINTR for read syscall) and returns to user. So I think ERESTARTSYS is appropriate here.\n\nhttp://man7.org/linux/man-pages/man2/read.2.html\nEINTR  The call was interrupted by a signal before any data was read; see signal(7).\n\nIn this case, the read syscall will return -EINTR on x86 and userspace should check and retry. Returning 0 has a different meaning here, from same link above \"On success, the number of bytes read is returned (zero indicates end of file)\".",
+      "parentUuid": "a97a3831_b7b9e302",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 411,
+        "endChar": 24
+      },
+      "revId": "c4d9d940a8195250b1e1cdbb4848ed2f9eea60fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
