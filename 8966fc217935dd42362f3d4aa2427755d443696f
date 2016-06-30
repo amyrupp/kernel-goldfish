@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "600cd7ee_9c44493b",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-30T22:40:23Z",
+      "side": 1,
+      "message": "Guess this procedure and the 2 below can just get squashed into 1. workqueues are cool",
+      "revId": "8966fc217935dd42362f3d4aa2427755d443696f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
