@@ -63,6 +63,54 @@
       "revId": "8966fc217935dd42362f3d4aa2427755d443696f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd672e30_9e4e81af",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-30T23:40:35Z",
+      "side": 1,
+      "message": "FWIW, there is only one user, and it\u0027s a serialized command submission thing in the host.",
+      "parentUuid": "dd672e30_decd996b",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 17
+      },
+      "revId": "8966fc217935dd42362f3d4aa2427755d443696f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd672e30_5e5d0963",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-06-30T23:40:35Z",
+      "side": 1,
+      "message": "It is sensitive to the time taken to process, but I tried it, and the delay doesn\u0027t seem to be that bad. I\u0027ll move it to a private queue if it turns out FPS is badly affected.",
+      "parentUuid": "dd672e30_5bcd1bc5",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 17
+      },
+      "revId": "8966fc217935dd42362f3d4aa2427755d443696f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
