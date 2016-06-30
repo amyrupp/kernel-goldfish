@@ -16,6 +16,29 @@
       "revId": "8966fc217935dd42362f3d4aa2427755d443696f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd672e30_5bcd1bc5",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-06-30T22:50:08Z",
+      "side": 1,
+      "message": "is this time sensitive? schedule_work share global workqueue with rest of the kernel. To create a private queue, you can use create_workqueue and queue_work. Also is the work item serialized? You might need a lock inside work func or use single threaded workqueue.",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 17
+      },
+      "revId": "8966fc217935dd42362f3d4aa2427755d443696f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
