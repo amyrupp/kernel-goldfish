@@ -49,6 +49,8 @@ struct goldfish_audio {
 	int read_supported;         /* true if we have audio input support */
 };
 
+#define IOCTL_IN_STANDBY 316
+#define IOCTL_OUT_STANDBY 317
 /* We will allocate two read buffers and two write buffers.
    Having two read buffers facilitate stereo -> mono conversion.
    Having two write buffers facilitate interleaved IO.
@@ -95,6 +97,10 @@ enum {
 	/* number of bytes available in read buffer */
 	AUDIO_READ_BUFFER_AVAILABLE  = 0x24,
 
+        /* set the read or write channels to standby */
+	AUDIO_READ_STANDBY = 0x38,
+	AUDIO_WRITE_STANDBY = 0x4c,
+
 	/* AUDIO_INT_STATUS bits */
 
 	/* this bit set when it is safe to write more bytes to the buffer */
@@ -128,7 +134,6 @@ static ssize_t goldfish_audio_read(struct file *fp, char __user *buf,
 
 		wait_event_interruptible(data->wait,
 			(data->buffer_status & AUDIO_INT_READ_BUFFER_FULL));
-
 		spin_lock_irqsave(&data->lock, irq_flags);
 		data->buffer_status &= ~AUDIO_INT_READ_BUFFER_FULL;
 		spin_unlock_irqrestore(&data->lock, irq_flags);
@@ -224,8 +229,13 @@ static long goldfish_audio_ioctl(struct file *fp, unsigned int cmd,
 	/* temporary workaround, until we switch to the ALSA API */
 	if (cmd == 315)
 		return -1;
-	else
-		return 0;
+	else if (cmd == IOCTL_IN_STANDBY) {
+		AUDIO_WRITE(audio_data, AUDIO_READ_STANDBY, 1);
+	}
+	else if (cmd == IOCTL_OUT_STANDBY) {
+		AUDIO_WRITE(audio_data, AUDIO_WRITE_STANDBY, 1);
+	}
+	return 0;
 }
 
 static irqreturn_t goldfish_audio_interrupt(int irq, void *dev_id)
