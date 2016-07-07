@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd8f92ab_87888cd3",
+        "filename": "drivers/acpi/acpi_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1079748
+      },
+      "writtenOn": "2016-07-07T20:43:54Z",
+      "side": 1,
+      "message": "nit: Kernel code uses tabs.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "ff8898fd18645b845f0efa68265d639c23c7ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd8f92ab_a753c829",
+        "filename": "drivers/rtc/rtc-goldfish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1079748
+      },
+      "writtenOn": "2016-07-07T20:43:54Z",
+      "side": 1,
+      "message": "nit: merge with the includes above, and sort.",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "ff8898fd18645b845f0efa68265d639c23c7ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
