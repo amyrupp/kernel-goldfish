@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faca38dd_3c67fe39",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-07-18T18:30:14Z",
+      "side": 1,
+      "message": "Could you please put a comment here explaining what is this function going to do and how?",
+      "revId": "0a84c64bbb621068205e7a47a713dca469b085a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
