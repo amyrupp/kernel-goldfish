@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa7cef2d_6cd17b52",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-07-25T15:38:32Z",
+      "side": 1,
+      "message": "please add a comment that these have to be in sync with the emulator code, and specify the file - otherwise there\u0027s a high chance of them to drift apart slightly only for some configurations",
+      "revId": "f6b6127a4e469046116443cb8d39e88950ae2cc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
