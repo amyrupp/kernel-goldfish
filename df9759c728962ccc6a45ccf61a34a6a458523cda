@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef5fd9c9_09ca2d45",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-07-28T23:25:16Z",
+      "side": 1,
+      "message": "Could you clarify the locking discipline?  Which fields are protected by which lock(s)?",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 25
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef5fd9c9_86012ad7",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-07-28T23:25:16Z",
+      "side": 1,
+      "message": "perhaps this should be static, as well, to make sure it\u0027s local to this file.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 8
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef5fd9c9_06cf7aad",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-07-28T23:25:16Z",
+      "side": 1,
+      "message": "Using \"res\" as a variable name usually indicates that it\u0027s the value that\u0027s going to be returned.  That doesn\u0027t seem to be the case here.",
+      "range": {
+        "startLine": 190,
+        "startChar": 20,
+        "endLine": 190,
+        "endChar": 23
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef5fd9c9_c9f4158f",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-07-28T23:25:16Z",
+      "side": 1,
+      "message": "This is a test method?  Could you add a spec comment making this more explicit?  How is this testing invoked?",
+      "range": {
+        "startLine": 245,
+        "startChar": 5,
+        "endLine": 245,
+        "endChar": 21
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef5fd9c9_49d5853f",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-07-28T23:25:16Z",
+      "side": 1,
+      "message": "Seems like you gould just get rid of the index_to_add var and use sync_state-\u003eto_do_end here.",
+      "range": {
+        "startLine": 285,
+        "startChar": 29,
+        "endLine": 285,
+        "endChar": 41
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_498221a7",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-07-28T23:25:16Z",
+      "side": 1,
+      "message": "It would be nice to understand better what this lock particularly is protecting here.",
+      "range": {
+        "startLine": 446,
+        "startChar": 1,
+        "endLine": 446,
+        "endChar": 37
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_c98d31d9",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-07-28T23:25:16Z",
+      "side": 1,
+      "message": "So the model here is that you expect the device to \"catch up\", and reset the queue, before GOLDFISH_SYNC_MAX_CMDS are added.  This makes me slightly nervous -- if you had equal rates of producer and consumer, the size of the undone queue could be roughly constant, but never zero, and you\u0027d reach this limit.\n\nShould you consider a circular buffer for this?  Then you\u0027d only have BUG_ON if the rate of queue was consistently greater than the rate at which work items were done.\n\nMaybe I\u0027m overthinking this, however.  If there\u0027s a good argument for why this isn\u0027t worth worrying about, then putting that in a comment, perhaps here, would be helpful.",
+      "range": {
+        "startLine": 462,
+        "startChar": 2,
+        "endLine": 462,
+        "endChar": 49
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef5fd9c9_e988f1ca",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-07-28T23:25:16Z",
+      "side": 1,
+      "message": "Why the two levels of cast here?  The only thing I could guess that you\u0027re worrying about is if uintptr_t is 32 bits...but it seems like it gives the same result whether or not this is there.",
+      "range": {
+        "startLine": 668,
+        "startChar": 15,
+        "endLine": 668,
+        "endChar": 24
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
