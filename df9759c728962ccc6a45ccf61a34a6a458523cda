@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_7e1b1582",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-07-29T23:17:37Z",
+      "side": 1,
+      "message": "Thanks for adding the comment!\n\nI thought about it a bit, and tried to construct some worst-case situations that might be problematic.  Eventually I understood your comment about calling ...clear_upto with todo_end.\n\nI get the feeling you wrote the code with some more general situation (like, perhaps a circular buffer) in mind, and if you made it simpler, the argument here would be more obviously true.  I think it\u0027s a theorem that in the code as written, to_do_start is always 0 when the spin lock is not held.  The only time it is non-zero is transiently, in ...clear_upto, but since you only call that with update \u003d to_do_end, it gets reset to zero.\n\nWhy not:\n(a) Just get rid of to_do_start -- the items to be done are from [0..to_do_end).\n(b) change \"...clear_upto(..., upto)\" to just plain \"...clear(...)\".  Or even eliminate it in favor of \"sync_state-\u003eto_do_end \u003d 0;\"\n\nI think this would simplify the code, and reasoning about it.  The argument in this comment can become more clear: the only failure scenario is when some number of guest threads all enqueue commands nearly simultaneously, so that all of their invocations of goldfish_sync_interrupt acquire the spin lock and enqueue before the first of their schedule work items executes.  This unlikely timing is necessary becasue that first work item will claim and process all the scheduled work items it finds, not just the ones enqueued by the thread that scheduled the work item.)",
+      "parentUuid": "4f39c5b7_4cf6aff8",
+      "range": {
+        "startLine": 462,
+        "startChar": 2,
+        "endLine": 462,
+        "endChar": 49
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5fd9c9_e988f1ca",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 37
