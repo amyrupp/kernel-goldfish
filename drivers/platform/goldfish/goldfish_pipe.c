@@ -65,95 +65,113 @@
  * in external/qemu/hw/goldfish_pipe.c in the Android source tree.
  */
 
-/* pipe device registers */
-#define PIPE_REG_COMMAND		0x00  /* write: value = command */
-#define PIPE_REG_STATUS			0x04  /* read */
-#define PIPE_REG_CHANNEL		0x08  /* read/write: channel id */
-#ifdef CONFIG_64BIT
-#define PIPE_REG_CHANNEL_HIGH	        0x30  /* read/write: channel id */
-#endif
-#define PIPE_REG_SIZE			0x0c  /* read/write: buffer size */
-#define PIPE_REG_ADDRESS		0x10  /* write: physical address */
-#ifdef CONFIG_64BIT
-#define PIPE_REG_ADDRESS_HIGH	        0x34  /* write: physical address */
-#endif
-#define PIPE_REG_WAKES			0x14  /* read: wake flags */
-#define PIPE_REG_PARAMS_ADDR_LOW	0x18  /* read/write: batch data address */
-#define PIPE_REG_PARAMS_ADDR_HIGH	0x1c  /* read/write: batch data address */
-#define PIPE_REG_ACCESS_PARAMS		0x20  /* write: batch access */
-#define PIPE_REG_VERSION		0x24  /* read: device version */
-
-/* list of commands for PIPE_REG_COMMAND */
-#define CMD_OPEN			1  /* open new channel */
-#define CMD_CLOSE			2  /* close channel (from guest) */
-#define CMD_POLL			3  /* poll read/write status */
-
+enum {
 /* List of bitflags returned in status of CMD_POLL command */
-#define PIPE_POLL_IN			(1 << 0)
-#define PIPE_POLL_OUT			(1 << 1)
-#define PIPE_POLL_HUP			(1 << 2)
-
-/* The following commands are related to write operations */
-#define CMD_WRITE_BUFFER	4  /* send a user buffer to the emulator */
-#define CMD_WAKE_ON_WRITE	5  /* tell the emulator to wake us when writing
-				     is possible */
-#define CMD_READ_BUFFER        6  /* receive a user buffer from the emulator */
-#define CMD_WAKE_ON_READ       7  /* tell the emulator to wake us when reading
-				   * is possible */
-
-/* Possible status values used to signal errors - see goldfish_pipe_error_convert */
-#define PIPE_ERROR_INVAL       -1
-#define PIPE_ERROR_AGAIN       -2
-#define PIPE_ERROR_NOMEM       -3
-#define PIPE_ERROR_IO          -4
-
-/* Bit-flags used to signal events from the emulator */
-#define PIPE_WAKE_CLOSED       (1 << 0)  /* emulator closed pipe */
-#define PIPE_WAKE_READ         (1 << 1)  /* pipe can now be read from */
-#define PIPE_WAKE_WRITE        (1 << 2)  /* pipe can now be written to */
-
-#define MAX_PAGES_TO_GRAB 32
-
-#define DEBUG 0
-
-#if DEBUG
-#define DPRINT(...) { printk(KERN_ERR __VA_ARGS__); }
-#else
-#define DPRINT(...)
-#endif
-
-struct access_params {
-	unsigned long channel;
-	u32 size;
-	unsigned long address;
-	u32 cmd;
-	u32 result;
-	/* reserved for future extension */
-	u32 flags;
+	PIPE_POLL_IN	= (1 << 0),
+	PIPE_POLL_OUT	= (1 << 1),
+	PIPE_POLL_HUP	= (1 << 2)
 };
+
+enum {
+/* Possible status values used to signal errors - see goldfish_pipe_error_convert */
+	PIPE_ERROR_INVAL  = -1,
+	PIPE_ERROR_AGAIN  = -2,
+	PIPE_ERROR_NOMEM  = -3,
+	PIPE_ERROR_IO     = -4
+};
+
+enum {
+/* Bit-flags used to signal events from the emulator */
+	PIPE_WAKE_CLOSED = (1 << 0),  /* emulator closed pipe */
+	PIPE_WAKE_READ   = (1 << 1),  /* pipe can now be read from */
+	PIPE_WAKE_WRITE  = (1 << 2)  /* pipe can now be written to */
+};
+
+typedef enum pipe_reg {
+	PIPE_REG_CMD = 0,
+
+	PIPE_REG_SIGNAL_BUFFER_HIGH = 4,
+	PIPE_REG_SIGNAL_BUFFER = 8,
+	PIPE_REG_SIGNAL_BUFFER_COUNT = 12,
+
+	PIPE_REG_OPEN_BUFFER_HIGH = 20,
+	PIPE_REG_OPEN_BUFFER = 24,
+
+	PIPE_REG_VERSION = 36,
+	
+	PIPE_REG_GET_SIGNALLED = 48,
+} pipe_reg;
+
+typedef enum pipe_cmd {
+	PIPE_CMD_OPEN = 1,	// to be used by the pipe device itself
+	PIPE_CMD_CLOSE,
+	PIPE_CMD_POLL,
+	PIPE_CMD_WRITE,
+	PIPE_CMD_WAKE_ON_WRITE,
+	PIPE_CMD_READ,
+	PIPE_CMD_WAKE_ON_READ,
+	PIPE_CMD_WAKE_ON_DONE_IO,
+} pipe_cmd;
+
+typedef struct goldfish_pipe_command {
+	pipe_cmd cmd;
+	i32 id;
+	i32 status;
+	union {
+		struct {
+			u32 buffers_count;
+			u32 consumed_size;
+			u32 sizes[128];
+			u64 ptrs[128];
+		} read_write_params;
+	};
+} goldfish_pipe_command;
+
+/* This data type models a given pipe instance */
+typedef struct goldfish_pipe {
+	u32 id;		// pipe ID, and index into dev->pipes array
+	unsigned long flags;	// the wake flags pipe is waiting for
+	unsigned long signalled_flags;	// wake flags host signalled
+	
+	goldfish_pipe_command command_buffer;
+	
+	// doubly linked list of signalled pipes
+	goldfish_pipe* prev_signalled;
+	goldfish_pipe* next_signalled;
+
+	struct mutex lock;
+	wait_queue_head_t wake_queue;
+	struct goldfish_pipe_dev *dev;
+} goldfish_pipe;
+
 
 /* The global driver data. Holds a reference to the i/o page used to
  * communicate with the emulator, and a wake queue for blocked tasks
  * waiting to be awoken.
  */
-struct goldfish_pipe_dev {
+typedef struct goldfish_pipe_dev {
 	spinlock_t lock;
-	unsigned char __iomem *base;
-	struct access_params *aps;
 	int irq;
-	u32 version;
-};
+	int version;
+	unsigned char __iomem *base;
+	
+	goldfish_pipe** pipes;
+	u32 pipes_capacity;
+	
+	struct {
+		u32 id;
+		u32 flags;
+	} signalled_pipes_buffer[64];
+	
+	struct {
+		u64 command_buffer;
+		u32 id;
+	} open_command_params;
+	
+	goldfish_pipe* first_signalled_pipe;
+} goldfish_pipe_dev;
 
-static struct goldfish_pipe_dev   pipe_dev[1];
-
-/* This data type models a given pipe instance */
-struct goldfish_pipe {
-	struct goldfish_pipe_dev *dev;
-	struct mutex lock;
-	unsigned long flags;
-	wait_queue_head_t wake_queue;
-};
-
+static goldfish_pipe_dev pipe_dev;
 
 /* Bit flags for the 'flags' field */
 enum {
@@ -162,36 +180,11 @@ enum {
 	BIT_WAKE_ON_READ   = 2,  /* want to be woken on reads */
 };
 
-
-static u32 goldfish_cmd_status(struct goldfish_pipe *pipe, u32 cmd)
-{ 
-	unsigned long flags;
-	u32 status;
-	struct goldfish_pipe_dev *dev = pipe->dev;
-
-	spin_lock_irqsave(&dev->lock, flags);
-	writel((u32)(u64)pipe, dev->base + PIPE_REG_CHANNEL);
-#ifdef CONFIG_64BIT
-	writel((u32)((u64)pipe >> 32), dev->base + PIPE_REG_CHANNEL_HIGH);
-#endif
-	writel(cmd, dev->base + PIPE_REG_COMMAND);
-	status = readl(dev->base + PIPE_REG_STATUS);
-	spin_unlock_irqrestore(&dev->lock, flags);
-	return status;
-}
-
-static void goldfish_cmd(struct goldfish_pipe *pipe, u32 cmd)
-{ 
-	unsigned long flags;
-	struct goldfish_pipe_dev *dev = pipe->dev;
-
-	spin_lock_irqsave(&dev->lock, flags);
-	writel((u32)(u64)pipe, dev->base + PIPE_REG_CHANNEL);
-#ifdef CONFIG_64BIT
-	writel((u32)((u64)pipe >> 32), dev->base + PIPE_REG_CHANNEL_HIGH);
-#endif
-	writel(cmd, dev->base + PIPE_REG_COMMAND);
-	spin_unlock_irqrestore(&dev->lock, flags);
+static i32 goldfish_cmd(goldfish_pipe* pipe, pipe_cmd cmd)
+{
+	pipe->command_buffer.cmd = cmd;
+	writel(pipe->id, dev->base + PIPE_REG_CMD);
+	return pipe->command_buffer.status;
 }
 
 /* This function converts an error code returned by the emulator through
@@ -211,84 +204,13 @@ static int goldfish_pipe_error_convert(int status)
 	}
 }
 
-/*
- * Notice: QEMU will return 0 for un-known register access, indicating
- * param_acess is supported or not
- */
-static int valid_batchbuffer_addr(struct goldfish_pipe_dev *dev,
-				  struct access_params *aps)
-{
-	u32 aph, apl;
-	u64 paddr;
-	aph = readl(dev->base + PIPE_REG_PARAMS_ADDR_HIGH);
-	apl = readl(dev->base + PIPE_REG_PARAMS_ADDR_LOW);
-
-	paddr = ((u64)aph << 32) | apl;
-	if (paddr != (__pa(aps)))
-		return 0;
-	return 1;
-}
-
-/* 0 on success */
-static int setup_access_params_addr(struct platform_device *pdev,
-					struct goldfish_pipe_dev *dev)
-{
-	u64 paddr;
-	struct access_params *aps;
-
-	aps = devm_kzalloc(&pdev->dev, sizeof(struct access_params), GFP_KERNEL);
-	if (!aps)
-		return -1;
-
-	/* FIXME */
-	paddr = __pa(aps);
-	writel((u32)(paddr >> 32), dev->base + PIPE_REG_PARAMS_ADDR_HIGH);
-	writel((u32)paddr, dev->base + PIPE_REG_PARAMS_ADDR_LOW);
-
-	if (valid_batchbuffer_addr(dev, aps)) {
-		dev->aps = aps;
-		return 0;
-	} else {
-		devm_kfree(&pdev->dev, aps);
-		return -1;
-	}
-}
-
-/* A value that will not be set by qemu emulator */
-#define INITIAL_BATCH_RESULT (0xdeadbeaf)
-static int access_with_param(struct goldfish_pipe_dev *dev, const int cmd,
-				unsigned long address, unsigned long avail,
-				struct goldfish_pipe *pipe, int *status)
-{
-	struct access_params *aps = dev->aps;
-
-	if (aps == NULL)
-		return -1;
-
-	aps->result = INITIAL_BATCH_RESULT;
-	aps->channel = (unsigned long)pipe;
-	aps->size = avail;
-	aps->address = address;
-	aps->cmd = cmd;
-	writel(cmd, dev->base + PIPE_REG_ACCESS_PARAMS);
-	/*
-	 * If the aps->result has not changed, that means
-	 * that the batch command failed
-	 */
-	if (aps->result == INITIAL_BATCH_RESULT)
-		return -1;
-	*status = aps->result;
-	return 0;
-}
-
 static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 				       size_t bufflen, int is_write)
 {
-	unsigned long irq_flags;
-	struct goldfish_pipe *pipe = filp->private_data;
-	struct goldfish_pipe_dev *dev = pipe->dev;
+	goldfish_pipe *pipe = filp->private_data;
+	goldfish_pipe_dev *dev = pipe->dev;
 	unsigned long address, address_end;
-	struct page* pages[MAX_PAGES_TO_GRAB] = {};
+	struct page* pages[128];
 	int count = 0, ret = -EINVAL;
 
 	/* If the emulator already closed the pipe, no need to go further */
@@ -312,7 +234,7 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 	address_end = address + bufflen;
 
 	while (address < address_end) {
-		unsigned long page_end = (address & PAGE_MASK) + PAGE_SIZE;
+		unsigned long last_page_size;
 		unsigned long next, avail;
 		int status, wakeBit, page_i, num_contiguous_pages;
 		int first_page, last_page, requested_pages;
@@ -321,95 +243,90 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 		/*
 		 * Attempt to grab multiple physically contiguous pages.
 		 */
-		first_page = address & PAGE_MASK;
-		last_page = (address_end - 1) & PAGE_MASK;
-		requested_pages = (last_page - first_page + 1);
-		if (requested_pages > MAX_PAGES_TO_GRAB) {
-			requested_pages = MAX_PAGES_TO_GRAB;
+		int first_page = address & PAGE_MASK;
+		int last_page = (address_end - 1) & PAGE_MASK;
+		int requested_pages = (last_page - first_page + 1);
+		if (requested_pages > 128) {
+			last_page_size = PAGE_SIZE;
+			requested_pages = 128;
+		} else {
+			last_page_size = ((address_end - 1) & ~PAGE_MASK) + 1;
 		}
-		ret = get_user_pages_fast(first_page,
-				requested_pages, !is_write, pages);
+		int ret = get_user_pages_fast(first_page, requested_pages,
+				!is_write, pages);
 
 		DPRINT("%s: requested pages: %d %d\n", __FUNCTION__, ret, requested_pages);
-		if (ret == 0) {
-			DPRINT("%s: error: (requested pages == 0) (wanted %d)\n",
+		if (ret <= 0) {
+			DPRINT("%s: error: (requested pages == %d) (wanted %d)\n",
 					__FUNCTION__, requested_pages);
-			return ret;
+			ret = -EFAULT;
+			break;
 		}
-		if (ret < 0) {
-			DPRINT("%s: (requested pages < 0) %d \n",
-				 	__FUNCTION__, requested_pages);
-			return ret;
+		if (ret < requested_pages) {
+			last_page_size = PAGE_SIZE;
 		}
 
-		xaddr = page_to_phys(pages[0]) | (address & ~PAGE_MASK);
-		xaddr_prev = xaddr;
-		num_contiguous_pages = ret == 0 ? 0 : 1;
-		for (page_i = 1; page_i < ret; page_i++) {
-			xaddr_i = page_to_phys(pages[page_i]) | (address & ~PAGE_MASK);
-			if (xaddr_i == xaddr_prev + PAGE_SIZE) {
-				page_end += PAGE_SIZE;
-				xaddr_prev = xaddr_i;
-				num_contiguous_pages++;
+		// now populate the call parameters, merging adjacent pages together
+		// process the first page separately - it's the only page that
+		// needs special handling for its start address
+		unsigned long xaddr = page_to_phys(pages[0]);
+		int size_on_page = ret == 1 ? (int)bufflen : PAGE_SIZE - (address & ~PAGE_MASK);
+		pipe->command_buffer.ptrs[0] = (u64)(xaddr | (address & ~PAGE_MASK));
+		pipe->command_buffer.sizes[0] = size_on_page;
+		
+		unsigned long xaddr_prev_end = xaddr + PAGE_SIZE;
+		int buffer_idx = 0;
+		int page_i = 1;
+		for (; page_i < ret; ++page_i) {
+			xaddr = page_to_phys(pages[page_i]);
+			size_on_page = page_i == ret - 1 ? last_page_size : PAGE_SIZE;
+			if (xaddr == xaddr_prev_end) {
+				pipe->command_buffer[buffer_idx].size += size_on_page;
 			} else {
-				DPRINT("%s: discontinuous page boundary: %d pages instead\n",
-						__FUNCTION__, page_i);
-				break;
+				++buffer_idx;
+				pipe->command_buffer.ptrs[buffer_idx] = (u64)xaddr;
+				pipe->command_buffer.sizes[buffer_idx] = size_on_page;
 			}
+			xaddr_prev_end = xaddr + PAGE_SIZE;
 		}
-		next = page_end < address_end ? page_end : address_end;
-		avail = next - address;
-
-		/* Now, try to transfer the bytes in the current page */
-		spin_lock_irqsave(&dev->lock, irq_flags);
-		if (access_with_param(dev,
-					is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
-					xaddr, avail, pipe, &status)) {
-			writel((u32)(u64)pipe, dev->base + PIPE_REG_CHANNEL);
-#ifdef CONFIG_64BIT
-			writel((u32)((u64)pipe >> 32), dev->base + PIPE_REG_CHANNEL_HIGH);
-#endif
-			writel(avail, dev->base + PIPE_REG_SIZE);
-			writel(xaddr, dev->base + PIPE_REG_ADDRESS);
-#ifdef CONFIG_64BIT
-			writel((u32)((u64)xaddr >> 32), dev->base + PIPE_REG_ADDRESS_HIGH);
-#endif
-			writel(is_write ? CMD_WRITE_BUFFER : CMD_READ_BUFFER,
-					dev->base + PIPE_REG_COMMAND);
-			status = readl(dev->base + PIPE_REG_STATUS);
-		}
-		spin_unlock_irqrestore(&dev->lock, irq_flags);
-
+		pipe->command_buffer.buffers_count = buffer_idx + 1;		
+		
+		// transfer the data
+		i32 status = goldfish_cmd(pipe,
+						is_write ? PIPE_CMD_WRITE : PIPE_CMD_READ);
+		
 		for (page_i = 0; page_i < ret; page_i++) {
-			if (status > 0 && !is_write &&
-				page_i < num_contiguous_pages) {
+			if (!is_write && status > 0) {
 				set_page_dirty(pages[page_i]);
 			}
 			put_page(pages[page_i]);
 		}
 
-		if (status > 0) { /* Correct transfer */
-			count += status;
-			address += status;
-			continue;
-		} else if (status == 0) { /* EOF */
-			ret = 0;
+		if (pipe->command_buffer.consumed_size > 0) {
+			/* Correct transfer */
+			count += pipe->command_buffer.consumed_size;
+			address += pipe->command_buffer.consumed_size;
+			if (status > 0) {
+				continue;
+			}
+		}
+		
+		if (status == 0) {
+			/* EOF */
+			ret = count;
 			break;
-		} else if (status < 0 && count > 0) {
+		}
+		if (status < 0 && count > 0) {
 			/*
 			 * An error occured and we already transfered
 			 * something on one of the previous pages.
 			 * Just return what we already copied and log this
 			 * err.
-			 *
-			 * Note: This seems like an incorrect approach but
-			 * cannot change it until we check if any user space
-			 * ABI relies on this behavior.
 			 */
 			if (status != PIPE_ERROR_AGAIN)
 				pr_info_ratelimited("goldfish_pipe: backend returned error %d on %s\n",
-						status, is_write ? "write" : "read");
-			ret = 0;
+									status, is_write ? "write" : "read");
+			ret = count;
 			break;
 		}
 
@@ -427,12 +344,12 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 		 * The backend blocked the read/write, wait until the backend
 		 * tells us it's ready to process more data.
 		 */
-		wakeBit = is_write ? BIT_WAKE_ON_WRITE : BIT_WAKE_ON_READ;
+		u32 wakeBit = is_write ? BIT_WAKE_ON_WRITE : BIT_WAKE_ON_READ;
 		set_bit(wakeBit, &pipe->flags);
 
 		/* Tell the emulator we're going to wait for a wake event */
 		goldfish_cmd(pipe,
-				is_write ? CMD_WAKE_ON_WRITE : CMD_WAKE_ON_READ);
+					is_write ? CMD_WAKE_ON_WRITE : CMD_WAKE_ON_READ);
 
 		/* Unlock the pipe, then wait for the wake signal */
 		mutex_unlock(&pipe->lock);
@@ -440,21 +357,16 @@ static ssize_t goldfish_pipe_read_write(struct file *filp, char __user *buffer,
 		while (test_bit(wakeBit, &pipe->flags)) {
 			if (wait_event_interruptible(
 					pipe->wake_queue,
-					!test_bit(wakeBit, &pipe->flags))) {
-				ret = -ERESTARTSYS;
-				break;
-			}
+					!test_bit(wakeBit, &pipe->flags)))
+				return -ERESTARTSYS;
 
-			if (test_bit(BIT_CLOSED_ON_HOST, &pipe->flags)) {
-				ret = -EIO;
-				break;
-			}
+			if (test_bit(BIT_CLOSED_ON_HOST, &pipe->flags))
+				return -EIO;
 		}
 
 		/* Try to re-acquire the lock */
 		if (mutex_lock_interruptible(&pipe->lock)) {
-			ret = -ERESTARTSYS;
-			break;
+			return -ERESTARTSYS;
 		}
 	}
 	mutex_unlock(&pipe->lock);
@@ -479,20 +391,15 @@ static ssize_t goldfish_pipe_write(struct file *filp,
 								bufflen, 1);
 }
 
-
 static unsigned int goldfish_pipe_poll(struct file *filp, poll_table *wait)
 {
 	struct goldfish_pipe *pipe = filp->private_data;
 	unsigned int mask = 0;
 	int status;
 
-	mutex_lock(&pipe->lock);
-
 	poll_wait(filp, &pipe->wake_queue, wait);
 
-	status = goldfish_cmd_status(pipe, CMD_POLL);
-
-	mutex_unlock(&pipe->lock);
+	i32 status = goldfish_cmd(pipe, CMD_POLL);
 
 	if (status & PIPE_POLL_IN)
 		mask |= POLLIN | POLLRDNORM;
@@ -509,40 +416,60 @@ static unsigned int goldfish_pipe_poll(struct file *filp, poll_table *wait)
 	return mask;
 }
 
-static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
-{
-	struct goldfish_pipe_dev *dev = dev_id;
-	unsigned long irq_flags;
-	int count = 0;
+static void signalled_pipes_add_locked(goldfish_pipe_dev* dev,
+	u32 id, u32 flags) {
+	goldfish_pipe* pipe = dev->pipes[id];
+	if (!pipe || pipe->prev_signalled || pipe->next_signalled
+		|| dev->first_signalled_pipe == pipe) {
+		return;	// already in the list
+	}
+	
+	pipe->signalled_flags |= flags;
+	pipe->next_signalled = dev->first_signalled_pipe;
+	if (dev->first_signalled_pipe) {
+		dev->first_signalled_pipe->prev_signalled = pipe;
+	}
+	dev->first_signalled_pipe = pipe;
+}
 
-	/*
-	 * We're going to read from the emulator a list of (channel,flags)
-	 * pairs corresponding to the wake events that occured on each
-	 * blocked pipe (i.e. channel).
-	 */
-	spin_lock_irqsave(&dev->lock, irq_flags);
-	for (;;) {
-		/* First read the channel, 0 means the end of the list */
-		struct goldfish_pipe *pipe;
-		unsigned long wakes;
-		unsigned long channel = 0;
+static void signalled_pipes_remove_locked(goldfish_pipe_dev* dev,
+	goldfish_pipe* pipe) {
+	if (pipe->prev_signalled) {
+		pipe->prev_signalled->next_signalled = pipe->next_signalled;
+	}
+	if (pipe->next_signalled) {
+		pipe->next_signalled->prev_signalled = pipe->prev_signalled;
+	}
+	if (pipe == dev->first_signalled_pipe) {
+		dev->first_signalled_pipe = pipe->next_signalled;
+	}
+	pipe->prev_signalled = pipe->next_signalled = NULL;
+}
 
-#ifdef CONFIG_64BIT
-		channel = (u64)readl(dev->base + PIPE_REG_CHANNEL_HIGH) << 32;
+static goldfish_pipe* signalled_pipes_pop(goldfish_pipe_dev* dev, int* wakes) {
+	unsigned long flags;
+	spin_lock_irqsave(&dev->lock, flags);
+	goldfish_pipe* pipe = dev->first_signalled_pipe;
+	if (pipe) {
+		*wakes = pipe->signalled_flags;
+		pipe->signalled_flags = 0;
+		dev->first_signalled_pipe = pipe->next_signalled;
+		if (dev->first_signalled_pipe) {
+			dev->first_signalled_pipe->prev_signalled = NULL;
+		}
+		pipe->next_signalled = NULL;
+	}
+	
+	spin_unlock_irqrestore(&dev->lock, flags);
+	return pipe;
+}
 
-		if (channel == 0)
-			break;
-#endif
-		channel |= readl(dev->base + PIPE_REG_CHANNEL);
-
-		if (channel == 0)
-			break;
-
-		/* Convert channel to struct pipe pointer + read wake flags */
-		wakes = readl(dev->base + PIPE_REG_WAKES);
-		pipe  = (struct goldfish_pipe *)(ptrdiff_t)channel;
-
-		/* Did the emulator just closed a pipe? */
+static goldfish_interrupt_task(unsigned long unused) {
+	goldfish_pipe_dev *dev = &pipe_dev;
+	// iterate over the signalled pipes and wake them
+	goldfish_pipe* pipe;
+	int wakes;
+	while ((pipe = signalled_pipes_pop(dev, &wakes)) != NULL) {
 		if (wakes & PIPE_WAKE_CLOSED) {
 			set_bit(BIT_CLOSED_ON_HOST, &pipe->flags);
 			wakes |= PIPE_WAKE_READ | PIPE_WAKE_WRITE;
@@ -553,11 +480,72 @@ static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
 			clear_bit(BIT_WAKE_ON_WRITE, &pipe->flags);
 
 		wake_up_interruptible(&pipe->wake_queue);
-		count++;
 	}
-	spin_unlock_irqrestore(&dev->lock, irq_flags);
+}
+DECLARE_TASKLET(goldfish_interrupt_tasklet, goldfish_interrupt_task, 0);
 
-	return (count == 0) ? IRQ_NONE : IRQ_HANDLED;
+// The general idea of the interrupt handling:
+//
+//  1. device raises an interrupt if there's at least one signalled pipe
+//  2. IRQ handler reads the signalled pipes and their count from the device
+//  3. device writes them into a shared buffer and returns the count
+//			it only resets the IRQ if it has returned all signalled pipes,
+//			otherwise it leaves it raised, so IRQ handler will be called
+//          again for the next chunk
+//  4. IRQ handler adds all returned pipes to the device's signalled pipes list
+//  5. IRQ handler launches a tasklet to process the signalled pipes from the
+//     list in a separate context
+//
+static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
+{
+	goldfish_pipe_dev* dev = dev_id;
+	if (dev != &pipe_dev) {
+		return IRQ_NONE;
+	}
+
+	// request the signalled pipes from the device
+	unsigned long flags;
+	spin_lock_irqsave(&dev->lock, flags);
+	u32 count = readl(dev->base + PIPE_REG_GET_SIGNALLED);
+	if (count == 0) {
+		spin_unlock_irqrestore(&dev->lock, flags);
+		return IRQ_NONE;
+	}
+	
+	u32 i;
+	for (i = 0; i < count; ++i) {
+		signalled_pipes_add_locked(dev,
+			dev->signalled_pipes_buffer[i].id,
+			dev->signalled_pipes_buffer[i].flags);
+	}
+	spin_unlock_irqrestore(&dev->lock, flags);
+	
+	tasklet_schedule(&goldfish_interrupt_tasklet);
+
+	return IRQ_HANDLED;
+}
+
+static int get_free_pipe_id_locked(goldfish_pipe_dev* dev) {
+	int id;
+	for (id = 0; if < dev->pipes_capacity; ++id) {
+		if (!dev->pipes[id]) {
+			break;
+		}
+	}
+	if (i == dev->pipes_capacity) {
+		// reallocate the array
+		int new_capacity = 2 * dev->pipes_capacity;
+		goldfish_pipe** pipes = kzalloc(new_capacity * sizeof(void*), GFP_KERNEL);
+		if (!pipes) {
+			return -ENOMEM;
+		}
+		memcpy(pipes, dev->pipes, sizeof(void*) * dev->pipes_capacity);
+		kfree(dev->pipes);
+		dev->pipes = pipes;
+		id = dev->pipes_capacity;
+		dev->pipes_capacity = new_capacity;
+	}
+	return id;
 }
 
 /**
@@ -573,28 +561,43 @@ static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
  */
 static int goldfish_pipe_open(struct inode *inode, struct file *file)
 {
-	struct goldfish_pipe *pipe;
-	struct goldfish_pipe_dev *dev = pipe_dev;
-	int32_t status;
+	goldfish_pipe_dev *dev = &pipe_dev;
 
 	/* Allocate new pipe kernel object */
-	pipe = kzalloc(sizeof(*pipe), GFP_KERNEL);
+	goldfish_pipe* pipe = kzalloc(sizeof(*pipe), GFP_KERNEL);
 	if (pipe == NULL)
 		return -ENOMEM;
-
+	
+	unsigned long flags;
+	spin_lock_irqsave(&dev->lock, flags);
+	
+	// find a free ID for a pipe
+	int id = get_free_pipe_id_locked(dev);
+	if (id < 0) {
+		spin_unlock_irqrestore(&dev->lock, flags);
+		kzfree(pipe);
+		return id;
+	}
+	
+	dev->pipes[id] = pipe;
+	pipe->id = id;
+	pipe->command_buffer.id = id;
 	pipe->dev = dev;
 	mutex_init(&pipe->lock);
-	DPRINT("%s: call. pipe_dev pipe_dev=0x%lx new_pipe_addr=0x%lx file=0x%lx\n", __FUNCTION__, pipe_dev, pipe, file);
-	// spin lock init, write head of list, i guess
 	init_waitqueue_head(&pipe->wake_queue);
 
 	/*
-	 * Now, tell the emulator we're opening a new pipe. We use the
-	 * pipe object's address as the channel identifier for simplicity.
+	 * Now, tell the emulator we're opening a new pipe.
 	 */
 
-	status = goldfish_cmd_status(pipe, CMD_OPEN);
+	dev->open_command_params.id = id;
+	dev->open_command_params.command_buffer = (u64)(uintptr_t)&pipe->command_buffer;
+	i32 status = goldfish_cmd(pipe, PIPE_CMD_OPEN);
+	spin_unlock_irqrestore(&dev->lock, flags);
 	if (status < 0) {
+		spin_lock_irqsave(&dev->lock, flags);
+		dev->pipes[id] = NULL;
+		spin_unlock_irqrestore(&dev->lock, flags);
 		kfree(pipe);
 		return status;
 	}
@@ -606,13 +609,17 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 
 static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 {
+	unsigned long flags;
 	struct goldfish_pipe *pipe = filp->private_data;
 
-	DPRINT("%s: call. pipe=0x%lx file=0x%lx\n", __FUNCTION__, pipe, filp);
 	/* The guest is closing the channel, so tell the emulator right now */
-	goldfish_cmd(pipe, CMD_CLOSE);
-	kfree(pipe);
+	goldfish_cmd(pipe, PIPE_CMD_CLOSE);
+	spin_lock_irqsave(&dev->lock, flags);
+	dev->pipes[pipe->id] = NULL;
+	signalled_pipes_remove_locked(dev, pipe);
+	spin_lock_irqrestore(&dev->lock, flags);
 	filp->private_data = NULL;
+	kfree(pipe);
 	return 0;
 }
 
@@ -633,10 +640,9 @@ static struct miscdevice goldfish_pipe_device = {
 
 static int goldfish_pipe_probe(struct platform_device *pdev)
 {
-	DPRINT("%s: call. platform_device=0x%lx\n", __FUNCTION__, pdev);
 	int err;
 	struct resource *r;
-	struct goldfish_pipe_dev *dev = pipe_dev;
+	goldfish_pipe_dev *dev = pipe_dev;
 
 	/* not thread safe, but this should not happen */
 	WARN_ON(dev->base != NULL);
@@ -673,12 +679,31 @@ static int goldfish_pipe_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "unable to register device\n");
 		goto error;
 	}
-	setup_access_params_addr(pdev, dev);
 
+	dev->first_signalled_pipe = NULL;
+	dev->pipes_capacity = PAGE_SIZE / sizeof(void*);
+	dev->pipes = kzalloc(sizeof(void*) * dev->pipes_capacity, GFP_KERNEL);
+	if (!dev->pipes)
+		return -1;
+	
+	memset(dev->pipes, 0, sizeof(void*) * dev->pipes_capacity);
+
+	
 	/* Although the pipe device in the classic Android emulator does not
 	 * recognize the 'version' register, it won't treat this as an error
 	 * either and will simply return 0, which is fine. */
 	dev->version = readl(dev->base + PIPE_REG_VERSION);
+	
+	// send the buffer addresses to the host
+	u64 paddr = __pa(&dev->signalled_pipes_buffer[0]);
+	writel((u32)(intptr_t)(paddr >> 32), dev->base + PIPE_REG_SIGNAL_BUFFER_HIGH);
+	writel((u32)(intptr_t)paddr, dev->base + PIPE_REG_SIGNAL_BUFFER);
+	writel((u32)(sizeof(dev->signalled_pipes_buffer) / sizeof(dev->signalled_pipes_buffer[0])),
+				 dev->base + PIPE_REG_SIGNAL_BUFFER_COUNT);
+
+	paddr = __pa(&dev->open_command_params);
+	writel((u32)(intptr_t)(paddr >> 32), dev->base + PIPE_REG_OPEN_BUFFER_HIGH);
+	writel((u32)(intptr_t)paddr, dev->base + PIPE_REG_OPEN_BUFFER);
 	return 0;
 
 error:
