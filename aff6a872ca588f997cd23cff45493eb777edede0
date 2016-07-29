@@ -1,0 +1,565 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f39c5b7_18795190",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "plz remove empty line between assignment and sanity check.",
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_5873c9af",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "plz remove empty line so that code is a little more compact.",
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_98a9c1e4",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "plz remove empty line",
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_d87ed979",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "clean up syncpt",
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_f8b8fd2e",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "plz remove empty line here.",
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_f8839d62",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "clean up resources above",
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_58c829bc",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "maybe move this to bottom or delete it after everything is tested.",
+      "range": {
+        "startLine": 262,
+        "startChar": 5,
+        "endLine": 262,
+        "endChar": 21
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_9802a162",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "any reason spinlock is used outside this function, comparing with hostcmd_reply above?",
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_3814559b",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "\u003d dev_id and remove line 390?",
+      "range": {
+        "startLine": 378,
+        "startChar": 29,
+        "endLine": 378,
+        "endChar": 39
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_581109aa",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "no need to init any of them",
+      "range": {
+        "startLine": 380,
+        "startChar": 1,
+        "endLine": 384,
+        "endChar": 33
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_181791a2",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "repeated line 386",
+      "range": {
+        "startLine": 392,
+        "startChar": 1,
+        "endLine": 392,
+        "endChar": 11
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_b8076571",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "spin_lock should work here since local irq is already disabled.",
+      "range": {
+        "startLine": 394,
+        "startChar": 1,
+        "endLine": 394,
+        "endChar": 18
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_f86abdba",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "is it useful to set a count limit so that interrupt doesn\u0027t block cpu too long, assuming interrupt will fire again if any unprocessed cmds left?",
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_a3a656a9",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "timeline \u003d (struct goldfish_sync_timeline_obj*)(uintptr_t)handle",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 6
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_78ab2d84",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "timeline_ptr \u003d (uintptr_t)timeline should do it.",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 6
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_188dd12d",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "why not use (uintptr_t)timeline directly and remove timeline_ptr, timeline_hi/lo below?",
+      "range": {
+        "startLine": 541,
+        "startChar": 11,
+        "endLine": 541,
+        "endChar": 23
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_f8dabd18",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "Should we report the error? And maybe do so in the beginning?",
+      "range": {
+        "startLine": 705,
+        "startChar": 17,
+        "endLine": 705,
+        "endChar": 42
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_78996d68",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "someone claims virt_to_phys is better. optional is you like __pa : )",
+      "range": {
+        "startLine": 754,
+        "startChar": 19,
+        "endLine": 754,
+        "endChar": 23
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_b8abe570",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 765,
+        "startChar": 5,
+        "endLine": 765,
+        "endChar": 9
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_dd36cb9a",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "global members are already initialized to zeros.",
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_bde67718",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "plz use devm_ioremap, otherwise need to release mapping below when some error happens.",
+      "range": {
+        "startLine": 796,
+        "startChar": 24,
+        "endLine": 796,
+        "endChar": 31
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_ddeb2bdf",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "devm_request_irq",
+      "range": {
+        "startLine": 808,
+        "startChar": 10,
+        "endLine": 808,
+        "endChar": 21
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_3df367da",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "devm_kzalloc",
+      "range": {
+        "startLine": 826,
+        "startChar": 23,
+        "endLine": 826,
+        "endChar": 30
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_5d001b9d",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "devm_kzalloc",
+      "range": {
+        "startLine": 828,
+        "startChar": 24,
+        "endLine": 828,
+        "endChar": 31
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_fdbe2fc8",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "not needed with devm_...",
+      "range": {
+        "startLine": 862,
+        "startChar": 0,
+        "endLine": 866,
+        "endChar": 35
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_1da4e3b5",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "this is static global struct. maybe you wanted to memset 0?",
+      "range": {
+        "startLine": 867,
+        "startChar": 1,
+        "endLine": 867,
+        "endChar": 19
+      },
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_7dab1f84",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-07-29T20:32:09Z",
+      "side": 1,
+      "message": "prefer reverse order of probe sequence.",
+      "revId": "aff6a872ca588f997cd23cff45493eb777edede0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
