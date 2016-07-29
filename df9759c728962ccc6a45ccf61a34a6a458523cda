@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_8c50a766",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-07-29T01:26:31Z",
+      "side": 1,
+      "message": "Done. Also I gave this another look, particularly the mutex and if we really needed it. Now, I don\u0027t think we need the mutex at all for the device struct itself. It was not protecting anything touched in work_item_fn. I ended up moving the mutex to the sync_context struct where it still plausibly needs to protect the timeline_obj from concurrent access through ioctl() (when the system wants to do unlocked_ioctl).",
+      "parentUuid": "ef5fd9c9_09ca2d45",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 25
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5fd9c9_86012ad7",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 37
@@ -36,6 +60,30 @@
       "writtenOn": "2016-07-28T23:25:16Z",
       "side": 1,
       "message": "perhaps this should be static, as well, to make sure it\u0027s local to this file.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 8
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_4c66af56",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-07-29T01:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5fd9c9_86012ad7",
       "range": {
         "startLine": 152,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_6c637345",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-07-29T01:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5fd9c9_06cf7aad",
+      "range": {
+        "startLine": 190,
+        "startChar": 20,
+        "endLine": 190,
+        "endChar": 23
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5fd9c9_c9f4158f",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 37
@@ -82,6 +154,30 @@
       "writtenOn": "2016-07-28T23:25:16Z",
       "side": 1,
       "message": "This is a test method?  Could you add a spec comment making this more explicit?  How is this testing invoked?",
+      "range": {
+        "startLine": 245,
+        "startChar": 5,
+        "endLine": 245,
+        "endChar": 21
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_cc5b7f5d",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-07-29T01:26:31Z",
+      "side": 1,
+      "message": "Currently, the only way to invoke this is to call it at the end of the probe. Comment added.",
+      "parentUuid": "ef5fd9c9_c9f4158f",
       "range": {
         "startLine": 245,
         "startChar": 5,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_2c117b64",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-07-29T01:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5fd9c9_49d5853f",
+      "range": {
+        "startLine": 285,
+        "startChar": 29,
+        "endLine": 285,
+        "endChar": 41
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f39c5b7_498221a7",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 37
@@ -128,6 +248,30 @@
       "writtenOn": "2016-07-28T23:25:16Z",
       "side": 1,
       "message": "It would be nice to understand better what this lock particularly is protecting here.",
+      "range": {
+        "startLine": 446,
+        "startChar": 1,
+        "endLine": 446,
+        "endChar": 37
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_ac0d6b42",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-07-29T01:26:31Z",
+      "side": 1,
+      "message": "Thanks for catching this. I thought about it a bit more and it looks like we don\u0027t need this mutex lock here at all, because work_item_fn itself is serialized; it is called through a work queue. The device\u0027s mutex has been removed.",
+      "parentUuid": "4f39c5b7_498221a7",
       "range": {
         "startLine": 446,
         "startChar": 1,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_4cf6aff8",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-07-29T01:26:31Z",
+      "side": 1,
+      "message": "I had that concern as well, but I tested it on various apps, some of which were heavy sync users like the browser, and there didn\u0027t seem to be a problem or any BUG_ON that occurred.\n\nI think the reason this doesn\u0027t seem to be a problem has to do with the way the sync device is used. It\u0027s only for managing buffer data transfers per frame, with a sequential dependency between putting things in to_do and taking them out: once a set of commands is queued up in to_do, the user of the device eventually needs to wait for them to be processed before queuing additional commands.\n\nWe also end up clearing the queue completely here as well, so there shouldn\u0027t be a problem with the equal rates of sending; after the spin lock is given up here, the queue has 0 items and is reset to the begunning.\n\nWe also don\u0027t expect more than MAX_CMDS to be issued at once; there is a correspondence between which buffers need swapping to the (display / buffer queue) to particular commands, and we don\u0027t expect there to be more than MAX_CMDS displays/buffer queues.\n\nComment added.",
+      "parentUuid": "4f39c5b7_c98d31d9",
+      "range": {
+        "startLine": 462,
+        "startChar": 2,
+        "endLine": 462,
+        "endChar": 49
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5fd9c9_e988f1ca",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 37
@@ -174,6 +342,30 @@
       "writtenOn": "2016-07-28T23:25:16Z",
       "side": 1,
       "message": "Why the two levels of cast here?  The only thing I could guess that you\u0027re worrying about is if uintptr_t is 32 bits...but it seems like it gives the same result whether or not this is there.",
+      "range": {
+        "startLine": 668,
+        "startChar": 15,
+        "endLine": 668,
+        "endChar": 24
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_c9345105",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-07-29T01:26:31Z",
+      "side": 1,
+      "message": "This was to shut down compiler warnings about the pointer really being 32-bits. Pointers are used as integers elsewhere in the kernel in many places, but a warning is issued if the size possibly differs. In this driver/device combo, I\u0027m always using the longest possible word if there is a potential difference. I guess I favor the simplicity gain with just one data layout and code path versus saving a few words of bandwidth by building it to exactly fit from the beginning.",
+      "parentUuid": "ef5fd9c9_e988f1ca",
       "range": {
         "startLine": 668,
         "startChar": 15,
