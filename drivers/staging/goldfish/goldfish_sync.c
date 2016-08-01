@@ -75,6 +75,10 @@
  * the given glsync object and sync thread handle. */
 #define CMD_TRIGGER_HOST_WAIT     5
 
+/* Raises IRQ again if the kernel driver
+ * stopped early. */
+#define CMD_SYNC_MORE_IRQ     6
+
 /* The register layout is: */
 
 #define SYNC_REG_BATCH_COMMAND                0x00 /* host->guest batch commands */
@@ -379,6 +383,12 @@ static irqreturn_t goldfish_sync_interrupt(int irq, void *dev_id)
 				hostcmd_handle_rw);
 
 		count++;
+
+		if (count > 2) {
+			sync_state->batch_hostcmd->cmd = CMD_SYNC_MORE_IRQ;
+			writel(0, sync_state->reg_base + SYNC_REG_BATCH_COMMAND);
+			break;
+		}
 	}
 
 	spin_unlock(&sync_state->lock);
