@@ -355,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "2f2ad160_b13b02d3",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-01T17:14:52Z",
+      "side": 1,
+      "message": "Thanks for the analysis! I had totally missed the invariant to_do_start \u003d\u003d 0 when spin lock is not held. The simplification you suggested totally works. Done",
+      "parentUuid": "4f39c5b7_7e1b1582",
+      "range": {
+        "startLine": 462,
+        "startChar": 2,
+        "endLine": 462,
+        "endChar": 49
+      },
+      "revId": "df9759c728962ccc6a45ccf61a34a6a458523cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5fd9c9_e988f1ca",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 37
