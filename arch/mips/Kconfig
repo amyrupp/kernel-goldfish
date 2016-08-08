@@ -315,6 +315,30 @@ config MIPS_RANCHU
 	select SYS_SUPPORTS_HIGHMEM
 	select USE_OF
 
+config MIPS_GOLDFISH
+	bool "Goldfish (Virtual Platform)"
+	select BOOT_ELF32
+	select BOOT_RAW
+	select CEVT_R4K
+	select CSRC_R4K
+	select DMA_COHERENT
+	select IRQ_CPU
+	select MIPS_CPU_SCACHE
+	select SYS_HAS_CPU_MIPS32_R1
+	select SYS_HAS_CPU_MIPS32_R2
+	select SYS_HAS_CPU_MIPS32_R2_EVA
+	select SYS_HAS_CPU_MIPS32_R6
+	select SYS_HAS_EARLY_PRINTK
+	select SYS_SUPPORTS_32BIT_KERNEL
+	select SYS_SUPPORTS_64BIT_KERNEL
+	select SYS_HAS_CPU_MIPS64_R1
+	select SYS_HAS_CPU_MIPS64_R2
+	select SYS_HAS_CPU_MIPS64_R6
+	select SYS_SUPPORTS_BIG_ENDIAN
+	select SYS_SUPPORTS_LITTLE_ENDIAN
+	select SYS_SUPPORTS_HIGHMEM
+	select USE_OF
+
 config MIPS_MALTA
 	bool "MIPS Malta board"
 	select ARCH_MAY_HAVE_PC_FDC
@@ -2108,7 +2132,7 @@ config MIPS_INCOMPATIBLE_ARCH_EMULATION
 config MIPS_GOLDFISH_SWITCH
 	bool "MIPS Goldfish switch class driver"
 	default n
-	depends on MIPS_RANCHU
+	depends on MIPS_RANCHU || MIPS_GOLDFISH
 	help
 	  Goldfish switch driver implementation for MIPS.
 

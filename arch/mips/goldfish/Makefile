@@ -13,6 +13,7 @@ obj-$(CONFIG_MIPS_GOLDFISH_SWITCH)	+= switch.o
 
 ifneq ($(CONFIG_MIPS_APPENDED_DTB), y)
 obj-$(CONFIG_MIPS_RANCHU)        += ranchu.dtb.o
+obj-$(CONFIG_MIPS_GOLDFISH)      += goldfish.dtb.o
 
 $(obj)/%.dtb: $(obj)/%.dts
        $(call if_changed,dtc)
