@@ -1,0 +1,30 @@
+/dts-v1/;
+
+/ {
+	interrupt-parent = <0x8000>;
+	#size-cells = <0x1>;
+	#address-cells = <0x1>;
+	compatible = "mti,goldfish";
+        model = "goldfish";
+
+	goldfish_timer@1f003000 {
+		interrupts = <0x3>;
+		reg = <0x1f003000 0x1000>;
+		compatible = "generic,goldfish-timer";
+	};
+
+	goldfish_pic@1f000000 {
+		#interrupt-cells = <0x1>;
+		phandle = <0x8000>;
+		interrupt-controller;
+		reg = <0x1f000000 0x1000>;
+		compatible = "generic,goldfish-pic";
+	};
+
+	goldfish_pdev_bus@1f001000 {
+		goldfish_irq_base = <0x8>;
+		interrupts = <0x9>;
+		reg = <0x1f001000 0x1000>;
+		compatible = "generic,goldfish-pdev-bus";
+	};
+};
