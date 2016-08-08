@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9974efbe_b535f342",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-08-08T18:50:44Z",
+      "side": 1,
+      "message": "could you add more details how prev_signalled, next_signalled are used? Are they used to make sure FIFO order when processing pipe irqs? In interrupt handle, it looks we always loop from low id to high id. Is it an issue if low id pipes are always handled before high id pipes?",
+      "range": {
+        "startLine": 208,
+        "startChar": 24,
+        "endLine": 208,
+        "endChar": 38
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_95fc7772",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-08-08T18:50:44Z",
+      "side": 1,
+      "message": "is this only used by open cmd? Maybe we can do dynamic alloc and release this buffer at the end of open call or combine it with signal buffer assuming no irq before open is done.",
+      "range": {
+        "startLine": 212,
+        "startChar": 7,
+        "endLine": 212,
+        "endChar": 26
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
