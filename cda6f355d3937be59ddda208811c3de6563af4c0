@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "596b579b_3cb6fdd6",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "This code should reference your design doc somewhere in a comment near the top...",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9924ef48_687aa7cc",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "Maybe some comment convention to indicate fields like this one (and command_buffer, the pointer, not the contents, and wate_queue, and dev) that are constant after initialization, and thus don\u0027t need to be protected by a lock?",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 7
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9924ef48_c8941be6",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "Deliberate, or typo?",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 3
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_b535f342",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
@@ -25,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "9924ef48_887703e2",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 210,
+        "startChar": 46,
+        "endLine": 210,
+        "endChar": 56
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_95fc7772",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
@@ -41,6 +133,374 @@
         "startChar": 7,
         "endLine": 212,
         "endChar": 26
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9924ef48_a8599f65",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "Mention \", of size pipes_capacity.\"  It seems like there ought to be something saying how much of the capacity is currently in use?  Or maybe there\u0027s some free list?\n\nI guess this is stating an invariant like pipes[i]-\u003eid \u003d\u003d i, for the \"i\" that are \"in use\".  I don\u0027t yet know what defines \"in use.\"",
+      "range": {
+        "startLine": 222,
+        "startChar": 24,
+        "endLine": 222,
+        "endChar": 52
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_b905bf6d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "I got confused here -- I originally thought that this was a \"page number\", until I saw how requested_pages was computed.  I think I would have been helped if this, and similar address variables, were named like \"first_page_start\" -- that would have indicated more clearly that it\u0027s the address of the start of the page.\n\nCould the type of such addresses be something like uintptr_t, to make it more clear that it\u0027s wide enough to hold an address?  (Is Linux relying on longs being 64-bit on a 64-bit machines?  If so, that seems unfortunate.  But maybe it\u0027s a rock we can\u0027t roll uphill...)\n\nAlso: the documentation for get_user_pages_fast that I found:\n\nhttps://www.kernel.org/doc/htmldocs/kernel-api/API-get-user-pages-fast.html\n\nalready shows that it has one source of potential confusion: it reveals that the \"get\" in the name is supposed to be synonymous with \"pin\".  I think we ought to avoid introducing one more new name for this concept -- could we maybe call this \"pin_user_pages\"?\n\nOn the other hand, now I look a little more (researching set_page_dirty), and it seems like Linux documentation *also* uses \"locked\" as a synonym for \"pin\".  Sigh.  So whatever you think is best, I guess.",
+      "range": {
+        "startLine": 277,
+        "startChar": 41,
+        "endLine": 277,
+        "endChar": 51
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_f96c97da",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "This also needs a spec comment -- complicated signature.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 6
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_b9fe9fcf",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "A spec comment, again, would be very useful.",
+      "range": {
+        "startLine": 300,
+        "startChar": 12,
+        "endLine": 300,
+        "endChar": 30
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_99f9dbec",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "The documentation I can find (\nhttp://www.makelinux.net/ldd3/chp-15-sect-3\n) says you have to call page_cache_release to undo what get_user_pages does.  I assume you\u0027re probably right, but I can\u0027t find any documentation on what \"put_page\" does...",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 10
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_f90817fb",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "Definitely needs a more complete spec comment.",
+      "range": {
+        "startLine": 312,
+        "startChar": 1,
+        "endLine": 312,
+        "endChar": 67
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_9c21c9bf",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "This could have a better name.  It seems odd to see it first used as an error indicator, and then used as an integer.  Maybe something like num_pages_or_error?  Or, perhaps better, introduce another variable num_pages, and do \"num_pages \u003d  ret\" when ret \u003c 0 doesn\u0027t hold on line 414.",
+      "range": {
+        "startLine": 382,
+        "startChar": 16,
+        "endLine": 382,
+        "endChar": 19
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_bc8a0dc2",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "Why is this cast necessary?",
+      "range": {
+        "startLine": 397,
+        "startChar": 26,
+        "endLine": 397,
+        "endChar": 33
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_7c1dd571",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "add /*is_write*/ comment.",
+      "range": {
+        "startLine": 475,
+        "startChar": 56,
+        "endLine": 475,
+        "endChar": 57
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_5cf9f11a",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "Small comment to explain casting away const here?",
+      "range": {
+        "startLine": 482,
+        "startChar": 39,
+        "endLine": 482,
+        "endChar": 54
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_9c0aa92b",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "Add /*is_write*/ comment.",
+      "range": {
+        "startLine": 482,
+        "startChar": 71,
+        "endLine": 482,
+        "endChar": 72
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3eef6971_e0b2c2de",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "This name is \"add\", but below you provide a \"pop\".  This seems inconsistent.  You could either rename this \"push\" -- or go the other way, which I prefer, and leave this as \"add\", indicating it adds the indicated pipe to the signalled list at an unspecified position, but also do the same with \"pop\".  That is, rename that something like \"remove_element\", also leaving it unspecified what element is removed.  Then, for example, you could change the implementation to be LIFO without violating any specs.",
+      "range": {
+        "startLine": 510,
+        "startChar": 28,
+        "endLine": 510,
+        "endChar": 31
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3eef6971_00bda6a8",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "Could this be implemented just by calling remove_locked?  The specialization is a little more efficient, but enough so?  If you decide not, maybe note in a comment that you could do it, but want the extra efficiency?",
+      "range": {
+        "startLine": 553,
+        "startChar": 2,
+        "endLine": 556,
+        "endChar": 30
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3eef6971_a0da7a10",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "Here\u0027s an idea; don\u0027t know if its worth it.  At present, the unused elements of pipes are identified by holding null.  Instead, organize them into a free list -- have a dev member that\u0027s the index of the first element of the free list, and this element of pipe holds the int address of the next element, or else -1.  I don\u0027t think you have to iterate over pipes and distinguish present from absent (if you\u0027re changing this code); if you do, you could add a low-order bit not set in the pointers to distinguish the free list integers.\n\nIf you do that, this becomes a linear operation (and freeing an id remains linear.)",
+      "range": {
+        "startLine": 630,
+        "startChar": 2,
+        "endLine": 630,
+        "endChar": 22
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3eef6971_20c2ea03",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "Just thinking formally, this seems to require pipe-\u003elock to be held.  Either argue why it\u0027s OK not to (we\u0027re already broken if this is called concurrently with other pipe operations, I guess?), or else just use the locking version.",
+      "range": {
+        "startLine": 726,
+        "startChar": 7,
+        "endLine": 726,
+        "endChar": 26
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3eef6971_00eec683",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-10T23:52:29Z",
+      "side": 1,
+      "message": "Could this be something symbolic, like \"sizeof(long) - 1\" (if that\u0027s the right alignment?)",
+      "range": {
+        "startLine": 812,
+        "startChar": 4,
+        "endLine": 812,
+        "endChar": 5
       },
       "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
