@@ -486,6 +486,30 @@
     },
     {
       "key": {
+        "uuid": "bee6f9fc_a2fa5aa7",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-12T17:47:27Z",
+      "side": 1,
+      "message": "OK, fair enough.  I guess my own inclination would have been to go ahead and do it, and sleep better knowing there\u0027s no quadratic algorithms :-).  But only if we had good enough testing to validate the extra complexity.\n\nA comment outlining the alternative is fine with me.",
+      "parentUuid": "5eec1d0a_514f9492",
+      "range": {
+        "startLine": 630,
+        "startChar": 2,
+        "endLine": 630,
+        "endChar": 22
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3eef6971_20c2ea03",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
@@ -544,6 +568,30 @@
       "side": 1,
       "message": "sizeof(uint64_t) - 1 is 7 by definition of uint64_t. I could write it as 8 - 1, or, better, I\u0027ll just explain that it makes sure it\u0027s aligned to 8-byte boundary",
       "parentUuid": "3eef6971_00eec683",
+      "range": {
+        "startLine": 812,
+        "startChar": 4,
+        "endLine": 812,
+        "endChar": 5
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee6f9fc_82371e91",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-12T17:47:27Z",
+      "side": 1,
+      "message": "I guess \"alignof\" is C++-only...though if we\u0027re always compiling this with gcc, we could perhaps use __alignof__.  (Meaning we could use alignof(*dev-\u003eopen_command_params), and not have to get the right alignment for that value...)\n\nNot a big deal, obviously!  Whatever you decide.",
+      "parentUuid": "5eec1d0a_314c109c",
       "range": {
         "startLine": 812,
         "startChar": 4,
