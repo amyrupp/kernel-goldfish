@@ -462,6 +462,30 @@
     },
     {
       "key": {
+        "uuid": "5eec1d0a_514f9492",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-12T15:17:36Z",
+      "side": 1,
+      "message": "I was going to make it that way, but I don\u0027t want to add even more complexity unless I measure performance and see that we spend noticeable time here. The expectation is that we don\u0027t have more than 64 initial pipes.\nI\u0027ll add a comment though.\n\nP.S. Currently it uses the same global lock for the open command, that\u0027s something I can improve as well - but with more complicated code too",
+      "parentUuid": "3eef6971_a0da7a10",
+      "range": {
+        "startLine": 630,
+        "startChar": 2,
+        "endLine": 630,
+        "endChar": 22
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3eef6971_20c2ea03",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
@@ -496,6 +520,30 @@
       "writtenOn": "2016-08-10T23:52:29Z",
       "side": 1,
       "message": "Could this be something symbolic, like \"sizeof(long) - 1\" (if that\u0027s the right alignment?)",
+      "range": {
+        "startLine": 812,
+        "startChar": 4,
+        "endLine": 812,
+        "endChar": 5
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5eec1d0a_314c109c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-12T15:17:36Z",
+      "side": 1,
+      "message": "sizeof(uint64_t) - 1 is 7 by definition of uint64_t. I could write it as 8 - 1, or, better, I\u0027ll just explain that it makes sure it\u0027s aligned to 8-byte boundary",
+      "parentUuid": "3eef6971_00eec683",
       "range": {
         "startLine": 812,
         "startChar": 4,
