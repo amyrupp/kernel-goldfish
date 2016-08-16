@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b2d0fd5_491f2116",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-16T19:04:55Z",
+      "side": 1,
+      "message": "Ok, that\u0027s a big relief since I saw drivers/video/adf doing that as well, and goldfish pipe read/write spin lock in read/write file operations.",
+      "parentUuid": "5b2d0fd5_c96b11ae",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b2d0fd5_c9cf91ae",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 1
