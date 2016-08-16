@@ -235,6 +235,30 @@
       "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b2d0fd5_e9dc1540",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-08-16T19:18:30Z",
+      "side": 1,
+      "message": "Right, spinlock disables preemption, while mutex can be preempted. I guess if we hold spinlock too long, rcu stale will happen since it waits for all cpu preempted once to do update, i.e. delete the node in previous example.\n\nhttp://lxr.free-electrons.com/source/include/linux/spinlock_api_smp.h#L106\n\nmy main concern about Dave\u0027s suggestion is allocation. Most data in interrupt handler are statically allocated except those using small atomic mem pool. It\u0027s an OS limitation and why we want to move work out of interrupt handler.",
+      "parentUuid": "5b2d0fd5_09708972",
+      "range": {
+        "startLine": 430,
+        "startChar": 1,
+        "endLine": 430,
+        "endChar": 51
+      },
+      "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
