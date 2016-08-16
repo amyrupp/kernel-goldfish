@@ -22,6 +22,30 @@
       "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_9ce4e5d4",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-16T20:46:27Z",
+      "side": 1,
+      "message": "\"Associated memory barriers\" is exactly right. \n\nIn https://lwn.net/Articles/262464/#Publish-Subscribe Mechanism, we modify fields of \"p\" but not \"p\" itself, yet rcu_assign_pointer is needed.\n\nAlso see http://preshing.com/20120515/memory-reordering-caught-in-the-act/ for x86 and instruction reordering.",
+      "parentUuid": "bbe60bfd_dc974d3a",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 59
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
