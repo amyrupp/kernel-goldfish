@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b74e7be_078b6616",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-16T17:10:50Z",
+      "side": 1,
+      "message": "Yeah the mutex lock was added back after noticing possible race between kernel and user space. Hmm yeah it could be a problem, but my understand ATM is if we try to acquire the mutex lock here while some other process has it but got preempted, we just get rescheduled again and let the other process eventually finish (as opposed to spinlock).",
+      "parentUuid": "9b74e7be_bcae458e",
+      "range": {
+        "startLine": 428,
+        "startChar": 1,
+        "endLine": 428,
+        "endChar": 11
+      },
+      "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74e7be_fcdfdd31",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 1
