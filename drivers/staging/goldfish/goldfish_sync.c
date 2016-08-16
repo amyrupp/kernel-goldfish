@@ -325,15 +325,11 @@ goldfish_sync_send_guestcmd(struct goldfish_sync_state *sync_state,
 
 	DTRACE();
 
-	spin_lock_irqsave(&sync_state->lock, irq_flags);
-
 	batch_guestcmd->host_command = (uint64_t)cmd;
 	batch_guestcmd->glsync_handle = (uint64_t)glsync_handle;
 	batch_guestcmd->thread_handle = (uint64_t)thread_handle;
 	batch_guestcmd->guest_timeline_handle = (uint64_t)timeline_handle;
 	writel(0, sync_state->reg_base + SYNC_REG_BATCH_GUESTCOMMAND);
-
-	spin_unlock_irqrestore(&sync_state->lock, irq_flags);
 }
 
 /* |goldfish_sync_interrupt| handles IRQ raises from the virtual device.
