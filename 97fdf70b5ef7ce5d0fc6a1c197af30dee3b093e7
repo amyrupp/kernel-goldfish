@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b74e7be_fcdfdd31",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-16T17:02:41Z",
+      "side": 1,
+      "message": "Can we easily use a rcu_read_lock()... here? If so, the only spin lock remaining will be in teh interrupt handler and we will be much more confident in this code",
+      "range": {
+        "startLine": 430,
+        "startChar": 1,
+        "endLine": 430,
+        "endChar": 51
+      },
+      "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
