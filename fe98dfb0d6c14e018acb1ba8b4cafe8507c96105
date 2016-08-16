@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbe60bfd_dc974d3a",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-16T20:38:32Z",
+      "side": 1,
+      "message": "I don\u0027t get it.  sync_state is static.  sync_state-\u003ein_flight is assigned once, during initialization, in probe.  So after that, sync_state-\u003ein_flight is a constant value.  So this rcu_assign_pointer always assigns the same RHS to it\u0027s LHS.  I\u0027ll read further on RCU, but it seems to me that this can\u0027t be accomplishing anything.  (Except maybe associated memory barriers -- are you claiming that that\u0027s sufficient, somehow?)",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 59
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
