@@ -46,6 +46,30 @@
       "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_5c017d5f",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-16T20:54:16Z",
+      "side": 1,
+      "message": "Thanks!  I\u0027ll read on with that in mind...",
+      "parentUuid": "bbe60bfd_9ce4e5d4",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 59
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
