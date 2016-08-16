@@ -124,6 +124,13 @@ struct goldfish_sync_guestcmd {
 
 #define GOLDFISH_SYNC_MAX_CMDS 64
 
+struct goldfish_sync_in_flight {
+	struct goldfish_sync_hostcmd to_do[GOLDFISH_SYNC_MAX_CMDS];
+	uint32_t to_do_end;
+};
+
+static struct goldfish_sync_in_flight* in_flight_read;
+
 struct goldfish_sync_state {
 	char __iomem *reg_base;
 	int irq;
@@ -135,8 +142,7 @@ struct goldfish_sync_state {
 	struct mutex mutex_lock;
 
 	/* Buffer holding commands issued from host. */
-	struct goldfish_sync_hostcmd to_do[GOLDFISH_SYNC_MAX_CMDS];
-	uint32_t to_do_end;
+	struct goldfish_sync_in_flight* in_flight;
 
 	/* Addresses for the reading or writing
 	 * of individual commands. The host can directly write
@@ -276,16 +282,16 @@ goldfish_sync_cmd_queue(struct goldfish_sync_state *sync_state,
 
 	DTRACE();
 
-	BUG_ON(sync_state->to_do_end == GOLDFISH_SYNC_MAX_CMDS);
+	BUG_ON(sync_state->in_flight->to_do_end == GOLDFISH_SYNC_MAX_CMDS);
 
-	to_add = &sync_state->to_do[sync_state->to_do_end];
+	to_add = &sync_state->in_flight->to_do[sync_state->in_flight->to_do_end];
 
 	to_add->cmd = cmd;
 	to_add->handle = handle;
 	to_add->time_arg = time_arg;
 	to_add->hostcmd_handle = hostcmd_handle;
 
-	sync_state->to_do_end += 1;
+	sync_state->in_flight->to_do_end += 1;
 }
 
 static inline void
@@ -325,15 +331,11 @@ goldfish_sync_send_guestcmd(struct goldfish_sync_state *sync_state,
 
 	DTRACE();
 
-	spin_lock_irqsave(&sync_state->lock, irq_flags);
-
 	batch_guestcmd->host_command = (uint64_t)cmd;
 	batch_guestcmd->glsync_handle = (uint64_t)glsync_handle;
 	batch_guestcmd->thread_handle = (uint64_t)thread_handle;
 	batch_guestcmd->guest_timeline_handle = (uint64_t)timeline_handle;
 	writel(0, sync_state->reg_base + SYNC_REG_BATCH_GUESTCOMMAND);
-
-	spin_unlock_irqrestore(&sync_state->lock, irq_flags);
 }
 
 /* |goldfish_sync_interrupt| handles IRQ raises from the virtual device.
@@ -391,6 +393,7 @@ static irqreturn_t goldfish_sync_interrupt(int irq, void *dev_id)
 
 	spin_unlock(&sync_state->lock);
 
+	rcu_assign_pointer(in_flight_read, sync_state->in_flight);
 	schedule_work(&sync_state->work_item);
 
 	return (count == 0) ? IRQ_NONE : IRQ_HANDLED;
@@ -425,45 +428,26 @@ static void goldfish_sync_work_item_fn(struct work_struct *input)
 	unsigned long irq_flags;
 
 	struct goldfish_sync_hostcmd to_run[GOLDFISH_SYNC_MAX_CMDS];
+	struct goldfish_sync_in_flight* in_flight_read_ptr;
 	uint32_t i = 0;
 
 	sync_state = container_of(input, struct goldfish_sync_state, work_item);
 
-	mutex_lock(&sync_state->mutex_lock);
+	rcu_read_lock();
+	in_flight_read_ptr = rcu_dereference(in_flight_read);
+	if (in_flight_read_ptr) {
+		todo_end = in_flight_read_ptr->to_do_end;
+		for (i = 0; i < todo_end; i++) {
+			to_run[i] = in_flight_read_ptr->to_do[i];
+		}
+	}
+	rcu_read_unlock();
 
 	spin_lock_irqsave(&sync_state->lock, irq_flags); {
-
-		todo_end = sync_state->to_do_end;
-
-		DPRINT("num sync todos: %u", sync_state->to_do_end);
-
-		for (i = 0; i < todo_end; i++)
-			to_run[i] = sync_state->to_do[i];
-
-		/* We expect that commands will come in at a slow enough rate
-		 * so that incoming items will not be more than
-		 * GOLDFISH_SYNC_MAX_CMDS.
-		 *
-		 * This is because the way the sync device is used,
-		 * it's only for managing buffer data transfers per frame,
-		 * with a sequential dependency between putting things in
-		 * to_do and taking them out. Once a set of commands is
-		 * queued up in to_do, the user of the device waits for
-		 * them to be processed before queuing additional commands,
-		 * which limits the rate at which commands come in
-		 * to the rate at which we take them out here.
-		 *
-		 * We also don't expect more than MAX_CMDS to be issued
-		 * at once; there is a correspondence between
-		 * which buffers need swapping to the (display / buffer queue)
-		 * to particular commands, and we don't expect there to be
-		 * enough display or buffer queues in operation at once
-		 * to overrun GOLDFISH_SYNC_MAX_CMDS.
-		 */
-		sync_state->to_do_end = 0;
-
+		sync_state->in_flight->to_do_end = 0;
 	} spin_unlock_irqrestore(&sync_state->lock, irq_flags);
 
+	mutex_lock(&sync_state->mutex_lock);
 	for (i = 0; i < todo_end; i++) {
 		DPRINT("todo index: %u", i);
 
@@ -739,8 +723,6 @@ int goldfish_sync_probe(struct platform_device *pdev)
 
 	DTRACE();
 
-	sync_state->to_do_end = 0;
-
 	spin_lock_init(&sync_state->lock);
 	mutex_init(&sync_state->mutex_lock);
 
@@ -809,6 +791,12 @@ int goldfish_sync_probe(struct platform_device *pdev)
 		sync_state->batch_hostcmd = batch_addr_hostcmd;
 		sync_state->batch_guestcmd = batch_addr_guestcmd;
 	}
+
+	sync_state->in_flight = devm_kzalloc(&pdev->dev,
+										sizeof(struct goldfish_sync_in_flight),
+										GFP_KERNEL);
+	sync_state->in_flight->to_do_end = 0;
+
 
 	INFO("goldfish_sync: Initialized goldfish sync device");
 
