@@ -259,6 +259,30 @@
       "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b2d0fd5_69978548",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-16T19:30:44Z",
+      "side": 1,
+      "message": "Ok, so the scenario where the workqueue function is holding spinlock and is suddenly kicked out by the handler can\u0027t happen, but we can\u0027t hold spin lock for too long otherwise stall.\n\nIn that case, this is the thing left to test: if todo reaches some pathologically large size even for an instant, even if it is still below MAX_CMDS, then that could trigger a stall. I\u0027ll instrument the code for that.",
+      "parentUuid": "5b2d0fd5_e9dc1540",
+      "range": {
+        "startLine": 430,
+        "startChar": 1,
+        "endLine": 430,
+        "endChar": 51
+      },
+      "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
