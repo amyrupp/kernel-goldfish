@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "5b2d0fd5_c96b11ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-08-16T18:56:47Z",
+      "side": 1,
+      "message": "You can use spinlock in ioctl. The problem about sleep is that process can\u0027t sleep while holding spinlock, by explicitly call schedule() or anything that triggers sleep, e.g. allocate regular page.",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b2d0fd5_c9cf91ae",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-08-16T18:56:47Z",
+      "side": 1,
+      "message": "Just curious, how many count we get here when rcu stall happens? We discussed the issue in earlier review. This is one place we might have unbounded spinlock time.",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 10
+      },
+      "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74e7be_bcae458e",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 1
@@ -84,6 +130,30 @@
       "writtenOn": "2016-08-16T17:02:41Z",
       "side": 1,
       "message": "Can we easily use a rcu_read_lock()... here? If so, the only spin lock remaining will be in teh interrupt handler and we will be much more confident in this code",
+      "range": {
+        "startLine": 430,
+        "startChar": 1,
+        "endLine": 430,
+        "endChar": 51
+      },
+      "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b2d0fd5_a9efbd15",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-08-16T18:56:47Z",
+      "side": 1,
+      "message": "It\u0027s safe to use spin_lock inside mutex and it depends on which resources we need to protect.\n\nmutex_lock()\n\nspin_lock()\nresources A shared in spinlock and mutex\nspin_unlock()\n\nresources B shared in mutex\n\nmutex_unlock()\n\n\nIn other words, it\u0027s really about which \"date structure/critical section\" we need to protect, i.e. suppose we can use rcu_read_lock here, we need to change any other places to use same rcu lock to protect it. rcu lock works if we don\u0027t care about stale data. for example, we deleted a node from list and allow other threads to access the deleted node in a small window after deletion.",
+      "parentUuid": "9b74e7be_fcdfdd31",
       "range": {
         "startLine": 430,
         "startChar": 1,

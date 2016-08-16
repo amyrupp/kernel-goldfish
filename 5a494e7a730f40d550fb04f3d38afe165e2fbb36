@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b2d0fd5_29ae2de7",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-08-16T18:56:47Z",
+      "side": 0,
+      "message": "330 ~ 334 won\u0027t trigger sleep so it\u0027s technically safe to use spinlock here.",
+      "revId": "5a494e7a730f40d550fb04f3d38afe165e2fbb36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
