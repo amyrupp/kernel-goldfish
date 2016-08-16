@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "5b2d0fd5_e95ff5e8",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-16T19:03:53Z",
+      "side": 1,
+      "message": "When rcu stall happens? Not sure, I\u0027ll instrument the code and get back to you.",
+      "parentUuid": "5b2d0fd5_c9cf91ae",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 10
+      },
+      "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74e7be_bcae458e",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 1
@@ -154,6 +178,30 @@
       "side": 1,
       "message": "It\u0027s safe to use spin_lock inside mutex and it depends on which resources we need to protect.\n\nmutex_lock()\n\nspin_lock()\nresources A shared in spinlock and mutex\nspin_unlock()\n\nresources B shared in mutex\n\nmutex_unlock()\n\n\nIn other words, it\u0027s really about which \"date structure/critical section\" we need to protect, i.e. suppose we can use rcu_read_lock here, we need to change any other places to use same rcu lock to protect it. rcu lock works if we don\u0027t care about stale data. for example, we deleted a node from list and allow other threads to access the deleted node in a small window after deletion.",
       "parentUuid": "9b74e7be_fcdfdd31",
+      "range": {
+        "startLine": 430,
+        "startChar": 1,
+        "endLine": 430,
+        "endChar": 51
+      },
+      "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b2d0fd5_09708972",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-16T19:03:53Z",
+      "side": 1,
+      "message": "Hmm I see. I got some form of rcu read lock up, and it\u0027s just reading off the commands that are pending. There are no other users of this \"todo\" structure that is being protected, other than this function and the interrupt handler.\n\nBut as for the previous use of spin lock inside mutex lock, does that mean if this workqueue function is preempted, we avoid \"stalls\" and the workqueue function can safely resume even if the preemptor wanted to use the same spin lock? such as being preempted by goldfish_sync_interrupt. Or, maybe it is not being preempted at all...\n\nI guess if it _is_ preempted while holding the spin lock, by the interrupt handler, that could result in corrupt state since the interrupt handler will tack on a bunch of commands to to_do.\n\nddetlefts@ suggested handling all the to_do_*** parts with dynamic memory allocation instead. Would that be a better (simpler, more working/reliable) solution?",
+      "parentUuid": "5b2d0fd5_a9efbd15",
       "range": {
         "startLine": 430,
         "startChar": 1,
