@@ -169,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "db749f0d_343e9e70",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T20:34:34Z",
+      "side": 1,
+      "message": "Let me ask it this way: you presumably have a theory of why this code is correct.  Let\u0027s say that you did the assignment and read done by rcu_assign_pointer and rcu_dereference as a normal assignment and read.  If the use of these is necessary to the correctness of your algorithm, omitting them would presumably allow some incorrect behaviors that would otherwise have been impossible.  I can\u0027t see any such.\n\nBTW: re-reading...my ThreadA/ThreadB example above is incorrect.  Even with the barriers present to order the stores, different interleavings would allow B to observe the x value written by one of the A threads, and the y value written by the other.  I think I misremembered a basic example.   What I was trying to say seems better explained with a single-write/single-reader example, with some initial state before the threads run concurrently:\n\n// initially: global vars:\nint x \u003d 0;\nint y \u003d 0;\n\n\nThread A                          | Thread B\nx \u003d 1;                            | loc_y \u003d y;\nSTORE-STORE-BARRIER?              | READ-READ BARRIER?\ny \u003d 1;                            | loc_x \u003d x;\n\nNow, with the barriers present must also observe loc_x \u003d\u003d 1.  Without the barriers (on an architectures that allows the re-orderings the barriers prevent), it might, for example, observe loc_x \u003d\u003d 0, loc_y \u003d 1 (because either A\u0027s writes, or B\u0027s reads, had been re-ordered).\n\nI can\u0027t see that the memory barriers implied the the rcu accesses constrain your algorithm in any way similar to this...",
+      "parentUuid": "db749f0d_0ba34198",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 59
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbe60bfd_dfb1fff3",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 2
