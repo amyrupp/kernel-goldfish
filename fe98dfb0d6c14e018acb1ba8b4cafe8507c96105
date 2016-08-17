@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "db749f0d_0ba34198",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T17:56:09Z",
+      "side": 1,
+      "message": "Ah, you\u0027re thinking of multiple writers, right? I hadn\u0027t considered that. Yes, we\u0027d need to cycle through a bunch of different values in that case. But, here, there\u0027s only one writer (the interrupt handler). Would it be valid to then use assignment of v2 to reason about where v1 flows?",
+      "parentUuid": "bbe60bfd_30f13099",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 59
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbe60bfd_dfb1fff3",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 2
