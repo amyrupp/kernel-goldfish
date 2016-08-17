@@ -70,6 +70,76 @@
       "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_7f38eb80",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T00:25:02Z",
+      "side": 1,
+      "message": "Hmm.  In https://lwn.net/Articles/262464/#Publish-Subscribe, it shows allocating new memory to a local p, and then installing that pointer as the value of a global gp.  So I think that does describe the more-common situation in which the value assigned to the global location by \"rcu_assign_pointer\" is a new value each time.  (Which isn\u0027t to say that your use isn\u0027t correct, just that I don\u0027t think that example is an example of the way you\u0027re using it.)\n\nI\u0027m, uh, intimately familiar with memory models, and the problems that instruction reordering can cause.  I\u0027ll tell you some war stories some time :-).\n\nActually, that\u0027s relevant, because I\u0027m still not convinced that things are correct.  First, though, I agree with what I think you\u0027re saying about rcu_assign_ptr and rcu_dereference.  It\u0027s sometimes useful to think in terms of the memory barriers offered by the Sparc instruction set, because these are more fine-grained.  So a read-read barrier ensures that all reads performed by the current thread before the barrier are globally ordered before any performed after.  Similarly, a write-write barrier ensures that all writes performed by the current thread before the barrier are ordered globally before any performed after.  Finally, a write-read barrier ensures that any writes before occur before read after.  The less granular barriers (like x86 mfence) can be considered as combinations of these.  But sparc is useful to think about because it allows you to express the spec of things most exactly.  So:\n\n   * rcu_assign_ptr(loc, val) can be thought of as a write-write barrier, followed by loc \u003d val.\n   * rcu_deference(loc) can be though of as a read of loc, followed by a read-read barrier.\n\nThis is why I\u0027m afraid that things aren\u0027t correct if the pointer value doesn\u0027t change.  Thread A writes v1 to location x, then does rcu_assign_ptr(y, v2).  Thread 2 does loc_y \u003d rcu_dereference(y), loc_x \u003d x.  In the normal pointer usage of rcu, where location x is within some newly allocated object, and v2 is the address of that object, we can reason that if Thread 2 observes the pointer value v2, then it will definitely observe v1 within the object v2 points to.  If the pointer value that rcu_assign_ptr writes never changes, we can\u0027t do any such reasoning.  I\u0027ll try to read the code to see if I can turn this fear into a concrete bug scenario.\n\nAt the very least, I would suggest that you just take \"in_flight\" out of the picture.  If the pointer value doesn\u0027t matter, just make it some random location that you write some random value to.  Leaving it as a pointer that points to a data structure seems to me very misleading.",
+      "parentUuid": "bbe60bfd_5c017d5f",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 59
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_dfb1fff3",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T00:25:02Z",
+      "side": 1,
+      "message": "I really don\u0027t see that this is accomplishing anything (as per the discussion in the other comment).  It makes sure that the read of in_flight_read is globally ordered before the reads that come below...but that value read is not really used, so that ordering doesn\u0027t matter.",
+      "range": {
+        "startLine": 437,
+        "startChar": 22,
+        "endLine": 437,
+        "endChar": 53
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_6284d209",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T00:25:02Z",
+      "side": 1,
+      "message": "I thought the problem was that these workqueue function are allowed to be preempted -- so that any region holding a spinlock is problematic.  If so, the duration, and the fact that the body doesn\u0027t lock, isn\u0027t relevant, right?  Don\u0027t we  need to find a synchronization mechanism in which this code doesn\u0027t acquire the spin lock that the interrupt handler uses?",
+      "range": {
+        "startLine": 446,
+        "startChar": 1,
+        "endLine": 446,
+        "endChar": 49
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
