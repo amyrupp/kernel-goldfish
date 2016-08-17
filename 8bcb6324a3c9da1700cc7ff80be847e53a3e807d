@@ -22,6 +22,30 @@
       "revId": "8bcb6324a3c9da1700cc7ff80be847e53a3e807d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_141e02cd",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T22:09:15Z",
+      "side": 1,
+      "message": "(also discussed offline) A canonical use of kref seems to work fine for this as long as we assume certain things about fence_create and trigger_wait being 1:1, which should be true assuming host virtual device doesn\u0027t suddenly insert extra increments for some weird reason. (Done)",
+      "parentUuid": "db749f0d_0b2421c6",
+      "range": {
+        "startLine": 204,
+        "startChar": 10,
+        "endLine": 204,
+        "endChar": 23
+      },
+      "revId": "8bcb6324a3c9da1700cc7ff80be847e53a3e807d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
