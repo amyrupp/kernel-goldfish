@@ -131,7 +131,10 @@ struct goldfish_sync_state {
 	/* Spinlock protects |to_do| / |to_do_end|. */
 	spinlock_t lock;
 	/* |mutex_lock| protects all concurrent access
-	 * to timelines for both kernel and user spage */
+	 * to timelines for both kernel and user space.
+	 * In particular (and importantly), it protects the refcount-like
+	 * |pending_waits| field in all |goldfish_sync_timeline_obj|
+	 * structs */
 	struct mutex mutex_lock;
 
 	/* Buffer holding commands issued from host. */
@@ -158,6 +161,47 @@ static struct goldfish_sync_state global_sync_state[1];
 struct goldfish_sync_timeline_obj {
 	struct sw_sync_timeline *sw_sync_tl;
 	uint32_t current_time;
+	/* We need to be careful about when we deallocate
+	 * this |goldfish_sync_timeline_obj| struct.
+	 * In order to ensure proper cleanup, we need to
+	 * consider the triggered host-side wait that may
+	 * still be in flight when the guest close()'s a
+	 * goldfish_sync device's sync context fd (and
+	 * destroys the |sw_sync_tl| field above).
+	 * The host-side wait may raise IRQ
+	 * and tell the kernel to increment the timeline _after_
+	 * the |sw_sync_tl| has already been set to null.
+	 *
+	 * From observations on OpenGL apps and CTS tests, this
+	 * happens at some very low probability upon context
+	 * destruction or process close, but it does happen
+	 * and it needs to be handled properly. Otherwise,
+	 * if we clean up the surrounding |goldfish_sync_timeline_obj|
+	 * too early, any |handle| field of any host->guest command
+	 * might not even point to a null |sw_sync_tl| field,
+	 * but garbage memory or even a reclaimed |sw_sync_tl|.
+	 * If we do not count |pending_waits| and kfree the object
+	 * immediately upon |goldfish_sync_timeline_destroy|,
+	 * we might get mysterous RCU stalls after running a long
+	 * time because the garbage memory that is being read
+	 * happens to be interpretable as a |spinlock_t| struct
+	 * that is currently in the locked state.
+	 *
+	 * To track when to free the |goldfish_sync_timeline_obj|
+	 * itself, we maintain a |pending_waits| field that counts
+	 * the number of host waits in flight. From testing,
+	 * this is usually 1 because those are only used on VSYNC,
+	 * but it's possible to have more if we write a more
+	 * contrived test case.
+	 *
+	 * After the |sw_sync_tl| field is destroyed, |pending_waits|
+	 * acts as a sort of reference count that tells us
+	 * when to destroy the |goldfish_sync_timeline_obj| itself
+	 * (when it reaches 0).
+	 *
+	 * |global_sync_state->mutex_lock| is used to protect
+	 * |pending_waits| for concurrent access. */
+	uint32_t pending_waits;
 };
 
 static uint64_t gensym_ctr;
@@ -188,6 +232,7 @@ goldfish_sync_timeline_create(void)
 	res = kzalloc(sizeof(struct goldfish_sync_timeline_obj), GFP_KERNEL);
 	res->sw_sync_tl = res_sync_tl;
 	res->current_time = 0;
+	res->pending_waits = 0;
 
 	DPRINT("new timeline_obj=0x%p", res);
 	return res;
@@ -247,12 +292,38 @@ goldfish_sync_timeline_inc(struct goldfish_sync_timeline_obj *obj, uint32_t inc)
 	DTRACE();
 	/* Just give up if someone else nuked the timeline.
 	 * Whoever it was won't care that it doesn't get signaled. */
-	if (!obj || !obj->sw_sync_tl) return;
+	if (!obj) return;
+
+	if (!obj->sw_sync_tl) {
+		/* If |pending_waits| is 0, this call to
+		 * |goldfish_sync_timeline_inc| should never have happened. */
+		BUG_ON(obj->pending_waits == 0);
+
+		/* Usually when we get here, |pending_waits| == 1
+		 * and we can safely add a
+		 * BUG_ON(obj->pending_waits > 1)
+		 * (from testing).
+		 * But, it's possible to write a pathological use of sync
+		 * that doesn't follow vsync and several |pending_waits|
+		 * happen after the |sw_sync_tl| is destroyed, so just check
+		 * |pending_waits| is 1 here. If so, then we can kfree()
+		 * the goldfish_sync_timeline_obj. */
+		if (obj->pending_waits == 1) {
+			kfree(obj);
+		} else {
+			/* This is not the time to kfree() |obj| yet. */
+			obj->pending_waits -= 1;
+		}
+		return;
+	}
 
 	DPRINT("timeline_obj=0x%p", obj);
 	sw_sync_timeline_inc(obj->sw_sync_tl, inc);
 	DPRINT("incremented timeline. increment max_time");
 	obj->current_time += inc;
+
+	/* We just did this wait; decrement |pending_waits| by 1. */
+	obj->pending_waits -= 1;
 	DPRINT("done");
 }
 
@@ -262,7 +333,18 @@ goldfish_sync_timeline_destroy(struct goldfish_sync_timeline_obj *obj)
 	DTRACE();
 	sync_timeline_destroy(&obj->sw_sync_tl->obj);
 	obj->sw_sync_tl = NULL;
-	kfree(obj);
+
+	/* See the description of the |pending_waits| field for more information.
+	 * Only kfree() the |goldfish_sync_timeline_obj| if |pending_waits| == 0.
+	 * Don't kfree() if there is a pending wait. Let that wait happen, */
+	if (obj->pending_waits == 0) {
+		kfree(obj);
+	} else {
+		/* The line below is safe in all valid, normal usage of sync, but
+		 * pathological use of sync device does not guarantee the below
+		 * condition.
+		 * BUG_ON(obj->pending_waits > 1); */
+	}
 }
 
 static inline void
@@ -669,6 +751,9 @@ static long goldfish_sync_ioctl(struct file *file,
 			return -EFAULT;
 		}
 
+		/* We are now about to trigger a host-side wait;
+		 * accumulate on |pending_waits|. */
+		timeline->pending_waits += 1;
 		goldfish_sync_send_guestcmd(global_sync_state,
 				CMD_TRIGGER_HOST_WAIT,
 				ioctl_data.host_glsync_handle_in,
