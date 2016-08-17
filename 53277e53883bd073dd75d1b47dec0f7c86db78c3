@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db749f0d_080d0746",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T17:57:47Z",
+      "side": 1,
+      "message": "Interesting, in light of recent conversations, that this seems to be the sort of problem that (I think) the RCU pattern is meant to solve...",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 45
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_e8db4b13",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T17:57:47Z",
+      "side": 1,
+      "message": "but \u003d\u003d\u003e but to",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 7
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_28d4831b",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T17:57:47Z",
+      "side": 1,
+      "message": "Well -- apparently not just in contrived test cases, or you wouldn\u0027t have observed failures we\u0027re blaming on this in real use, right?",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 24
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_4beb79a4",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T17:57:47Z",
+      "side": 1,
+      "message": "Just as a point of style, I think it might be more effective to talk about what is possible, not what is normal.  I.e., don\u0027t use words like \"pathological\".  So I think this could be simpler.  But maybe make a (simple) argument for why it will eventually be freed.",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 39
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_8869f7f3",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T17:57:47Z",
+      "side": 1,
+      "message": "I was confused by:\n\n\t * |global_sync_state-\u003emutex_lock| is used to protect\n\t * |pending_waits| for concurrent access.\n\nWondering why it was OK to do this without holding that lock.  Looking at the calls, I see that it\u0027s a precondition that this only be called with that lock held.  Could we we add such a precondition to a spec comment on this method -- so we can tell in a modular way that this access is OK?  (Same for other similar methods that require the lock to be held.)",
+      "range": {
+        "startLine": 326,
+        "startChar": 1,
+        "endLine": 326,
+        "endChar": 25
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_2b0c7d98",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T17:57:47Z",
+      "side": 1,
+      "message": "Is it correct that sw_sync_tl is also only accessed while holding the same lock that protects pending_waits?  Want to make sure the updates to these are ordered by locks.",
+      "range": {
+        "startLine": 335,
+        "startChar": 1,
+        "endLine": 335,
+        "endChar": 24
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
