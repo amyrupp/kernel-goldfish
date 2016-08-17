@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db749f0d_bff6e7c2",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T22:09:15Z",
+      "side": 1,
+      "message": "RCU can also be used, but I think the kref jinqian@ recommended looks like a more appropriate fit. I found this interesting doc on refcounting in the kernel:\n\nhttp://citeseerx.ist.psu.edu/viewdoc/download?doi\u003d10.1.1.145.3800\u0026rep\u003drep1\u0026type\u003dpdf",
+      "parentUuid": "db749f0d_080d0746",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 45
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db749f0d_e8db4b13",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-08-17T17:57:47Z",
       "side": 1,
       "message": "but \u003d\u003d\u003e but to",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 7
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_3fd4b71b",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T22:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db749f0d_e8db4b13",
       "range": {
         "startLine": 182,
         "startChar": 4,
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "db749f0d_5fc9737e",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T22:09:15Z",
+      "side": 1,
+      "message": "Got it; updated to a simpler explanation with the kref usage.",
+      "parentUuid": "db749f0d_4beb79a4",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 39
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db749f0d_8869f7f3",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 1
@@ -141,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "db749f0d_1fb45be8",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T22:09:15Z",
+      "side": 1,
+      "message": "Done (added a note in the description of goldfish_sync_timeline_obj +  comments for each method)",
+      "parentUuid": "db749f0d_8869f7f3",
+      "range": {
+        "startLine": 326,
+        "startChar": 1,
+        "endLine": 326,
+        "endChar": 25
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db749f0d_2b0c7d98",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 1
@@ -152,6 +248,30 @@
       "writtenOn": "2016-08-17T17:57:47Z",
       "side": 1,
       "message": "Is it correct that sw_sync_tl is also only accessed while holding the same lock that protects pending_waits?  Want to make sure the updates to these are ordered by locks.",
+      "range": {
+        "startLine": 335,
+        "startChar": 1,
+        "endLine": 335,
+        "endChar": 24
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_bfa427b3",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T22:09:15Z",
+      "side": 1,
+      "message": "That\u0027s right.",
+      "parentUuid": "db749f0d_2b0c7d98",
       "range": {
         "startLine": 335,
         "startChar": 1,
