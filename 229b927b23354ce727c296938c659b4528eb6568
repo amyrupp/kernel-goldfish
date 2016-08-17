@@ -152,6 +152,30 @@
       "revId": "229b927b23354ce727c296938c659b4528eb6568",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b794741_2b94b9dc",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T23:18:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b794741_eb8471bb",
+      "range": {
+        "startLine": 229,
+        "startChar": 42,
+        "endLine": 229,
+        "endChar": 57
+      },
+      "revId": "229b927b23354ce727c296938c659b4528eb6568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
