@@ -283,6 +283,30 @@
       "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_b05f007c",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T16:32:39Z",
+      "side": 1,
+      "message": "Jin --  I\u0027m sure you\u0027re right.  I\u0027m trying to figure out how to read/understand the various documentation or online discussions of this stuff I can find.  Such documentation seems to distinguish between things like \"interrupt\", \"process\", and \"user\" contexts.  With some discussion, at least, indicating that spin locks do not inhibit preemption in user contexts.  But I can\u0027t find matching coherent documentation saying in which of these contexts a work queue function scheduled by scheduled_work runs.\n\nCould you set me straight on the terminology, where work queue functions run, and in what cases spin locks inhibit preemption?  Is there a good overall discussion of this (that uses consistent terms :-) that you\u0027d recommend?  Thanks!",
+      "parentUuid": "5b2d0fd5_e9dc1540",
+      "range": {
+        "startLine": 430,
+        "startChar": 1,
+        "endLine": 430,
+        "endChar": 51
+      },
+      "revId": "97fdf70b5ef7ce5d0fc6a1c197af30dee3b093e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
