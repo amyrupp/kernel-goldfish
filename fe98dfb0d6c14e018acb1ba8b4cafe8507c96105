@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "bbe60bfd_30f13099",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T16:27:40Z",
+      "side": 1,
+      "message": "I\u0027m saying that, at an abstract level, reasoning about lock-free concurrent algorithms follows patterns like:\nThread A           Thread B\nx \u003d v1;            l1 \u003d y;          \ny \u003d v2;            l2 \u003d x;\n\nIf barriers are used to ensure that global orders of these match the local orders, then you can reason that if l1 gets v2, then l2 must get v1.  *And this is the only kind of reasoning there is to do.*  So if v2 is always the same value, you can\u0027t do this reasoning.  Let\u0027s say that there was a further thread A\u0027, doing the sequence of writes, with the same v2, but a different v1\u0027 !\u003d v1.  We let this run to some final state.  In that final state, l1 \u003d\u003d v2.  You can\u0027t say whether l2 \u003d\u003d v1 or v1\u0027.  So I think that the writes to y (like your writes to the in_flight_read variable) aren\u0027t accomplishing anything: they enable no useful reasoning about the program.\n\nI\u0027m actually a little surprised that rcu_assign_ptr uses mfence; on x86, stores are totally ordered, so what I called store/store barriers are unnecessary.  I\u0027m guessing that this is necessary because of interactions between rcu_read_{un}lock and rcu_assign_ptr.  You have to be able to order those operations wrt one another, as well.  But I\u0027m only guessing.\n\nIt would be great to find an explanation of RCU at the level of of an academic paper about it\u0027s basic algorithms and correctness...\n\nTalk to you at 11!",
+      "parentUuid": "bbe60bfd_c22e86f1",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 59
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbe60bfd_dfb1fff3",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 2
