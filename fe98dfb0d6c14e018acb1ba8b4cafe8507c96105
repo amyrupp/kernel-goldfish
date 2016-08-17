@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "db749f0d_5a01815f",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T22:27:25Z",
+      "side": 1,
+      "message": "Ah, I think I\u0027m starting to see it now :) I guess my theory about the necessary use of rcu_*** would be that on x86, if we don\u0027t have mfence, the store to in_flight_read might be reordered after the load of in_flight_read in work_item_fn, but then since the same value of in_flight_read is always getting stored, we\u0027d have no guarantee that we are in a consistent state.\n\nParticularly, it\u0027d be possible for goldfish_sync_interrupt to be in the middle of queueing up commands---perhpas to_do_end would not be set yet, but we\u0027d read the wrong value of to_do_end, or something. So at least, I\u0027m not convinced of the thread safety of this code.\n\nHmm, then the fact that nothing bad seemed to have happened with the above code could probably have to do more with a) luck b) the thing could appear to work right anyway c) rcu_read_lock\u0027s implementation, apaprently it disables preemption like spin lock. But then it doesn\u0027t disable interrupts either...",
+      "parentUuid": "db749f0d_343e9e70",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 59
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbe60bfd_dfb1fff3",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 2
