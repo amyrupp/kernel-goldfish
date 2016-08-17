@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "db749f0d_8b4811bb",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T17:59:37Z",
+      "side": 1,
+      "message": "That\u0027s referring to if pending_waits is \u003e 1 after destruction. pending_waits \u003d\u003d 1 is enough to cause the observed failures.",
+      "parentUuid": "db749f0d_28d4831b",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 24
+      },
+      "revId": "53277e53883bd073dd75d1b47dec0f7c86db78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db749f0d_4beb79a4",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 1
