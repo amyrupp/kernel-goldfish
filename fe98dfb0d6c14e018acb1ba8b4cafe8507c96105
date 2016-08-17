@@ -164,6 +164,30 @@
       "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_e21462a1",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T00:36:51Z",
+      "side": 1,
+      "message": "Nope, I misunderstood---spin lock will disable preemption (See jinqian@\u0027s other comments here). If the interrupt handler tries to fire when we have the spinlock here, it will block and wait for this code to finish. In the end, the problem may not even be due to this code at all, which would make this entire CL unnecessary.",
+      "parentUuid": "bbe60bfd_6284d209",
+      "range": {
+        "startLine": 446,
+        "startChar": 1,
+        "endLine": 446,
+        "endChar": 49
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
