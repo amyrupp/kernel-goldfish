@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "bbe60bfd_c22e86f1",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-17T00:34:12Z",
+      "side": 1,
+      "message": "That\u0027s really interesting, I\u0027d like to hear more about your adventures sometime :)\n\nQuick question on your reasoning here: Even if the pointer value being assigned doesn\u0027t change, does that necessarily mean that nothing happened that no one is noticing? Are you thinking of some kind of comparison operation done somewhere where we are comparing old vs new pointer value?\n\nrcu_assign_ptr emits mfence, btw: http://x86.renejeschke.de/html/file_module_x86_id_170.html",
+      "parentUuid": "bbe60bfd_7f38eb80",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 59
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbe60bfd_dfb1fff3",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 2
