@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db749f0d_5a28a1e7",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-17T22:24:24Z",
+      "side": 1,
+      "message": "Since this is the sole use of this, I don\u0027t think it really saves a lot -- just use the container_of expression.  (Even if it was used multiple times, I\u0027d be a little nervous -- nothing about to_timeline_obj expresses the requirement tha that the argument kref field r be the kref field of a timeline obj.  So I\u0027d probably ask for the name to reflect this somehow.  But the containerof expression already expresses this perfectly...)",
+      "range": {
+        "startLine": 229,
+        "startChar": 42,
+        "endLine": 229,
+        "endChar": 57
+      },
+      "revId": "229b927b23354ce727c296938c659b4528eb6568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
