@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9ba5c71d_abc72946",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-18T10:11:04Z",
+      "side": 1,
+      "message": "why not by value? you\u0027re still free to use all atomic operations on its members, but there will be no extra indirection",
+      "range": {
+        "startLine": 145,
+        "startChar": 31,
+        "endLine": 145,
+        "endChar": 32
+      },
+      "revId": "fe98dfb0d6c14e018acb1ba8b4cafe8507c96105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbe60bfd_dc974d3a",
         "filename": "drivers/staging/goldfish/goldfish_sync.c",
         "patchSetId": 2
