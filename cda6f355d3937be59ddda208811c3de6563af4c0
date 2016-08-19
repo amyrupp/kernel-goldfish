@@ -211,6 +211,30 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_8d044d75",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-19T16:31:59Z",
+      "side": 1,
+      "message": "(1) I\u0027m pointing out that spec comments ought to make relationships between fields explicit.  The name \"pipes_capacity\" is suggestive of this relationship, but it\u0027s always good to state it explicitly.  \"If pipes is non-null then it has pipes_capacity elements.\"\n(2) You can see by my confusion here that I didn\u0027t guess the convention you were using for which elements of pipes are in use.  I had to read later code to see that.  If there were a comment here like \"Elements non-null iff they are in use; elements may thus be allocated by scanning for a null element\", then I would have immediately had an idea of the data structure convention.  (Others are possible, right?  I.e., keep the in-use elements dense to the left, and add an in-use counter; or the free-list idea we discussed.)",
+      "parentUuid": "488b83e0_004d869b",
+      "range": {
+        "startLine": 222,
+        "startChar": 24,
+        "endLine": 222,
+        "endChar": 52
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "596b579b_b905bf6d",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
@@ -315,6 +339,30 @@
       "side": 1,
       "message": "this is how we were doing it before my changes, and it used to work correctly - that\u0027s why I just kept the code as is",
       "parentUuid": "596b579b_99f9dbec",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 10
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_ed5f5179",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-19T16:31:59Z",
+      "side": 1,
+      "message": "Fair enough.  I\u0027d just been hoping to understand this code in another level of detail.  I find it very frustrating that important Linux functions like this don\u0027t seem to come with decent specifications saying what they do!  But that\u0027s not our fault...",
+      "parentUuid": "a846bf69_03a94e25",
       "range": {
         "startLine": 308,
         "startChar": 2,
@@ -618,6 +666,30 @@
       "side": 1,
       "message": "If I\u0027m reading the code right, it\u0027s currently a linear operation (as opposed to a constant-time for the freelist implementation)",
       "parentUuid": "bee6f9fc_a2fa5aa7",
+      "range": {
+        "startLine": 630,
+        "startChar": 2,
+        "endLine": 630,
+        "endChar": 22
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_ade26993",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1099352
+      },
+      "writtenOn": "2016-08-19T16:31:59Z",
+      "side": 1,
+      "message": "Sorry, yes: skipped a step and meant that allocating n pipes would be O(n^2) vs. O(n).  [Which is the way I\u0027d phrase it, because while allocating one pipe is linear, it\u0027s linear in \"the number of pipes currently in use\", a quantity not really defined by the scenario of \"allocate one pipe.\"  For allocating N pipes from 0 in use, it is, and we can state it\u0027s algorithmic complexity in terms of the input variable N.]",
+      "parentUuid": "a8a23f7a_63d022fd",
       "range": {
         "startLine": 630,
         "startChar": 2,
