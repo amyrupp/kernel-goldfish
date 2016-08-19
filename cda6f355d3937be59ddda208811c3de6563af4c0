@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "08542b0d_26a4564d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-19T14:28:54Z",
+      "side": 1,
+      "message": "a typo",
+      "parentUuid": "9924ef48_c8941be6",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 3
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_b535f342",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
@@ -151,6 +175,30 @@
       "writtenOn": "2016-08-10T23:52:29Z",
       "side": 1,
       "message": "Mention \", of size pipes_capacity.\"  It seems like there ought to be something saying how much of the capacity is currently in use?  Or maybe there\u0027s some free list?\n\nI guess this is stating an invariant like pipes[i]-\u003eid \u003d\u003d i, for the \"i\" that are \"in use\".  I don\u0027t yet know what defines \"in use.\"",
+      "range": {
+        "startLine": 222,
+        "startChar": 24,
+        "endLine": 222,
+        "endChar": 52
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "488b83e0_004d869b",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-19T14:28:54Z",
+      "side": 1,
+      "message": "well, a pipe is in use if it\u0027s allocated :)",
+      "parentUuid": "9924ef48_a8599f65",
       "range": {
         "startLine": 222,
         "startChar": 24,
@@ -255,6 +303,30 @@
     },
     {
       "key": {
+        "uuid": "a846bf69_03a94e25",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-19T14:28:54Z",
+      "side": 1,
+      "message": "this is how we were doing it before my changes, and it used to work correctly - that\u0027s why I just kept the code as is",
+      "parentUuid": "596b579b_99f9dbec",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 10
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "596b579b_f90817fb",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
@@ -312,6 +384,30 @@
       "writtenOn": "2016-08-10T23:52:29Z",
       "side": 1,
       "message": "Why is this cast necessary?",
+      "range": {
+        "startLine": 397,
+        "startChar": 26,
+        "endLine": 397,
+        "endChar": 33
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6873e7d0_f9e85779",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-19T14:28:54Z",
+      "side": 1,
+      "message": "I had a warning from the compiler once, but it looks like it was for a different source type",
+      "parentUuid": "596b579b_bc8a0dc2",
       "range": {
         "startLine": 397,
         "startChar": 26,
@@ -510,6 +606,30 @@
     },
     {
       "key": {
+        "uuid": "a8a23f7a_63d022fd",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-19T14:28:54Z",
+      "side": 1,
+      "message": "If I\u0027m reading the code right, it\u0027s currently a linear operation (as opposed to a constant-time for the freelist implementation)",
+      "parentUuid": "bee6f9fc_a2fa5aa7",
+      "range": {
+        "startLine": 630,
+        "startChar": 2,
+        "endLine": 630,
+        "endChar": 22
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3eef6971_20c2ea03",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
@@ -521,6 +641,30 @@
       "writtenOn": "2016-08-10T23:52:29Z",
       "side": 1,
       "message": "Just thinking formally, this seems to require pipe-\u003elock to be held.  Either argue why it\u0027s OK not to (we\u0027re already broken if this is called concurrently with other pipe operations, I guess?), or else just use the locking version.",
+      "range": {
+        "startLine": 726,
+        "startChar": 7,
+        "endLine": 726,
+        "endChar": 26
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6873e7d0_59b143a4",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-19T14:28:54Z",
+      "side": 1,
+      "message": "thanks, I totally forgot to add a comment. Yes, opening and closing a pipe should never run in parallel with another operation - that\u0027s why we\u0027re good here.",
+      "parentUuid": "3eef6971_20c2ea03",
       "range": {
         "startLine": 726,
         "startChar": 7,
@@ -592,6 +736,30 @@
       "side": 1,
       "message": "I guess \"alignof\" is C++-only...though if we\u0027re always compiling this with gcc, we could perhaps use __alignof__.  (Meaning we could use alignof(*dev-\u003eopen_command_params), and not have to get the right alignment for that value...)\n\nNot a big deal, obviously!  Whatever you decide.",
       "parentUuid": "5eec1d0a_314c109c",
+      "range": {
+        "startLine": 812,
+        "startChar": 4,
+        "endLine": 812,
+        "endChar": 5
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a846bf69_a3e5da9f",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-19T14:28:54Z",
+      "side": 1,
+      "message": "I will create a separate struct for it to be able to sizeof it - it\u0027s much easier to read and actually safer",
+      "parentUuid": "bee6f9fc_82371e91",
       "range": {
         "startLine": 812,
         "startChar": 4,
