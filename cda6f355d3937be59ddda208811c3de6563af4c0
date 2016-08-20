@@ -164,6 +164,29 @@
     },
     {
       "key": {
+        "uuid": "c8ccd355_d530ae4f",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-20T05:29:30Z",
+      "side": 1,
+      "message": "While we\u0027re at it, please explain spinlock requirement (or lack thereof) for all register read/writes.",
+      "range": {
+        "startLine": 212,
+        "startChar": 7,
+        "endLine": 212,
+        "endChar": 58
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9924ef48_a8599f65",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 2
@@ -461,6 +484,29 @@
         "startChar": 26,
         "endLine": 397,
         "endChar": 33
+      },
+      "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8ccd355_b5dc020d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-20T05:29:30Z",
+      "side": 1,
+      "message": "Why it\u0027s OK here to do writel of the pipe _device_ without holding the spin lock? I see that there is only one writel. What of all possible interleavings (incl. close from host)? Guess that\u0027s the mutex\u0027s job...\n\nRecommend adding a comment here to explain esp comparing to v1 driver where spin lock was used.",
+      "range": {
+        "startLine": 422,
+        "startChar": 2,
+        "endLine": 423,
+        "endChar": 50
       },
       "revId": "cda6f355d3937be59ddda208811c3de6563af4c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
