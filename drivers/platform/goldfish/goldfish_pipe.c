@@ -506,6 +506,9 @@ static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
 		wakes = readl(dev->base + PIPE_REG_WAKES);
 		pipe  = (struct goldfish_pipe *)(ptrdiff_t)channel;
 
+        WARN_ON(pipe->dev == NULL);
+        if (pipe->dev == NULL) break;
+
 		/* Did the emulator just closed a pipe? */
 		if (wakes & PIPE_WAKE_CLOSED) {
 			set_bit(BIT_CLOSED_ON_HOST, &pipe->flags);
@@ -572,7 +575,7 @@ static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 
 	/* The guest is closing the channel, so tell the emulator right now */
 	goldfish_cmd(pipe, CMD_CLOSE);
-	kfree(pipe);
+    pipe->dev = NULL;
 	filp->private_data = NULL;
 	return 0;
 }
