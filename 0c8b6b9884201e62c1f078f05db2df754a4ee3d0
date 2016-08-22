@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8ccd355_db7bff51",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-22T17:00:34Z",
+      "side": 1,
+      "message": "Can we rename the declaration, use and function of the tasklet to have the goldfish_pipe prefix?",
+      "range": {
+        "startLine": 576,
+        "startChar": 1,
+        "endLine": 576,
+        "endChar": 47
+      },
+      "revId": "0c8b6b9884201e62c1f078f05db2df754a4ee3d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
