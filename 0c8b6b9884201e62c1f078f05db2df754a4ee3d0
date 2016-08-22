@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c8ccd355_e668a2f2",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-08-22T18:09:48Z",
+      "side": 1,
+      "message": "Possible for goldfish_pipe_release to remove a signaled pipe and then the interrupt handler adds an old one back due to pending reads/writes?",
+      "range": {
+        "startLine": 570,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 50
+      },
+      "revId": "0c8b6b9884201e62c1f078f05db2df754a4ee3d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8ccd355_db7bff51",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 3
