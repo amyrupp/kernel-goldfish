@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "05c7b62d_f17382a8",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-08-25T20:57:56Z",
+      "side": 1,
+      "message": "Only one struct in union, why not just use struct?",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 10
+      },
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f9c23d_5db5db90",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 4
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "I don\u0027t know, and using tests to catch a missing barrier is something I highly doubt can ever work. Thanks, I\u0027ll take a look at the documentation though",
       "parentUuid": "e5f9c23d_5db5db90",
+      "range": {
+        "startLine": 537,
+        "startChar": 2,
+        "endLine": 537,
+        "endChar": 23
+      },
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54afe97_1ce9d5e6",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-08-25T20:57:56Z",
+      "side": 1,
+      "message": "https://www.kernel.org/doc/Documentation/memory-barriers.txt\nsearch for \"SLEEP AND WAKE-UP FUNCTIONS\". We should not need wmb() here.",
+      "parentUuid": "e5f9c23d_c0390039",
       "range": {
         "startLine": 537,
         "startChar": 2,
