@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e5f9c23d_c0390039",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-25T02:57:46Z",
+      "side": 1,
+      "message": "I don\u0027t know, and using tests to catch a missing barrier is something I highly doubt can ever work. Thanks, I\u0027ll take a look at the documentation though",
+      "parentUuid": "e5f9c23d_5db5db90",
+      "range": {
+        "startLine": 537,
+        "startChar": 2,
+        "endLine": 537,
+        "endChar": 23
+      },
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f9c23d_fd502734",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v1.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2016-08-25T01:23:29Z",
       "side": 1,
       "message": "I uploaded https://android-review.googlesource.com/#/c/263202/ to reapply lost fix. Please update v1 file to include it. Thanks.",
+      "range": {
+        "startLine": 389,
+        "startChar": 4,
+        "endLine": 389,
+        "endChar": 23
+      },
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5f9c23d_600a2c81",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v1.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-08-25T02:57:46Z",
+      "side": 1,
+      "message": "Sorry, missed it when resolving conflicts. Will add",
+      "parentUuid": "e5f9c23d_fd502734",
       "range": {
         "startLine": 389,
         "startChar": 4,
