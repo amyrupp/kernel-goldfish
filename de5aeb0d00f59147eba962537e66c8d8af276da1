@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "c54afe97_4b3b917e",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-08-26T00:45:29Z",
+      "side": 1,
+      "message": "we probably need a barrier and cache flush here so that cmd buffer data is latest and in memory for host. Similar if we need to read cmd buffer, need cache invalidate so that guest driver read from memory instead of cpu cache, which might not be updated by host.",
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f9c23d_5db5db90",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 4
