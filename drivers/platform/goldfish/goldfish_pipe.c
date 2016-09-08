@@ -46,6 +46,9 @@
  * exchange is properly mapped during a transfer.
  */
 
+#ifdef TEST_ENVIRONMENT
+#include "test/fake_linux.h"
+#else
 #include <linux/module.h>
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
@@ -59,6 +62,9 @@
 #include <linux/io.h>
 #include <linux/mm.h>
 #include <linux/acpi.h>
+#endif
+
+#include "goldfish_pipe_internal.h"
 
 /*
  * IMPORTANT: The following constants must match the ones used and defined
@@ -534,7 +540,7 @@ static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
  *	Note: we use the pipe ID as a mux. All goldfish emulations are 32bit
  *	right now so this is fine. A move to 64bit will need this addressing
  */
-static int goldfish_pipe_open(struct inode *inode, struct file *file)
+int goldfish_pipe_open(struct inode *inode, struct file *file)
 {
 	struct goldfish_pipe *pipe;
 	struct goldfish_pipe_dev *dev = pipe_dev;
@@ -591,7 +597,7 @@ static struct miscdevice goldfish_pipe_device = {
 	.fops = &goldfish_pipe_fops,
 };
 
-static int goldfish_pipe_probe(struct platform_device *pdev)
+int goldfish_pipe_probe(struct platform_device *pdev)
 {
 	int err;
 	struct resource *r;
