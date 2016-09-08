@@ -21,6 +21,8 @@
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 #include <linux/io.h>
+#include <linux/of.h>
+#include <linux/module.h>
 
 #define PDEV_BUS_OP_DONE        (0x00)
 #define PDEV_BUS_OP_REMOVE_DEV  (0x04)
@@ -50,6 +52,7 @@ static void __iomem *pdev_bus_base;
 static unsigned long pdev_bus_addr;
 static unsigned long pdev_bus_len;
 static u32 pdev_bus_irq;
+static u32 goldfish_irq_base;
 static LIST_HEAD(pdev_bus_new_devices);
 static LIST_HEAD(pdev_bus_registered_devices);
 static LIST_HEAD(pdev_bus_removed_devices);
@@ -142,8 +145,8 @@ static int goldfish_new_pdev(void)
 	dev->pdev.resource[0].flags = IORESOURCE_MEM;
 	if (irq_count) {
 		irq = readl(pdev_bus_base + PDEV_BUS_IRQ);
-		dev->pdev.resource[1].start = irq;
-		dev->pdev.resource[1].end = irq + irq_count - 1;
+		dev->pdev.resource[1].start = goldfish_irq_base + irq;
+		dev->pdev.resource[1].end = goldfish_irq_base + irq + irq_count - 1;
 		dev->pdev.resource[1].flags = IORESOURCE_IRQ;
 	}
 
@@ -180,6 +183,14 @@ static int goldfish_pdev_bus_probe(struct platform_device *pdev)
 {
 	int ret;
 	struct resource *r;
+	struct device_node *node;
+
+	goldfish_irq_base = 0;
+	node = of_find_compatible_node(NULL, NULL, "generic,goldfish-pdev-bus");
+	if (node) {
+		/* Read goldfish_irq_base if defined in dts */
+		of_property_read_u32(node, "goldfish_irq_base", &goldfish_irq_base);
+	}
 
 	r = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (r == NULL)
@@ -204,7 +215,7 @@ static int goldfish_pdev_bus_probe(struct platform_device *pdev)
 	pdev_bus_irq = r->start;
 
 	ret = request_irq(pdev_bus_irq, goldfish_pdev_bus_interrupt,
-				IRQF_SHARED, "goldfish_pdev_bus", pdev);
+				IRQF_SHARED, pdev->name, pdev);
 	if (ret) {
 		dev_err(&pdev->dev, "unable to request Goldfish IRQ\n");
 		goto free_map;
@@ -228,12 +239,22 @@ static int goldfish_pdev_bus_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static const struct of_device_id goldfish_pdev_bus_of_match[] = {
+	{ .compatible = "generic,goldfish-pdev-bus", },
+	{},
+};
+MODULE_DEVICE_TABLE(of, goldfish_pdev_bus_of_match);
+
 static struct platform_driver goldfish_pdev_bus_driver = {
 	.probe = goldfish_pdev_bus_probe,
 	.remove = goldfish_pdev_bus_remove,
 	.driver = {
-		.name = "goldfish_pdev_bus"
+		.name = "goldfish-pdev-bus",
+		.of_match_table = goldfish_pdev_bus_of_match,
 	}
 };
 
 module_platform_driver(goldfish_pdev_bus_driver);
+
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Platform device Bus driver for the Goldfish emulator");
