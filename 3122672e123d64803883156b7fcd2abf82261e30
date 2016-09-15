@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb243697_c5951a31",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-09-15T16:27:31Z",
+      "side": 1,
+      "message": "actually, there\u0027s a simple way of detecting device initialization - batch cmd address is set up only during initialization, isn\u0027t it?\nAnyway, special register loops like a more clear design",
+      "range": {
+        "startLine": 896,
+        "startChar": 7,
+        "endLine": 896,
+        "endChar": 34
+      },
+      "revId": "3122672e123d64803883156b7fcd2abf82261e30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
