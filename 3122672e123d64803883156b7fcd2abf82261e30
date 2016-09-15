@@ -22,6 +22,30 @@
       "revId": "3122672e123d64803883156b7fcd2abf82261e30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_05bbb2c0",
+        "filename": "drivers/staging/goldfish/goldfish_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-09-15T16:31:24Z",
+      "side": 1,
+      "message": "Right, the batch address is only setup during init, but yeah the extra reg is clearer so I went with that.",
+      "parentUuid": "eb243697_c5951a31",
+      "range": {
+        "startLine": 896,
+        "startChar": 7,
+        "endLine": 896,
+        "endChar": 34
+      },
+      "revId": "3122672e123d64803883156b7fcd2abf82261e30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
