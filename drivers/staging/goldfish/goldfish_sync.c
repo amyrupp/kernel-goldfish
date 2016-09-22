@@ -873,7 +873,7 @@ int goldfish_sync_probe(struct platform_device *pdev)
 	INIT_WORK(&sync_state->work_item,
 			  goldfish_sync_work_item_fn);
 
-	misc_register(&goldfish_sync_device);
+	// misc_register(&goldfish_sync_device);
 
 	/* Obtain addresses for batch send/recv of commands. */
 	{
