@@ -10,6 +10,12 @@ config GOLDFISH_SYNC
 	---help---
 	  Emulated sync fences for the Goldfish Android Virtual Device
 
+config GOLDFISH_DMA
+    tristate "Goldfish AVD DMA Driver"
+    depends on GOLDFISH
+	---help---
+	  For accessing host memory directly from the device. What could go wrong?
+
 config MTD_GOLDFISH_NAND
 	tristate "Goldfish NAND device"
 	depends on GOLDFISH

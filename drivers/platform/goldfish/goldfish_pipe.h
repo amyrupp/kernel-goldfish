@@ -14,6 +14,7 @@
 #ifndef GOLDFISH_PIPE_H
 #define GOLDFISH_PIPE_H
 
+#include <linux/dma-mapping.h>
 #include <linux/module.h>
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
@@ -28,6 +29,7 @@
 #include <linux/mm.h>
 #include <linux/acpi.h>
 
+#include "goldfish_dma.h"
 
 /* Initialize the legacy version of the pipe device driver */
 int goldfish_pipe_device_init_v1(struct platform_device *pdev);
@@ -83,6 +85,9 @@ struct goldfish_pipe_dev {
 
 	/* v1-specific access parameters */
 	struct access_params *aps;
+
+    /* DMA info */
+    struct goldfish_dma_state* dma;
 };
 
 extern struct goldfish_pipe_dev pipe_dev[1];
