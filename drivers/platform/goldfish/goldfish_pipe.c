@@ -47,7 +47,7 @@
  */
 
 #include "goldfish_pipe.h"
- 
+#include "goldfish_dma.h"
 
 /*
  * Update this when something changes in the driver's behavior so the host
@@ -105,6 +105,9 @@ enum PipeRegs {
 	PIPE_REG_VERSION = 36,
 
 	PIPE_REG_GET_SIGNALLED = 48,
+
+	PIPE_REG_DMA_ADDR = 52,
+	PIPE_REG_DMA_ADDR_HIGH = 56,
 };
 
 enum PipeCmdCode {
@@ -121,6 +124,7 @@ enum PipeCmdCode {
 	 *  processing of pipe operations on the host.
 	*/
 	PIPE_CMD_WAKE_ON_DONE_IO,
+
 };
 
 enum {
@@ -192,9 +196,12 @@ struct goldfish_pipe {
 	
 	wait_queue_head_t wake_queue;	/* A wake queue for sleeping until host signals an event */
 	struct goldfish_pipe_dev *dev;	/* Pointer to the parent goldfish_pipe_dev instance */
+
+	struct goldfish_dma_context* dma; /* Holds information about reserved DMA region */
 };
 
 struct goldfish_pipe_dev pipe_dev[1] = {};
+struct goldfish_dma_state dma_state[1] = {};
 
 static int goldfish_cmd_locked(struct goldfish_pipe *pipe, enum PipeCmdCode cmd)
 {
@@ -671,6 +678,13 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 	spin_unlock_irqrestore(&dev->lock, flags);
 	if (status < 0)
 		goto err_cmd;
+
+	/* Initialize DMA physical offset */
+	pipe->dma = kzalloc(sizeof(struct goldfish_dma_context), GFP_KERNEL);
+	pipe->dma->phys_begin = 0;
+	pipe->dma->phys_end = 0;
+	pipe->dma->locked = false;
+
 	/* All is done, save the pipe into the file's private data field */
 	file->private_data = pipe;
 	return 0;
@@ -692,6 +706,10 @@ static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 	struct goldfish_pipe *pipe = filp->private_data;
 	struct goldfish_pipe_dev *dev = pipe->dev;
 
+	if (pipe->dma->locked) {
+		mutex_unlock(&dma_state->mutex_lock);
+	}
+
 	/* The guest is closing the channel, so tell the emulator right now */
 	(void)goldfish_cmd(pipe, PIPE_CMD_CLOSE);
 
@@ -706,6 +724,85 @@ static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 	return 0;
 }
 
+static void goldfish_dma_vma_open(struct vm_area_struct* vma) {
+	/* Empty for now. */
+}
+
+static void goldfish_dma_vma_close(struct vm_area_struct* vma) {
+	unsigned long sz_requested = vma->vm_end - vma->vm_start;
+	dma_state->alloc_total -= sz_requested;
+}
+
+static struct vm_operations_struct goldfish_dma_vm_ops = {
+	.open = goldfish_dma_vma_open,
+	.close = goldfish_dma_vma_close,
+};
+
+/* When we call mmap() on a pipe fd, we obtain a pointer into
+ * the physically contiguous DMA region of the pipe device
+ * (Goldfish DMA). */
+static int goldfish_dma_mmap(struct file* filp, struct vm_area_struct* vma) {
+
+	struct goldfish_dma_context* dma =
+		((struct goldfish_pipe*)(filp->private_data))->dma;
+	unsigned long sz_requested = vma->vm_end - vma->vm_start;
+	unsigned long szrq_lo =
+		sz_requested & (~(PAGE_SIZE - 1));
+	unsigned long szrq_hi =
+		(sz_requested + PAGE_SIZE - 1) & (~(PAGE_SIZE - 1));
+
+	dma_state->alloc_total += sz_requested;
+
+	/* default to offset 0 and requested size for now;
+	 * in the future, we will want to allow the user
+	 * to customize the physical offset if the global
+	 * DMA lock contention ever becomes an issue. */
+
+	unsigned long pages_offset = 0;
+
+	int remap_err =
+		remap_pfn_range(
+			vma,
+			vma->vm_start,
+			dma_state->dma_pfn + pages_offset,
+			vma->vm_end - vma->vm_start,
+			vma->vm_page_prot);
+
+	dma->phys_begin = dma_state->dma_paddr;
+	dma->phys_end = dma_state->dma_paddr + sz_requested;
+
+	if (remap_err < 0) {
+		return -EAGAIN;
+	}
+
+	vma->vm_ops = &goldfish_dma_vm_ops;
+	goldfish_dma_vma_open(vma);
+	return 0;
+}
+
+static long goldfish_dma_ioctl(struct file *file,
+								unsigned int cmd,
+								unsigned long arg)
+{
+	struct goldfish_dma_context *dma_context_data;
+	struct goldfish_dma_ioctl_info ioctl_data;
+
+	dma_context_data = ((struct goldfish_pipe*)(file->private_data))->dma;
+
+	switch (cmd) {
+	case GOLDFISH_DMA_IOC_LOCK:
+		mutex_lock(&dma_state->mutex_lock);
+		dma_context_data->locked = true;
+		return 0;
+	case GOLDFISH_DMA_IOC_UNLOCK:
+		mutex_unlock(&dma_state->mutex_lock);
+		dma_context_data->locked = false;
+		return 0;
+	default:
+		return -ENOTTY;
+	}
+}
+
 static const struct file_operations goldfish_pipe_fops = {
 	.owner = THIS_MODULE,
 	.read = goldfish_pipe_read,
@@ -713,6 +810,10 @@ static const struct file_operations goldfish_pipe_fops = {
 	.poll = goldfish_pipe_poll,
 	.open = goldfish_pipe_open,
 	.release = goldfish_pipe_release,
+	/* DMA-related operations */
+	.mmap = goldfish_dma_mmap,
+	.unlocked_ioctl = goldfish_dma_ioctl,
+	.compat_ioctl = goldfish_dma_ioctl,
 };
 
 static struct miscdevice goldfish_pipe_dev = {
@@ -721,8 +822,39 @@ static struct miscdevice goldfish_pipe_dev = {
 	.fops = &goldfish_pipe_fops,
 };
 
+static bool setup_goldfish_dma_addr(struct goldfish_pipe_dev *dev,
+							void *dma_virt_addr)
+{
+	uint64_t paddr;
+	uint32_t paddr_test_lo;
+	uint32_t paddr_test_high;
+
+	if (!dma_virt_addr) {
+		return false;
+	}
+
+	paddr = virt_to_phys(dma_virt_addr);
+	writel((uint32_t)(paddr),
+			dev->base + PIPE_REG_DMA_ADDR);
+	writel((uint32_t)(paddr >> 32),
+			dev->base + PIPE_REG_DMA_ADDR_HIGH);
+
+	paddr_test_lo =
+		readl(dev->base + PIPE_REG_DMA_ADDR);
+	paddr_test_high =
+		readl(dev->base + PIPE_REG_DMA_ADDR_HIGH);
+
+	if (virt_to_phys(dma_virt_addr) !=
+			(((uint64_t)paddr_test_high << 32) |
+			 paddr_test_lo)) {
+		return false;
+	}
+	return true;
+}
+
 static int goldfish_pipe_device_init_v2(struct platform_device *pdev)
 {
+	dma_addr_t dma_bus_addr;
 	char *page;
 	struct goldfish_pipe_dev *dev = pipe_dev;
 	int err = devm_request_irq(&pdev->dev, dev->irq, goldfish_pipe_interrupt,
@@ -730,6 +862,26 @@ static int goldfish_pipe_device_init_v2(struct platform_device *pdev)
 	if (err) {
 		dev_err(&pdev->dev, "unable to allocate IRQ for v2\n");
 		return err;
+	}
+
+	mutex_init(&dma_state->mutex_lock);
+
+	dma_state->dma_vaddr =
+		dma_alloc_coherent(
+				&pdev->dev, 32 * 1048576,
+				&dma_bus_addr, GFP_KERNEL);
+
+	dma_state->dma_paddr =
+		virt_to_phys(dma_state->dma_vaddr);
+
+	dma_state->dma_pfn =
+		dma_state->dma_paddr >> PAGE_SHIFT;
+
+	dma_state->alloc_total = 0;
+
+	if (!setup_goldfish_dma_addr(dev,
+				dma_state->dma_vaddr)) {
+		return -ENODEV;
 	}
 
 	err = misc_register(&goldfish_pipe_dev);
