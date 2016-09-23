@@ -158,9 +158,18 @@
 #define PR_SET_VMA		0x53564d41
 # define PR_SET_VMA_ANON_NAME		0
 
+<<<<<<< HEAD   (b44d48 goldfish_sync: provide a signal to detect reboot)
 #define PR_SET_FP_MODE      45
 #define PR_GET_FP_MODE      46
 # define PR_FP_MODE_FR      (1 << 0)    /* 64b FP registers */
 # define PR_FP_MODE_FRE     (1 << 1)    /* 32b compatibility */
+=======
+/* Control the ambient capability set */
+#define PR_CAP_AMBIENT			47
+# define PR_CAP_AMBIENT_IS_SET		1
+# define PR_CAP_AMBIENT_RAISE		2
+# define PR_CAP_AMBIENT_LOWER		3
+# define PR_CAP_AMBIENT_CLEAR_ALL	4
+>>>>>>> BRANCH (081cf9 UPSTREAM: arm64: make sys_call_table const)
 
 #endif /* _LINUX_PRCTL_H */
