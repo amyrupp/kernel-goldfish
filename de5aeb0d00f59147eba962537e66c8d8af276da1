@@ -138,6 +138,24 @@
     },
     {
       "key": {
+        "uuid": "e5e0e714_4ce6df3a",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-09-26T23:28:02Z",
+      "side": 1,
+      "message": "dma_alloc requires kernel parameters emulator only sets conditionally as of now. That\u0027s the main reason why I don\u0027t want to jump into the dma_*() functions field at all.\n\n\u003eI should stop recommending people to test cache coherent issue on emulator\nThat\u0027s something I\u0027ve been crying out loud for about a year: emulator doesn\u0027t allow you to test anything ARM-specific other than \u0027my app has an ARM binary and it runs\u0027. Emulator converts all code into x86 and runs that with the regular x86 properties of CPU, memory, buses etc. There\u0027s pretty much no real problem current ARM emulator could help to solve.\n\nRegarding the host platform - emulator won\u0027t build on non-x86 host as of now, so we\u0027re more than safe to assume it.",
+      "parentUuid": "e5e0e714_2c3a7320",
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f9c23d_5db5db90",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 4
