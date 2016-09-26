@@ -120,6 +120,24 @@
     },
     {
       "key": {
+        "uuid": "e5e0e714_2c3a7320",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-09-26T23:10:12Z",
+      "side": 1,
+      "message": "Hmm, interesting. This is good to know. I should stop recommending people to test cache coherent issue on emulator : )\n\nIf not too much trouble, please use dma_alloc_... for the buffer, since I\u0027d avoid making assumption on the underlying virtual hw in case one day we have more complete arm cpu emulation and hopefully fast : )",
+      "parentUuid": "e5e0e714_6cae3b85",
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f9c23d_5db5db90",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 4
