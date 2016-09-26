@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "e5e0e714_6cae3b85",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-09-26T23:00:41Z",
+      "side": 1,
+      "message": "Well, that would be true if we ever ran a truly-virtualized ARM guest on an ARM host. What happens as of now is we run a TCG-ed ARM guest (so, x86 code) on an x86 machine.\nx86 takes care of all coherency issues, and readl()/writel() tell the compiler to not shuffle code around",
+      "parentUuid": "85a00ba7_97590c5b",
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f9c23d_5db5db90",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 4
