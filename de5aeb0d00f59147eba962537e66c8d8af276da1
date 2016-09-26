@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "85c1eb1f_a936fd37",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-09-26T21:34:37Z",
+      "side": 1,
+      "message": "to set up a common way of adding commands - if you needs to have other type of parameters, add your own struct into the same struct",
+      "parentUuid": "05c7b62d_f17382a8",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 10
+      },
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c54afe97_4b3b917e",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2016-08-26T00:45:29Z",
       "side": 1,
       "message": "we probably need a barrier and cache flush here so that cmd buffer data is latest and in memory for host. Similar if we need to read cmd buffer, need cache invalidate so that guest driver read from memory instead of cpu cache, which might not be updated by host.",
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85a00ba7_74af4631",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-09-26T21:34:37Z",
+      "side": 1,
+      "message": "what I can find about readl/writel is that those imply read/write barrier _before_ the actual function execution. So I think it\u0027s OK to have it this way. I wasn\u0027t able to repro any races with x86/x64/arm on CTS",
+      "parentUuid": "c54afe97_4b3b917e",
       "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -101,6 +143,30 @@
       "side": 1,
       "message": "https://www.kernel.org/doc/Documentation/memory-barriers.txt\nsearch for \"SLEEP AND WAKE-UP FUNCTIONS\". We should not need wmb() here.",
       "parentUuid": "e5f9c23d_c0390039",
+      "range": {
+        "startLine": 537,
+        "startChar": 2,
+        "endLine": 537,
+        "endChar": 23
+      },
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85a00ba7_3464de14",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-09-26T21:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54afe97_1ce9d5e6",
       "range": {
         "startLine": 537,
         "startChar": 2,
