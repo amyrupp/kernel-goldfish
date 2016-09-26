@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "85a00ba7_97590c5b",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-09-26T22:47:43Z",
+      "side": 1,
+      "message": "Thanks for checking. Yes, barrier is ok. cache coherency is still an issue. x86 happens to be cache coherent and everything is taken care of by cpu hw. ARM needs more tricks. I think the easiest thing to do is to change allocation using dma_alloc_coherent so that kernel will use non-cachable memory for ARM. On x86, it returns regular memory.",
+      "parentUuid": "85a00ba7_74af4631",
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f9c23d_5db5db90",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 4
@@ -172,6 +190,29 @@
         "startChar": 2,
         "endLine": 537,
         "endChar": 23
+      },
+      "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85a00ba7_b71d3086",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-09-26T22:47:43Z",
+      "side": 1,
+      "message": "we should use dma_alloc_coherent to make sure the buffer is cache-coherent on all platforms.",
+      "range": {
+        "startLine": 743,
+        "startChar": 15,
+        "endLine": 743,
+        "endChar": 30
       },
       "revId": "de5aeb0d00f59147eba962537e66c8d8af276da1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
