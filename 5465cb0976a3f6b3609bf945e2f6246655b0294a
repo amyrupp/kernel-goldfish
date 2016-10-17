@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1cad5b6a_e5989661",
+        "filename": "drivers/staging/goldfish/goldfish_dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-10-17T15:36:38Z",
+      "side": 1,
+      "message": "Documentation incoming",
+      "parentUuid": "5ccef2f0_6866e3bc",
+      "revId": "5465cb0976a3f6b3609bf945e2f6246655b0294a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ccef2f0_085927fd",
         "filename": "drivers/staging/goldfish/goldfish_dma.c",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-17T15:17:08Z",
       "side": 1,
       "message": "are you sure you want to acquire the mutex and not releasing it when exiting the ioctl?\n\nWouldn\u0027t this be bad for the kernel? I\u0027m not an expert, but I\u0027m a little puzzled by this.",
+      "revId": "5465cb0976a3f6b3609bf945e2f6246655b0294a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cad5b6a_25a78ea5",
+        "filename": "drivers/staging/goldfish/goldfish_dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-10-17T15:36:38Z",
+      "side": 1,
+      "message": "Yes; the idea is that there may be some cases where we need to coordinate the delivery of data with some other operation, or to prevent corrupting the same region of physical memory.\n\nThis is of course quite dangerous, but the kernel itself should not be affected; it\u0027s not a spin lock, so the kernel can continue everything else. It\u0027s up to the guest process that uses this to do the right thing. I guess I can also add a unlock-if-not-locked scheme to the close() function so that if a process exits in the middle of this, the lock can still be taken by other DMA users.\n\nWe may not need it, though, since I\u0027m not yet completely clear on when that coordination scenario would be necessary + beneficial.",
+      "parentUuid": "5ccef2f0_085927fd",
       "revId": "5465cb0976a3f6b3609bf945e2f6246655b0294a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
