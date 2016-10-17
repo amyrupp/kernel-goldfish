@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ccef2f0_6866e3bc",
+        "filename": "drivers/staging/goldfish/goldfish_dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-10-17T15:17:08Z",
+      "side": 1,
+      "message": "Can you add a technical note explaining what this driver does exactly, i.e. which interface it provides to user-space, and how it is supposed to interact with the emulator / QEMU ?\n\nOtherwise, is there some public documentation about all this (e.g. in an update to external/qemu/docs/GOLDFISH-VIRTUAL-HARDWARE.TXT)",
+      "revId": "5465cb0976a3f6b3609bf945e2f6246655b0294a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ccef2f0_085927fd",
+        "filename": "drivers/staging/goldfish/goldfish_dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-10-17T15:17:08Z",
+      "side": 1,
+      "message": "are you sure you want to acquire the mutex and not releasing it when exiting the ioctl?\n\nWouldn\u0027t this be bad for the kernel? I\u0027m not an expert, but I\u0027m a little puzzled by this.",
+      "revId": "5465cb0976a3f6b3609bf945e2f6246655b0294a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ccef2f0_8856b700",
+        "filename": "drivers/staging/goldfish/goldfish_dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-10-17T15:17:08Z",
+      "side": 1,
+      "message": "nit: missing tab",
+      "revId": "5465cb0976a3f6b3609bf945e2f6246655b0294a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ccef2f0_e85bf326",
+        "filename": "drivers/staging/goldfish/goldfish_dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-10-17T15:17:08Z",
+      "side": 1,
+      "message": "nit: tab missing",
+      "revId": "5465cb0976a3f6b3609bf945e2f6246655b0294a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
