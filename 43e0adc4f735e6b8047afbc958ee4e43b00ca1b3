@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c134bcc0_30e0f081",
+        "filename": "drivers/platform/goldfish/goldfish_dma.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-10-28T14:18:29Z",
+      "side": 1,
+      "message": "Can you clarify how many regions can you allocate with mmap() per pipe fd? If there are specific restrictions on mmap() parameters (e.g. shared memory is probably not supported), if the memory is committed or allocated on demand, etc?\n\nWhat happens to the memory if the guest closes the connection, if the host does?",
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "612f9071_ed820198",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-10-28T14:18:29Z",
+      "side": 1,
+      "message": "should you update one of these numbers? possibly both?",
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "213cb8a3_306706d4",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-10-28T14:18:29Z",
+      "side": 1,
+      "message": "why are you using a global variable here? This looks like this should go into goldfish_pipe_dev instead.",
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e11aa056_c6ea84f4",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-10-28T14:18:29Z",
+      "side": 1,
+      "message": "please use vma-\u003evm_private_data to hold a pointer to the device / dma_state instead of using a global variable.",
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4128cc69_09182d37",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-10-28T14:18:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand, it looks like only a single physical memory region is allocated, and would be mapped in _each_ user process that performs an mmap() on *any* fd. This seems pretty dangerous, unless you have a way to prevent multiple mmaps() in the guest.",
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6e9326b_258678ae",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-10-28T14:18:29Z",
+      "side": 1,
+      "message": "it looks like dma_context_data-\u003elocked is a per-pipe flag that indicates whether the global dma_state mutex is locked or not. This doesn\u0027t seem very thread-safe, in the case where several clients are going to call ioctl() on different fds!",
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
