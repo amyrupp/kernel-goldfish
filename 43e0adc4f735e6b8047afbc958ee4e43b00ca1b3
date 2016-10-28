@@ -87,6 +87,29 @@
     },
     {
       "key": {
+        "uuid": "466e220f_b689e876",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-10-28T20:56:03Z",
+      "side": 1,
+      "message": "use dma_mmap_coherent?",
+      "range": {
+        "startLine": 764,
+        "startChar": 2,
+        "endLine": 764,
+        "endChar": 17
+      },
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6e9326b_258678ae",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 11
@@ -116,6 +139,69 @@
       "side": 1,
       "message": "Yeah, I wanted a way to detect whether the current fd had a lock on the dma, so that it could unlock when exiting or close()ing in the middle of a transfer. (Also, yes, I plan for just one:one fd and mmap() for now). Not sure the best way to do that.",
       "parentUuid": "c6e9326b_258678ae",
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "466e220f_b66a880b",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-10-28T20:56:03Z",
+      "side": 1,
+      "message": "Is this same as dma_state-\u003edma_paddr @ line 874?",
+      "range": {
+        "startLine": 836,
+        "startChar": 1,
+        "endLine": 836,
+        "endChar": 6
+      },
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "466e220f_f6836050",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-10-28T20:56:03Z",
+      "side": 1,
+      "message": "dma_vaddr can be from highmem where va to pa mapping can\u0027t be handled by virt_to_phys. however, I haven\u0027t found one that translates highmem va to pa on x86. \n\nThe most reliable way I can find is to just use dma_bus_addr for physical address, because \n1. device should understand bus address by definition.\n2. fortunately bus addr \u003d\u003d physical addr on x86 pci-dma and arm with no iommu based on source code. please double check at runtime though : )",
+      "range": {
+        "startLine": 875,
+        "startChar": 2,
+        "endLine": 875,
+        "endChar": 14
+      },
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "466e220f_b6cc48c6",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-10-28T20:56:03Z",
+      "side": 1,
+      "message": "Is line ending changed in this file? make sure it has unix style /n instead of /r/n.",
       "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
