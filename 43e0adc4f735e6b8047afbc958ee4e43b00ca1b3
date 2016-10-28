@@ -101,6 +101,24 @@
       "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81ce44ee_9e8c2219",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-10-28T14:43:21Z",
+      "side": 1,
+      "message": "Yeah, I wanted a way to detect whether the current fd had a lock on the dma, so that it could unlock when exiting or close()ing in the middle of a transfer. (Also, yes, I plan for just one:one fd and mmap() for now). Not sure the best way to do that.",
+      "parentUuid": "c6e9326b_258678ae",
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
