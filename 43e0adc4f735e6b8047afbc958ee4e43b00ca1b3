@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "466e220f_3ffacb07",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-10-29T05:54:29Z",
+      "side": 1,
+      "message": "Ack. The fd private data\u0027s have their own offsets now.",
+      "parentUuid": "4128cc69_09182d37",
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "466e220f_b689e876",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 11
@@ -98,6 +116,30 @@
       "writtenOn": "2016-10-28T20:56:03Z",
       "side": 1,
       "message": "use dma_mmap_coherent?",
+      "range": {
+        "startLine": 764,
+        "startChar": 2,
+        "endLine": 764,
+        "endChar": 17
+      },
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "466e220f_1cf6fdb9",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-10-29T05:54:29Z",
+      "side": 1,
+      "message": "Is that ok to do on dma_alloc_coherent and not dma_alloc_attr? Also, would I need to explicitly implement dma_ops?\n\n(In any case, I will continue to read up on those. Thanks for bringing it up!)",
+      "parentUuid": "466e220f_b689e876",
       "range": {
         "startLine": 764,
         "startChar": 2,
@@ -191,6 +233,30 @@
     },
     {
       "key": {
+        "uuid": "466e220f_6a43df5d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-10-29T05:54:29Z",
+      "side": 1,
+      "message": "Ok, will check this out. BTW, if we do this allocation early enough, can we somehow guarantee not to go into highmem? That sounds a bit worrisome.",
+      "parentUuid": "466e220f_f6836050",
+      "range": {
+        "startLine": 875,
+        "startChar": 2,
+        "endLine": 875,
+        "endChar": 14
+      },
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "466e220f_b6cc48c6",
         "filename": "drivers/platform/goldfish/goldfish_pipe.h",
         "patchSetId": 11
@@ -202,6 +268,24 @@
       "writtenOn": "2016-10-28T20:56:03Z",
       "side": 1,
       "message": "Is line ending changed in this file? make sure it has unix style /n instead of /r/n.",
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "466e220f_390b0b0b",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-10-29T05:54:29Z",
+      "side": 1,
+      "message": "The original file had /r/n. It\u0027s changed to /n now.",
+      "parentUuid": "466e220f_b6cc48c6",
       "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
