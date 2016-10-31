@@ -34,9 +34,12 @@ struct thread_info {
 						 * 0x7fffffff for user-thead
 						 * 0xffffffff for kernel-thread
 						 */
+<<<<<<< HEAD   (3f86ce build: add kernel_test config and move configs to root)
 	struct restart_block	restart_block;
 	unsigned long			vdso_offset;
 	struct page				*vdso_page;
+=======
+>>>>>>> BRANCH (74b2c7 android: binder: support for file-descriptor arrays.)
 	struct pt_regs		*regs;
 	long			syscall;	/* syscall number */
 };
@@ -52,10 +55,13 @@ struct thread_info {
 	.cpu		= 0,			\
 	.preempt_count	= INIT_PREEMPT_COUNT,	\
 	.addr_limit	= KERNEL_DS,		\
+<<<<<<< HEAD   (3f86ce build: add kernel_test config and move configs to root)
 	.vdso_page	= NULL,				\
 	.restart_block	= {			\
 		.fn = do_no_restart_syscall,	\
 	},					\
+=======
+>>>>>>> BRANCH (74b2c7 android: binder: support for file-descriptor arrays.)
 }
 
 #define init_thread_info	(init_thread_union.thread_info)
