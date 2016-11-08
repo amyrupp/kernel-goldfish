@@ -1,0 +1,441 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8baca39c_6e711051",
+        "filename": "drivers/platform/goldfish/goldfish_dma.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "immediately. If it\u0027s a shared memory, the writes on x86 are visible at once",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_4e952c1a",
+        "filename": "drivers/platform/goldfish/goldfish_dma.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "should it be a number of full pages? just in case",
+      "range": {
+        "startLine": 71,
+        "startChar": 33,
+        "endLine": 71,
+        "endChar": 49
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_2ea0f878",
+        "filename": "drivers/platform/goldfish/goldfish_dma.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "what\u0027s \"pfn\"?",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 22
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_ceb13cc8",
+        "filename": "drivers/platform/goldfish/goldfish_dma.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "this sounds like you want them to conflict with something. Is that the intention? Or you\u0027re out of free ioctl codes and picking the one that is the least likely to be used in the emulator?",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_4e6e0ce6",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "please update to 3 - so the host could know this driver supports DMA",
+      "range": {
+        "startLine": 57,
+        "startChar": 23,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_6e0d90aa",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "Linux kernel docs on mutex_lock():\n\n\u003eThe mutex must later on be released by the same task that acquired it\n\nHow do we make sure it\u0027s the same task?",
+      "range": {
+        "startLine": 711,
+        "startChar": 2,
+        "endLine": 711,
+        "endChar": 14
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_ae4248a8",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "if I understand correctly, this function is called when a new reference to the mmapped memory is created, e.g. on fork()\nlater system would call close() to get rid of that reference.\nSo with the current implementation if a process fork()s while having a mmapped DMA, it would screw up size tracking - goldfish_dma_vma_close() will be called twice",
+      "range": {
+        "startLine": 728,
+        "startChar": 12,
+        "endLine": 728,
+        "endChar": 33
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_6ed2f0bb",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "what is \u0027szrq\u0027? it feels to me like it\u0027s an address for the first (lo) and the last (hi) bytes rounded down to page granularity\nwhy not ( \u003e\u003e PAGE_SHIFT) instead of ( \u0026 ~(PAGE_SIZE-1))",
+      "range": {
+        "startLine": 750,
+        "startChar": 15,
+        "endLine": 750,
+        "endChar": 19
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_ce53fc51",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "I\u0027m curious about this offset. Why is it in pages? A comment could really help to understand the logic here. I didn\u0027t think physical addresses are in pages and not in bytes.",
+      "range": {
+        "startLine": 761,
+        "startChar": 14,
+        "endLine": 761,
+        "endChar": 44
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_cee05c87",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "nit: please declare it in the beginning",
+      "range": {
+        "startLine": 763,
+        "startChar": 1,
+        "endLine": 763,
+        "endChar": 14
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_ce693c19",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "from the docs: \"this is only safe if the mm semaphore is held when called.\"",
+      "range": {
+        "startLine": 764,
+        "startChar": 2,
+        "endLine": 764,
+        "endChar": 17
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_4e29acba",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "from the docs, this is the physical address to remap. why is it in pages?",
+      "range": {
+        "startLine": 767,
+        "startChar": 3,
+        "endLine": 767,
+        "endChar": 35
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_8e23c4da",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "should this function keep some reference count to only decrement alloc_total on the last close()?",
+      "range": {
+        "startLine": 778,
+        "startChar": 1,
+        "endLine": 778,
+        "endChar": 22
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_ae2888b5",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "also, this line (IMO) belongs to goldfish_dma_vma_open(), and should be conditional on refcount \u003d\u003d 0;",
+      "range": {
+        "startLine": 779,
+        "startChar": 1,
+        "endLine": 779,
+        "endChar": 40
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_4e452c64",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "please set the variable first, otherwise the write is not protected",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 807,
+        "endChar": 35
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_aec7a8a1",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "is this some kind of assert-like check?",
+      "range": {
+        "startLine": 867,
+        "startChar": 0,
+        "endLine": 870,
+        "endChar": 44
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_ee5e0029",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "please only init DMA if device version supports it (3+)",
+      "range": {
+        "startLine": 894,
+        "startChar": 1,
+        "endLine": 894,
+        "endChar": 36
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_0e85f456",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "add the deallocation here, please",
+      "range": {
+        "startLine": 957,
+        "startChar": 0,
+        "endLine": 957,
+        "endChar": 40
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_0ebc149b",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-11-08T20:22:18Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
