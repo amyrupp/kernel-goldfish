@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_99b958b3",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2016-11-16T20:05:49Z",
+      "side": 1,
+      "message": "minor: why not make this a function? Indentation like this is not common in kernel code.",
+      "revId": "707f041b3ebf20fd1822e9dabb6fdabd059406ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
