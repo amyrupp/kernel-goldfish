@@ -124,7 +124,7 @@ enum PipeCmdCode {
 };
 
 enum {
-	MAX_BUFFERS_PER_COMMAND = 160,
+	MAX_BUFFERS_PER_COMMAND = 336,
 	MAX_SIGNALLED_PIPES = 64,
 	INITIAL_PIPES_CAPACITY = 64
 };
@@ -142,10 +142,10 @@ struct goldfish_pipe_command {
 	union {
 		/* Parameters for PIPE_CMD_{READ,WRITE} */
 		struct {
-			u64 ptrs[MAX_BUFFERS_PER_COMMAND]; 	/* buffer pointers, guest -> host */
-			u32 sizes[MAX_BUFFERS_PER_COMMAND];	/* buffer sizes, guest -> host */
 			u32 buffers_count;					/* number of buffers, guest -> host */
 			s32 consumed_size;					/* number of consumed bytes, host -> guest */
+			u64 ptrs[MAX_BUFFERS_PER_COMMAND]; 	/* buffer pointers, guest -> host */
+			u32 sizes[MAX_BUFFERS_PER_COMMAND];	/* buffer sizes, guest -> host */
 		} rw_params;
 	};
 };
@@ -159,6 +159,7 @@ struct signalled_pipe_buffer {
 /* Parameters for the PIPE_CMD_OPEN command */
 struct open_command_param {
 	u64 command_buffer_ptr;
+	u32 rw_params_max_count;
 };
 
 /* Device-level set of buffers shared with the host */
@@ -351,33 +352,35 @@ static ssize_t goldfish_pipe_read_write(struct file *filp,
 
 	while (address < address_end) {
 		int status;
-		struct page *pages[MAX_BUFFERS_PER_COMMAND];
-		unsigned long first_page = address & PAGE_MASK;
-		unsigned int iter_last_page_size;
 		s32 consumed_size;
-		ret = pin_user_pages(first_page, last_page,
-				last_page_size, is_write,
-				pages, &iter_last_page_size);
-		if (ret < 0)
-			break;
+		{
+			struct page *pages[MAX_BUFFERS_PER_COMMAND];
+			unsigned long first_page = address & PAGE_MASK;
+			unsigned int iter_last_page_size;
+			ret = pin_user_pages(first_page, last_page,
+					last_page_size, is_write,
+					pages, &iter_last_page_size);
+			if (ret < 0)
+				break;
 
-		/* Serialize access to the pipe command buffers */
-		if (mutex_lock_interruptible(&pipe->lock))
-			return -ERESTARTSYS;
+			/* Serialize access to the pipe command buffers */
+			if (mutex_lock_interruptible(&pipe->lock))
+				return -ERESTARTSYS;
 
-		populate_rw_params(pages, ret, address, address_end,
-			first_page, last_page, iter_last_page_size, is_write,
-			pipe->command_buffer);
+			populate_rw_params(pages, ret, address, address_end,
+				first_page, last_page, iter_last_page_size, is_write,
+				pipe->command_buffer);
 
-		/* Transfer the data */
-		status = goldfish_cmd_locked(pipe,
-							is_write ? PIPE_CMD_WRITE : PIPE_CMD_READ);
+			/* Transfer the data */
+			status = goldfish_cmd_locked(pipe,
+								is_write ? PIPE_CMD_WRITE : PIPE_CMD_READ);
 
-		consumed_size = pipe->command_buffer->rw_params.consumed_size;
+			consumed_size = pipe->command_buffer->rw_params.consumed_size;
 
-		mutex_unlock(&pipe->lock);
+			mutex_unlock(&pipe->lock);
 
-		release_user_pages(pages, ret, is_write, consumed_size);
+			release_user_pages(pages, ret, is_write, consumed_size);
+		}
 
 		if (consumed_size > 0) {
 			/* No matter what's the status, we've transfered something */
@@ -665,6 +668,8 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 	pipe->command_buffer->id = id;
 
 	/* Now tell the emulator we're opening a new pipe. */
+	dev->buffers->open_command_params.rw_params_max_count =
+			MAX_BUFFERS_PER_COMMAND;
 	dev->buffers->open_command_params.command_buffer_ptr =
 			(u64)(unsigned long)__pa(pipe->command_buffer);
 	status = goldfish_cmd_locked(pipe, PIPE_CMD_OPEN);
@@ -784,6 +789,8 @@ static int goldfish_pipe_probe(struct platform_device *pdev)
 	int err;
 	struct resource *r;
 	struct goldfish_pipe_dev *dev = pipe_dev;
+
+	BUG_ON(sizeof(struct goldfish_pipe_command) > PAGE_SIZE);
 
 	/* not thread safe, but this should not happen */
 	WARN_ON(dev->base != NULL);
