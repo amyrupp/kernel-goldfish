@@ -209,6 +209,30 @@
     },
     {
       "key": {
+        "uuid": "4b7aab69_1e1cbf8a",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-11-17T06:19:47Z",
+      "side": 1,
+      "message": "remap_pfn_range needs this in pages. (pfn \u003d page (frame) number)",
+      "parentUuid": "8baca39c_ce53fc51",
+      "range": {
+        "startLine": 761,
+        "startChar": 14,
+        "endLine": 761,
+        "endChar": 44
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8baca39c_cee05c87",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 14
@@ -266,6 +290,30 @@
       "writtenOn": "2016-11-08T20:22:18Z",
       "side": 1,
       "message": "from the docs, this is the physical address to remap. why is it in pages?",
+      "range": {
+        "startLine": 767,
+        "startChar": 3,
+        "endLine": 767,
+        "endChar": 35
+      },
+      "revId": "cdba8cd34686f149ff9f1e5430c72467037048f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_be34ab0c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-11-17T06:19:47Z",
+      "side": 1,
+      "message": "I\u0027ve been using these docs which say it\u0027s in pages: http://www.makelinux.net/ldd3/chp-15-sect-2",
+      "parentUuid": "8baca39c_4e29acba",
       "range": {
         "startLine": 767,
         "startChar": 3,
