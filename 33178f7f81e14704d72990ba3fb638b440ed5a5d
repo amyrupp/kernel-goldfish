@@ -45,6 +45,30 @@
       "revId": "33178f7f81e14704d72990ba3fb638b440ed5a5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_6ddf5c53",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-11-17T06:19:47Z",
+      "side": 1,
+      "message": "Documentation / moar revisions inc, but TL;DR: some host renderthread that is _not_ on the pipe owning the dma eventually has to know where to find the dma-transferred data.",
+      "parentUuid": "1042a47e_2dfef4bc",
+      "range": {
+        "startLine": 890,
+        "startChar": 19,
+        "endLine": 890,
+        "endChar": 29
+      },
+      "revId": "33178f7f81e14704d72990ba3fb638b440ed5a5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
