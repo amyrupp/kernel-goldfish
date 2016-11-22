@@ -83,6 +83,12 @@ struct goldfish_pipe_dev {
 
 	/* v1-specific access parameters */
 	struct access_params *aps;
+
+	/* DMA info */
+	struct goldfish_dma_state* dma;
+
+    /* ptr to platform device's device struct */
+    struct device* pdev_dev;
 };
 
 extern struct goldfish_pipe_dev pipe_dev[1];
