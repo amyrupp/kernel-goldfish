@@ -264,8 +264,10 @@ static int pin_user_pages(unsigned long first_page, unsigned long last_page,
 
 	ret = get_user_pages_fast(
 			first_page, requested_pages, !is_write, pages);
-	if (ret <= 0)
+	if (ret <= 0) {
+        printk(KERN_ERR "Could not pin user pages. res=%d", ret);
 		return -EFAULT;
+    }
 	if (ret < requested_pages)
 		*iter_last_page_size = PAGE_SIZE;
 	return ret;
@@ -325,32 +327,55 @@ static int transfer_max_buffers(struct goldfish_pipe* pipe,
 	unsigned long last_page, unsigned int last_page_size,
 	s32* consumed_size, int* status)
 {
-	struct page *pages[MAX_BUFFERS_PER_COMMAND];
-	unsigned long first_page = address & PAGE_MASK;
-	unsigned int iter_last_page_size;
-	int pages_count = pin_user_pages(first_page, last_page,
-			last_page_size, is_write,
-			pages, &iter_last_page_size);
-	if (pages_count < 0)
-		return pages_count;
+    struct page *pages[MAX_BUFFERS_PER_COMMAND];
 
-	/* Serialize access to the pipe command buffers */
-	if (mutex_lock_interruptible(&pipe->lock))
-		return -ERESTARTSYS;
+    if (pipe->dma &&
+        address >= pipe->dma->vm_start &&
+        address_end < pipe->dma->vm_start + (unsigned long)(pipe->dma->dma_alloc_size)) {
+        unsigned long off = address - pipe->dma->vm_start;
+        unsigned long sz = address_end - address;
 
-	populate_rw_params(pages, pages_count, address, address_end,
-		first_page, last_page, iter_last_page_size, is_write,
-		pipe->command_buffer);
+        // printk(KERN_ERR "%s: warning: trying to xfer (write=%d) [0x%lx 0x%lx](%lu) v[0x%lx 0x%lx] p[0x%llx 0x%llx] (%llu) vm_start 0x%lx\n", __FUNCTION__, is_write, address, address_end, address_end - address, pipe->dma->vm_start, pipe->dma->vm_start + (u32)pipe->dma->dma_alloc_size, pipe->dma->phys_begin, pipe->dma->phys_begin + pipe->dma->dma_alloc_size, pipe->dma->dma_alloc_size, pipe->dma->vm_start);
+        // printk(KERN_ERR "%s: using DMA\n", __FUNCTION__);
+        /* Serialize access to the pipe command buffers */
+        if (mutex_lock_interruptible(&pipe->lock))
+            return -ERESTARTSYS;
+        pipe->command_buffer->rw_params.ptrs[0] = (pipe->dma->phys_begin + off);
+        pipe->command_buffer->rw_params.sizes[0] = sz;
+        pipe->command_buffer->rw_params.buffers_count = 1;
+        *status = goldfish_pipe_cmd_locked(pipe,
+                is_write ? PIPE_CMD_WRITE : PIPE_CMD_READ);
+        *consumed_size = pipe->command_buffer->rw_params.consumed_size;
+        // printk(KERN_ERR "%s: donewith rw cmd\n", __FUNCTION__);
+        mutex_unlock(&pipe->lock);
+    } else {
+        // printk(KERN_ERR "%s: pinning user pages\n", __FUNCTION__);
+        unsigned long first_page = address & PAGE_MASK;
+        unsigned int iter_last_page_size;
+        int pages_count = pin_user_pages(first_page, last_page,
+                last_page_size, is_write,
+                pages, &iter_last_page_size);
+        if (pages_count < 0)
+            return pages_count;
 
-	/* Transfer the data */
-	*status = goldfish_pipe_cmd_locked(pipe,
-						is_write ? PIPE_CMD_WRITE : PIPE_CMD_READ);
+        /* Serialize access to the pipe command buffers */
+        if (mutex_lock_interruptible(&pipe->lock))
+            return -ERESTARTSYS;
 
-	*consumed_size = pipe->command_buffer->rw_params.consumed_size;
+        populate_rw_params(pages, pages_count, address, address_end,
+                first_page, last_page, iter_last_page_size, is_write,
+                pipe->command_buffer);
 
-	mutex_unlock(&pipe->lock);
+        /* Transfer the data */
+        *status = goldfish_pipe_cmd_locked(pipe,
+                is_write ? PIPE_CMD_WRITE : PIPE_CMD_READ);
 
-	release_user_pages(pages, pages_count, is_write, *consumed_size);
+        *consumed_size = pipe->command_buffer->rw_params.consumed_size;
+
+        mutex_unlock(&pipe->lock);
+
+        release_user_pages(pages, pages_count, is_write, *consumed_size);
+    }
 
 	return 0;
 }
@@ -393,8 +418,14 @@ static ssize_t goldfish_pipe_read_write(struct file *filp,
 		return 0;
 	/* Check the buffer range for access */
 	if (unlikely(!access_ok(is_write ? VERIFY_WRITE : VERIFY_READ,
-			buffer, bufflen)))
+			buffer, bufflen))) {
+        if (is_write) {
+        printk(KERN_ERR "Cannot access buff 0x%p for write\n", buffer);
+        } else {
+        printk(KERN_ERR "Cannot access buff 0x%p for read\n", buffer);
+        }
 		return -EFAULT;
+    }
 
 	address = (unsigned long)buffer;
 	address_end = address + bufflen;
@@ -450,6 +481,10 @@ static ssize_t goldfish_pipe_read_write(struct file *filp,
 
 	if (count > 0)
 		return count;
+
+    if (!is_write && pipe->dma) {
+        printk(KERN_ERR "%s: is a dma read! count: %d bufflen: %zu %zd\n", __FUNCTION__, count, bufflen, bufflen);
+    }
 	return ret;
 }
 
@@ -735,23 +770,31 @@ err_pipe:
 	return status;
 }
 
+static void goldfish_pipe_dma_free_region(struct goldfish_pipe* pipe) {
+	struct goldfish_dma_context* dma = pipe->dma;
+    if (dma->dma_vaddr) {
+        pipe->command_buffer->dma_maphost_params.dma_paddr = dma->phys_begin;
+        pipe->command_buffer->dma_maphost_params.sz = dma->dma_alloc_size;
+        goldfish_pipe_cmd(pipe, PIPE_CMD_DMA_UNMAPHOST);
+        DPRINT("Unmapped dma @ hsv 0x%llx\n", dma->phys_begin);
+        DPRINT("dma @ 0x%llx deleting...\n", dma->phys_begin);
+        dma_free_coherent(
+                dma->pdev_dev,
+                dma->dma_alloc_size,
+                dma->dma_vaddr,
+                dma->phys_begin);
+        dma_state->alloc_total -= dma->dma_alloc_size;
+    }
+    dma->dma_vaddr = NULL;
+    dma->dma_alloc_size = 0;
+}
+
 static void goldfish_pipe_dma_release(struct goldfish_pipe* pipe) {
 	struct goldfish_dma_context* dma = pipe->dma;
 	if (dma) {
 		mutex_lock(&dma->mutex_lock);
 		if (dma->dma_vaddr) {
-			DPRINT("Last ref for dma region @ 0x%llx\n", dma->phys_begin);
-			pipe->command_buffer->dma_maphost_params.dma_paddr = dma->phys_begin;
-			pipe->command_buffer->dma_maphost_params.sz = dma->dma_size;
-			goldfish_pipe_cmd(pipe, PIPE_CMD_DMA_UNMAPHOST);
-			DPRINT("Unmapped dma @ hsv 0x%llx\n", dma->phys_begin);
-			DPRINT("dma @ 0x%llx deleting...\n", dma->phys_begin);
-			dma_free_coherent(
-					dma->pdev_dev,
-					dma->dma_size,
-					dma->dma_vaddr,
-					dma->phys_begin);
-			dma_state->alloc_total -= dma->dma_size;
+            goldfish_pipe_dma_free_region(pipe);
 		}
 		DPRINT("after delete of dma @ 0x%llx: alloc total %llu\n",
 				dma->phys_begin, dma_state->alloc_total);
@@ -830,11 +873,14 @@ static void goldfish_pipe_dma_alloc_locked(struct goldfish_pipe* pipe) {
 
 	dma = pipe->dma;
 
-	if (dma->dma_vaddr) {
-		DPRINT("%s: already alloced, return.\n",
-			__FUNCTION__);
-		return;
+	if (dma->dma_vaddr && !dma->needs_realloc) {
+		DPRINT("%s: already alloced. return.\n", __FUNCTION__);
+        return;
 	}
+
+    if (dma->needs_realloc) {
+        goldfish_pipe_dma_free_region(pipe);
+    }
 
 	dma->phys_begin = 0;
 	BUG_ON(sizeof(dma_addr_t) > sizeof(u64)); /* Only support up to 64-bit dma_addr_t's */
@@ -846,19 +892,20 @@ static void goldfish_pipe_dma_alloc_locked(struct goldfish_pipe* pipe) {
 				GFP_KERNEL);
 	BUG_ON(!dma->dma_vaddr);
 
-	dma->phys_end = dma->phys_begin + dma->dma_size;
+    dma->dma_alloc_size = dma->dma_size;
+	dma->phys_end = dma->phys_begin + dma->dma_alloc_size;
 	dma->pfn = dma->phys_begin >> PAGE_SHIFT;
-	dma_state->alloc_total += dma->dma_size;
+	dma_state->alloc_total += dma->dma_alloc_size;
 
 	DPRINT("%s: got v/p addrs "
 			"0x%p 0x%llx sz %llu total alloc %llu\n",
 			__FUNCTION__,
 			dma->dma_vaddr,
 			dma->phys_begin,
-			dma->dma_size,
+			dma->dma_alloc_size,
 			dma_state->alloc_total);
 	pipe->command_buffer->dma_maphost_params.dma_paddr = dma->phys_begin;
-	pipe->command_buffer->dma_maphost_params.sz = dma->dma_size;
+	pipe->command_buffer->dma_maphost_params.sz = dma->dma_alloc_size;
 	goldfish_pipe_cmd_locked(pipe, PIPE_CMD_DMA_MAPHOST);
 }
 
@@ -900,8 +947,9 @@ static int goldfish_dma_mmap(struct file* filp, struct vm_area_struct* vma) {
 	}
 
 	vma->vm_ops = &goldfish_dma_vm_ops;
-	DPRINT("goldfish_dma_mmap for host vaddr 0x%llx succeeded\n",
-			dma->phys_begin);
+	DPRINT("goldfish_dma_mmap for host vaddr 0x%llx succeeded (vm start 0x%lx)\n",
+			dma->phys_begin, vma->vm_start);
+    dma->vm_start = vma->vm_start;
 
 	mutex_unlock(&dma->mutex_lock);
 	return 0;
@@ -914,20 +962,34 @@ static void goldfish_pipe_dma_create_region(
 	struct goldfish_dma_context* dma;
 
 	mutex_lock(&pipe->lock);
-	pipe->dma =
-		kzalloc(sizeof(struct goldfish_dma_context), GFP_KERNEL);
-	pipe->dma->pdev_dev = pipe->dev->pdev_dev;
-	pipe->dma->dma_vaddr = NULL;
-	pipe->dma->dma_size = 0;
-	pipe->dma->phys_begin = 0;
-	pipe->dma->phys_end = 0;
-	pipe->dma->locked = false;
+    if (!pipe->dma) {
+        pipe->dma =
+            kzalloc(sizeof(struct goldfish_dma_context), GFP_KERNEL);
+        pipe->dma->pdev_dev = pipe->dev->pdev_dev;
+        pipe->dma->dma_vaddr = NULL;
+        pipe->dma->dma_size = 0;
+        pipe->dma->dma_alloc_size = 0;
+        pipe->dma->phys_begin = 0;
+        pipe->dma->phys_end = 0;
+        pipe->dma->locked = false;
 
-	dma = pipe->dma;
-	dma->dma_size = size;
-
+        dma = pipe->dma;
+        dma->dma_size = size;
+    }
 	mutex_init(&dma->mutex_lock);
 	mutex_unlock(&pipe->lock);
+}
+
+static void goldfish_pipe_dma_recreate_region(
+        struct goldfish_pipe* pipe,
+        uint64_t size) {
+    if (!pipe->dma) {
+        goldfish_pipe_dma_create_region(pipe, size);
+    }
+    mutex_lock(&pipe->dma->mutex_lock);
+    pipe->dma->needs_realloc = true;
+    pipe->dma->dma_size = size;
+    mutex_unlock(&pipe->dma->mutex_lock);
 }
 
 static long goldfish_dma_ioctl(struct file *file,
@@ -987,6 +1049,15 @@ static long goldfish_dma_ioctl(struct file *file,
 			return -EFAULT;
 		}
 		goldfish_pipe_dma_create_region(pipe, ioctl_data.size);
+		return 0;
+	case GOLDFISH_DMA_IOC_RECREATE_REGION:
+		DPRINT("DMA_RECREATE_REGION for pipe 0x%p\n", pipe);
+		if (!is_page_size_multiple(ioctl_data.size)) {
+			ERR("DMA_RECREATE_REGION: %llu not a multiple of page size!\n",
+				ioctl_data.size);
+			return -EFAULT;
+		}
+		goldfish_pipe_dma_recreate_region(pipe, ioctl_data.size);
 		return 0;
 	default:
 		return -ENOTTY;

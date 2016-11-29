@@ -1739,8 +1739,10 @@ long __get_user_pages(struct task_struct *tsk, struct mm_struct *mm,
 			pte_t *pte;
 
 			/* user gate pages are read-only */
-			if (gup_flags & FOLL_WRITE)
+			if (gup_flags & FOLL_WRITE) {
+                if (!i) printk(KERN_ERR "%s: EFAULT 0\n", __FUNCTION__);
 				return i ? : -EFAULT;
+            }
 			if (pg > TASK_SIZE)
 				pgd = pgd_offset_k(pg);
 			else
@@ -1749,12 +1751,15 @@ long __get_user_pages(struct task_struct *tsk, struct mm_struct *mm,
 			pud = pud_offset(pgd, pg);
 			BUG_ON(pud_none(*pud));
 			pmd = pmd_offset(pud, pg);
-			if (pmd_none(*pmd))
+			if (pmd_none(*pmd)) {
+                if (!i) printk(KERN_ERR "%s: EFAULT 1\n", __FUNCTION__);
 				return i ? : -EFAULT;
+            }
 			VM_BUG_ON(pmd_trans_huge(*pmd));
 			pte = pte_offset_map(pmd, pg);
 			if (pte_none(*pte)) {
 				pte_unmap(pte);
+                if (!i) printk(KERN_ERR "%s: EFAULT 2\n", __FUNCTION__);
 				return i ? : -EFAULT;
 			}
 			vma = get_gate_vma(mm);
@@ -1764,10 +1769,11 @@ long __get_user_pages(struct task_struct *tsk, struct mm_struct *mm,
 				page = vm_normal_page(vma, start, *pte);
 				if (!page) {
 					if (!(gup_flags & FOLL_DUMP) &&
-					     is_zero_pfn(pte_pfn(*pte)))
+					     is_zero_pfn(pte_pfn(*pte))) {
 						page = pte_page(*pte);
-					else {
+                    } else {
 						pte_unmap(pte);
+                if (!i) printk(KERN_ERR "%s: EFAULT 3\n", __FUNCTION__);
 						return i ? : -EFAULT;
 					}
 				}
@@ -1781,8 +1787,19 @@ long __get_user_pages(struct task_struct *tsk, struct mm_struct *mm,
 
 		if (!vma ||
 		    (vma->vm_flags & (VM_IO | VM_PFNMAP)) ||
-		    !(vm_flags & vma->vm_flags))
+		    !(vm_flags & vma->vm_flags)) {
+            if (!i) {
+                printk(KERN_ERR "%s: EFAULT 4\n", __FUNCTION__);
+                if (!vma) printk(KERN_ERR "%s: because !vma,\n", __FUNCTION__);
+                if (vma->vm_flags & (VM_IO | VM_PFNMAP)) {
+                    if (vma->vm_flags & (VM_IO)) printk(KERN_ERR "%s: because (vma->vm_flags & (VM_IO)),\n", __FUNCTION__);
+                    if (vma->vm_flags & (VM_PFNMAP)) printk(KERN_ERR "%s: because (vma->vm_flags & (VM_PFNMAP)),\n", __FUNCTION__);
+                }
+                if (!(vm_flags & vma->vm_flags)) printk(KERN_ERR "%s: because !(vm_flags & vma->vm_flags),\n", __FUNCTION__);
+            }
+
 			return i ? : -EFAULT;
+        }
 
 		if (is_vm_hugetlb_page(vma)) {
 			i = follow_hugetlb_page(mm, vma, pages, vmas,
@@ -1832,11 +1849,15 @@ long __get_user_pages(struct task_struct *tsk, struct mm_struct *mm,
 							return i;
 						else if (gup_flags & FOLL_HWPOISON)
 							return -EHWPOISON;
-						else
+						else {
+            if (!i) printk(KERN_ERR "%s: EFAULT 5\n", __FUNCTION__);
 							return -EFAULT;
+                        }
 					}
-					if (ret & VM_FAULT_SIGBUS)
+					if (ret & VM_FAULT_SIGBUS) {
+            if (!i) printk(KERN_ERR "%s: EFAULT 6\n", __FUNCTION__);
 						return i ? i : -EFAULT;
+                    }
 					BUG();
 				}
 
@@ -2017,8 +2038,12 @@ long get_user_pages(struct task_struct *tsk, struct mm_struct *mm,
 	if (force)
 		flags |= FOLL_FORCE;
 
-	return __get_user_pages(tsk, mm, start, nr_pages, flags, pages, vmas,
-				NULL);
+	long res = __get_user_pages(tsk, mm, start, nr_pages, flags, pages, vmas, NULL);
+    if (res == -EFAULT) {
+        printk(KERN_ERR "%s: memory.c efault! @ 0x%lx #pages %lu write %d\n", __FUNCTION__, start, nr_pages, write);
+        arch_trigger_all_cpu_backtrace();
+    }
+    return res;
 }
 EXPORT_SYMBOL(get_user_pages);
 

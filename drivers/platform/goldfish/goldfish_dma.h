@@ -113,6 +113,7 @@ struct goldfish_dma_context {
 	struct device* pdev_dev; /* pointer to feed to dma_***_coherent */
 	void* dma_vaddr; /* kernel vaddr of dma region */
 	u64 dma_size; /* size of dma region */
+	u64 dma_alloc_size; /* size of dma region currently allocated */
 	u64 phys_begin; /* paddr of dma region */
 	unsigned long pfn; /* pfn of dma region */
 	u64 phys_end; /* paddr of dma region + dma_size */
@@ -121,6 +122,8 @@ struct goldfish_dma_context {
 	  * It protects the entire goldfish dma surface area:
 	  * ioctl, mmap, and munmap.*/
 	struct mutex mutex_lock;
+    bool needs_realloc; /* whether or not this region needs to be alloced again */
+    unsigned long vm_start; /* guest process's (singular for now!) vaddr mapping to this region */
 };
 
 struct goldfish_dma_ioctl_info {
@@ -140,5 +143,6 @@ struct goldfish_dma_ioctl_info {
 #define GOLDFISH_DMA_IOC_UNLOCK			_IOWR(GOLDFISH_DMA_IOC_MAGIC, 1, struct goldfish_dma_ioctl_info)
 #define GOLDFISH_DMA_IOC_GETOFF			_IOWR(GOLDFISH_DMA_IOC_MAGIC, 2, struct goldfish_dma_ioctl_info)
 #define GOLDFISH_DMA_IOC_CREATE_REGION	_IOWR(GOLDFISH_DMA_IOC_MAGIC, 3, struct goldfish_dma_ioctl_info)
+#define GOLDFISH_DMA_IOC_RECREATE_REGION	_IOWR(GOLDFISH_DMA_IOC_MAGIC, 4, struct goldfish_dma_ioctl_info)
 
 #endif /* GOLDFISH_DMA_H */

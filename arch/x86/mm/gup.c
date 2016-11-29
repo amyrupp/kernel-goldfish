@@ -388,6 +388,9 @@ slow_irqon:
 				ret += nr;
 		}
 
+        if (ret == -EFAULT) {
+            printk(KERN_ERR "EFAULT in get_user_pages_fast!\n");
+        }
 		return ret;
 	}
 }

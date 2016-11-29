@@ -182,6 +182,7 @@ long __get_user_pages(struct task_struct *tsk, struct mm_struct *mm,
 	return i;
 
 finish_or_fault:
+    if (i) printk(KERN_ERR "%s: FINISH OR FAULT...\n", __FUNCTION__);
 	return i ? : -EFAULT;
 }
 
@@ -204,8 +205,11 @@ long get_user_pages(struct task_struct *tsk, struct mm_struct *mm,
 	if (force)
 		flags |= FOLL_FORCE;
 
-	return __get_user_pages(tsk, mm, start, nr_pages, flags, pages, vmas,
-				NULL);
+	int res = __get_user_pages(tsk, mm, start, nr_pages, flags, pages, vmas, NULL);
+    if (res == -EFAULT) {
+        printk(KERN_ERR "%s: asdf efault\n", __FUNCTION__);
+    }
+    return res;
 }
 EXPORT_SYMBOL(get_user_pages);
 
