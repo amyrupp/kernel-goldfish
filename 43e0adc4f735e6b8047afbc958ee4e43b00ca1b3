@@ -152,6 +152,30 @@
     },
     {
       "key": {
+        "uuid": "d01acc56_16911d31",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-11-29T20:25:48Z",
+      "side": 1,
+      "message": "Tried dma_mmap_coherent, nd it works, but I get kernel warnings about how the vm_page_prot flags are unfulfillable \"req uncached-mins, got write-back\" so sticking with remap_pfn_range for now.",
+      "parentUuid": "466e220f_1cf6fdb9",
+      "range": {
+        "startLine": 764,
+        "startChar": 2,
+        "endLine": 764,
+        "endChar": 17
+      },
+      "revId": "43e0adc4f735e6b8047afbc958ee4e43b00ca1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6e9326b_258678ae",
         "filename": "drivers/platform/goldfish/goldfish_pipe.c",
         "patchSetId": 11
