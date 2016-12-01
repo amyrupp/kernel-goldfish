@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Yurii Zubrytskyi <zyy@google.com>
+Verified+1: David Turner <digit@google.com>
+Submitted-by: David Turner <digit@google.com>
+Submitted-at: Thu, 01 Dec 2016 14:56:01 +0000
+Reviewed-on: https://android-review.googlesource.com/307649
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.10
