@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cd60731e_2dd0e1b6",
+        "filename": "drivers/platform/goldfish/goldfish_dma.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "I\u0027m curious if you need all of these in the header",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dd83b0a_7180f81d",
         "filename": "drivers/platform/goldfish/goldfish_pipe.h",
         "patchSetId": 27
@@ -70,6 +93,24 @@
     },
     {
       "key": {
+        "uuid": "cd60731e_4d70bdfc",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "this is used in both pipe v1 and v2. It should better become |goldfish_pipe_dev| instead",
+      "parentUuid": "0dc44b28_30926637",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6db227c7_ab56f574",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -87,6 +128,98 @@
     },
     {
       "key": {
+        "uuid": "cd60731e_8d7ad5d8",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "should we check and give some error in case it wasn\u0027t locked?",
+      "range": {
+        "startLine": 570,
+        "startChar": 5,
+        "endLine": 570,
+        "endChar": 31
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_ad607126",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "nit: if (!dma) return;\n?",
+      "range": {
+        "startLine": 739,
+        "startChar": 1,
+        "endLine": 740,
+        "endChar": 11
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_ed6a6902",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "do you really need two messages here?",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 57
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_cd8ccdc8",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "looks like you need to set pipe-\u003edma to NULL here",
+      "range": {
+        "startLine": 760,
+        "startChar": 2,
+        "endLine": 760,
+        "endChar": 13
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dc11b20_c909f1de",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -98,6 +231,75 @@
       "writtenOn": "2016-12-01T15:28:36Z",
       "side": 1,
       "message": "very nice comment, thanks ! :)",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_6d55b93d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "this is a runtime check. Should we move it to the driver initialization?",
+      "range": {
+        "startLine": 840,
+        "startChar": 1,
+        "endLine": 840,
+        "endChar": 87
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_ad04f136",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "this _locked() suffix is about the pipe device mutex, not dma mutex.\nWe need to be holding that mutex for a command as command uses some shared buffers, and if other thread tries to run its own command, it may overwrite the buffers.",
+      "range": {
+        "startLine": 862,
+        "startChar": 18,
+        "endLine": 862,
+        "endChar": 25
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_0d640528",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "does this check really require mutex?",
+      "range": {
+        "startLine": 876,
+        "startChar": 1,
+        "endLine": 876,
+        "endChar": 44
+      },
       "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -138,6 +340,75 @@
     },
     {
       "key": {
+        "uuid": "cd60731e_cdf04d23",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "looks like the only thing that needs to be protected is this call here",
+      "range": {
+        "startLine": 886,
+        "startChar": 1,
+        "endLine": 886,
+        "endChar": 31
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_cd84cd61",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "you can alloc before the mutex_lock() call into |dma|, check for NULL there, and only lock if it succeeded. Lock is only needed to assign into |pipe-\u003edma|",
+      "range": {
+        "startLine": 918,
+        "startChar": 2,
+        "endLine": 918,
+        "endChar": 59
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_2d1f4179",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "nit: these are already set to 0 in kzalloc()",
+      "range": {
+        "startLine": 920,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 27
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4db723b6_27055ac4",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -149,6 +420,29 @@
       "writtenOn": "2016-12-01T15:28:36Z",
       "side": 1,
       "message": "nit: move this after the kzalloc to simplify the lines above :)",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_8d2495c6",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "even this can go out of |pipe-\u003elock|",
+      "range": {
+        "startLine": 929,
+        "startChar": 1,
+        "endLine": 929,
+        "endChar": 30
+      },
       "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -235,6 +529,121 @@
       "side": 1,
       "message": "Yeah I wasn\u0027t very clear on this (both how mb\u0027s are supposed to be used and why we are doing it without locks). Mainly since testing so far has showed that lines 958-964 are pretty much never taken (DMA region in its current use, the thread/process that wants to take it gets it ~100% uncontested). So, thanks for bringing this up :)\n\nHere is my thinking so far:\n\nsmp_mb is supposed to make sure that cpu 1 in this code has the latest version of pipe-\u003eflags / dma-\u003elocked in situations like when cpu 2 has just written new vals to them.\n\nWhy not lock pipe instead to get the locking effect for the region? It\u0027s possible for one process to lock the mutex and another process to unlock it. Namely, for efficiency reasons we allow the guest to lock the region and the host to unlock it. If the host is unlocking it, that is through IRQ and process of the goldfish pipe tasklet that handles interrupts, so just calling mutex unlock from that process doesn\u0027t seem like it\u0027d work (in fact I think I tried that at first and got a deadlock since the process originally taking the lock got stuck next pass).\n\nSo, smp_mb. Yeah I see now how to properly use it, all the unlock ops need a smp_mb as well. WIP (I\u0027m reading through other drivers as examples; drivers/hv/ring_buffer.c seems a good one)",
       "parentUuid": "adbc1f98_caf243b9",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_6d42d95d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "AFAIK this is supposed to be used only in a way wait_for_host_signal() uses it\n\n\twhile (test_bit(wakeBit, \u0026pipe-\u003eflags)) {\n\t\tif (wait_event_interruptible(\n\t\t\t\tpipe-\u003ewake_queue,\n\t\t\t\t!test_bit(wakeBit, \u0026pipe-\u003eflags)))\n\t\t\treturn -ERESTARTSYS;\n\n\t\tif (test_bit(BIT_CLOSED_ON_HOST, \u0026pipe-\u003eflags))\n\t\t\treturn -EIO;\n\t}",
+      "range": {
+        "startLine": 959,
+        "startChar": 3,
+        "endLine": 964,
+        "endChar": 4
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_4d91dda3",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "do we support a usecase when one guest thread calls \u0027lock\u0027 and goes into a waiting state; then another _guest_ thread calls \u0027unlock\u0027. If we do then please signal the event here, otherwise the first thread won\u0027t ever wake",
+      "range": {
+        "startLine": 969,
+        "startChar": 6,
+        "endLine": 969,
+        "endChar": 29
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_0d51a526",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "some debug message at least in case we tried to unlock a non-locked dma?",
+      "range": {
+        "startLine": 971,
+        "startChar": 0,
+        "endLine": 971,
+        "endChar": 22
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_2d96219d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "or EINVAL?",
+      "range": {
+        "startLine": 987,
+        "startChar": 11,
+        "endLine": 987,
+        "endChar": 17
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_6d90199e",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2016-12-01T17:46:55Z",
+      "side": 1,
+      "message": "nit: please use |pdev_dev| here and later",
+      "range": {
+        "startLine": 1020,
+        "startChar": 28,
+        "endLine": 1020,
+        "endChar": 38
+      },
       "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
