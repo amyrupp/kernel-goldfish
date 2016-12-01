@@ -220,6 +220,24 @@
       "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_42f6ccba",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-01T16:19:05Z",
+      "side": 1,
+      "message": "Yeah I wasn\u0027t very clear on this (both how mb\u0027s are supposed to be used and why we are doing it without locks). Mainly since testing so far has showed that lines 958-964 are pretty much never taken (DMA region in its current use, the thread/process that wants to take it gets it ~100% uncontested). So, thanks for bringing this up :)\n\nHere is my thinking so far:\n\nsmp_mb is supposed to make sure that cpu 1 in this code has the latest version of pipe-\u003eflags / dma-\u003elocked in situations like when cpu 2 has just written new vals to them.\n\nWhy not lock pipe instead to get the locking effect for the region? It\u0027s possible for one process to lock the mutex and another process to unlock it. Namely, for efficiency reasons we allow the guest to lock the region and the host to unlock it. If the host is unlocking it, that is through IRQ and process of the goldfish pipe tasklet that handles interrupts, so just calling mutex unlock from that process doesn\u0027t seem like it\u0027d work (in fact I think I tried that at first and got a deadlock since the process originally taking the lock got stuck next pass).\n\nSo, smp_mb. Yeah I see now how to properly use it, all the unlock ops need a smp_mb as well. WIP (I\u0027m reading through other drivers as examples; drivers/hv/ring_buffer.c seems a good one)",
+      "parentUuid": "adbc1f98_caf243b9",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
