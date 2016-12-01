@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dd83b0a_7180f81d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "nit: formatting: missing leading tabs.",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adbc1f98_ea0627ce",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "nit: why the weird naming? What about:\n\n  PIPE_CMD_DMA_{MAP,UNMAP}_HOST\n\nor even:\n\n  PIPE_CMD_DMA_HOST_{MAP,UNMAP}\n\n?",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dd83b0a_317a7062",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "nit: second tab here is extra.",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dc44b28_30926637",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "nit: should this be static to avoid polluting the global namespace ?",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db227c7_ab56f574",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "Please remove this global variable (e.g. put it into the goldfish_pipe_dev). It looks like this is only used to print total allocation sizes when debugging is enabled, so no need to pollute the globals with it.",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc11b20_c909f1de",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "very nice comment, thanks ! :)",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adbc1f98_8aec4bd9",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "Maybe return -EINVAL instead here?",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdc95346_6e756feb",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "nit: s/alloced/allocated/ :)",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4db723b6_27055ac4",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "nit: move this after the kzalloc to simplify the lines above :)",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dc44b28_90879af9",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "nit: for the kernel coding style, put the star next to the variable name (I know this sucks).",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dd83b0a_d18e844e",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "nit: space between goldfish_pipe and *",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dd9470d_f0106015",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "please check that dma is not NULL here, otherwise you would provide a simple way for userland to crash the kernel :-/",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adbc1f98_caf243b9",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-12-01T15:28:36Z",
+      "side": 1,
+      "message": "mmm, an explicit memory barrier. Can you clarify what this is supposed to protect against. It looks like this is related to the atomic bit operations on |pipe-\u003eflags|, but I can only assume for this code to work that |pipe-\u003emutex| is already locked, so I\u0027m not sure why this is necessary?\n\nAlso there doesn\u0027t seem to be any memory barrier after line 972 below, though that\u0027s what you would expect to implement a proper acquire/release pair.",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
