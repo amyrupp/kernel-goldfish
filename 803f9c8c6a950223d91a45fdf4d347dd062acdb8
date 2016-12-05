@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_afcc1ac7",
+        "filename": "drivers/platform/goldfish/goldfish_dma.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_2dd0e1b6",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dd83b0a_7180f81d",
         "filename": "drivers/platform/goldfish/goldfish_pipe.h",
         "patchSetId": 27
@@ -36,6 +60,24 @@
       "writtenOn": "2016-12-01T15:28:36Z",
       "side": 1,
       "message": "nit: formatting: missing leading tabs.",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_cf8aae6c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd83b0a_7180f81d",
       "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_af8f7a7a",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbc1f98_ea0627ce",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dd83b0a_317a7062",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -70,6 +130,24 @@
       "writtenOn": "2016-12-01T15:28:36Z",
       "side": 1,
       "message": "nit: second tab here is extra.",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_8f85d65c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd83b0a_317a7062",
       "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -111,6 +189,42 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_4f7fde7e",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dc44b28_30926637",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_6f82a254",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_4d70bdfc",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6db227c7_ab56f574",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -128,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_cfc74ea4",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6db227c7_ab56f574",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_8d7ad5d8",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -139,6 +271,30 @@
       "writtenOn": "2016-12-01T17:46:55Z",
       "side": 1,
       "message": "should we check and give some error in case it wasn\u0027t locked?",
+      "range": {
+        "startLine": 570,
+        "startChar": 5,
+        "endLine": 570,
+        "endChar": 31
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_8f8f164a",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_8d7ad5d8",
       "range": {
         "startLine": 570,
         "startChar": 5,
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_cfa06edb",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_ad607126",
+      "range": {
+        "startLine": 739,
+        "startChar": 1,
+        "endLine": 740,
+        "endChar": 11
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_ed6a6902",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -185,6 +365,30 @@
       "writtenOn": "2016-12-01T17:46:55Z",
       "side": 1,
       "message": "do you really need two messages here?",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 57
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_afa53ae9",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_ed6a6902",
       "range": {
         "startLine": 747,
         "startChar": 0,
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_8fbb960c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_cd8ccdc8",
+      "range": {
+        "startLine": 760,
+        "startChar": 2,
+        "endLine": 760,
+        "endChar": 13
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dc11b20_c909f1de",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -237,6 +465,24 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_6fb8620f",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8dc11b20_c909f1de",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_6d55b93d",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -248,6 +494,30 @@
       "writtenOn": "2016-12-01T17:46:55Z",
       "side": 1,
       "message": "this is a runtime check. Should we move it to the driver initialization?",
+      "range": {
+        "startLine": 840,
+        "startChar": 1,
+        "endLine": 840,
+        "endChar": 87
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_4fb59e15",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_6d55b93d",
       "range": {
         "startLine": 840,
         "startChar": 1,
@@ -283,6 +553,30 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_2fb26a2f",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_ad04f136",
+      "range": {
+        "startLine": 862,
+        "startChar": 18,
+        "endLine": 862,
+        "endChar": 25
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_0d640528",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -294,6 +588,30 @@
       "writtenOn": "2016-12-01T17:46:55Z",
       "side": 1,
       "message": "does this check really require mutex?",
+      "range": {
+        "startLine": 876,
+        "startChar": 1,
+        "endLine": 876,
+        "endChar": 44
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_0f0c4620",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_0d640528",
       "range": {
         "startLine": 876,
         "startChar": 1,
@@ -323,6 +641,24 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_ef10d239",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbc1f98_8aec4bd9",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdc95346_6e756feb",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -340,6 +676,24 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_cf150e28",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc95346_6e756feb",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_cdf04d23",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -351,6 +705,30 @@
       "writtenOn": "2016-12-01T17:46:55Z",
       "side": 1,
       "message": "looks like the only thing that needs to be protected is this call here",
+      "range": {
+        "startLine": 886,
+        "startChar": 1,
+        "endLine": 886,
+        "endChar": 31
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_af1ada53",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_cdf04d23",
       "range": {
         "startLine": 886,
         "startChar": 1,
@@ -386,6 +764,30 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_8f0036e4",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_cd84cd61",
+      "range": {
+        "startLine": 918,
+        "startChar": 2,
+        "endLine": 918,
+        "endChar": 59
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_2d1f4179",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -397,6 +799,30 @@
       "writtenOn": "2016-12-01T17:46:55Z",
       "side": 1,
       "message": "nit: these are already set to 0 in kzalloc()",
+      "range": {
+        "startLine": 920,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 27
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_2f070afa",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_2d1f4179",
       "range": {
         "startLine": 920,
         "startChar": 0,
@@ -426,6 +852,24 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_0ff566d4",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4db723b6_27055ac4",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_8d2495c6",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -437,6 +881,30 @@
       "writtenOn": "2016-12-01T17:46:55Z",
       "side": 1,
       "message": "even this can go out of |pipe-\u003elock|",
+      "range": {
+        "startLine": 929,
+        "startChar": 1,
+        "endLine": 929,
+        "endChar": 30
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_eff9f2cf",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_8d2495c6",
       "range": {
         "startLine": 929,
         "startChar": 1,
@@ -466,6 +934,24 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_cfee2e04",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dc44b28_90879af9",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dd83b0a_d18e844e",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -483,6 +969,24 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_aff3faed",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd83b0a_d18e844e",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6dd9470d_f0106015",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -494,6 +998,24 @@
       "writtenOn": "2016-12-01T15:28:36Z",
       "side": 1,
       "message": "please check that dma is not NULL here, otherwise you would provide a simple way for userland to crash the kernel :-/",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_8fe956fc",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd9470d_f0106015",
       "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -535,6 +1057,24 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_6fe6222c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_42f6ccba",
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_6d42d95d",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -546,6 +1086,30 @@
       "writtenOn": "2016-12-01T17:46:55Z",
       "side": 1,
       "message": "AFAIK this is supposed to be used only in a way wait_for_host_signal() uses it\n\n\twhile (test_bit(wakeBit, \u0026pipe-\u003eflags)) {\n\t\tif (wait_event_interruptible(\n\t\t\t\tpipe-\u003ewake_queue,\n\t\t\t\t!test_bit(wakeBit, \u0026pipe-\u003eflags)))\n\t\t\treturn -ERESTARTSYS;\n\n\t\tif (test_bit(BIT_CLOSED_ON_HOST, \u0026pipe-\u003eflags))\n\t\t\treturn -EIO;\n\t}",
+      "range": {
+        "startLine": 959,
+        "startChar": 3,
+        "endLine": 964,
+        "endChar": 4
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_4fe35e1a",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_6d42d95d",
       "range": {
         "startLine": 959,
         "startChar": 3,
@@ -581,6 +1145,30 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_2fe02a0b",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_4d91dda3",
+      "range": {
+        "startLine": 969,
+        "startChar": 6,
+        "endLine": 969,
+        "endChar": 29
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_0d51a526",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -592,6 +1180,30 @@
       "writtenOn": "2016-12-01T17:46:55Z",
       "side": 1,
       "message": "some debug message at least in case we tried to unlock a non-locked dma?",
+      "range": {
+        "startLine": 971,
+        "startChar": 0,
+        "endLine": 971,
+        "endChar": 22
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_0f20c661",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_0d51a526",
       "range": {
         "startLine": 971,
         "startChar": 0,
@@ -627,6 +1239,30 @@
     },
     {
       "key": {
+        "uuid": "6d06a7a0_ef245277",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_2d96219d",
+      "range": {
+        "startLine": 987,
+        "startChar": 11,
+        "endLine": 987,
+        "endChar": 17
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_6d90199e",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 27
@@ -638,6 +1274,30 @@
       "writtenOn": "2016-12-01T17:46:55Z",
       "side": 1,
       "message": "nit: please use |pdev_dev| here and later",
+      "range": {
+        "startLine": 1020,
+        "startChar": 28,
+        "endLine": 1020,
+        "endChar": 38
+      },
+      "revId": "803f9c8c6a950223d91a45fdf4d347dd062acdb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_af2e5a51",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2016-12-05T16:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd60731e_6d90199e",
       "range": {
         "startLine": 1020,
         "startChar": 28,
