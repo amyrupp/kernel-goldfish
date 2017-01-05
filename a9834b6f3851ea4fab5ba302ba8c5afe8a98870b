@@ -141,6 +141,30 @@
       "revId": "a9834b6f3851ea4fab5ba302ba8c5afe8a98870b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_35ff67f4",
+        "filename": "arch/x86/kernel/apic/io_apic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2017-01-05T00:35:29Z",
+      "side": 1,
+      "message": "people use jenkens to run emulator; those machines are generally not beefy; in addition, our buildbots also run emulator inside python script and the problem show up more often when running from python script.",
+      "parentUuid": "77acba9b_f53a4ff3",
+      "range": {
+        "startLine": 2096,
+        "startChar": 10,
+        "endLine": 2096,
+        "endChar": 19
+      },
+      "revId": "a9834b6f3851ea4fab5ba302ba8c5afe8a98870b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
