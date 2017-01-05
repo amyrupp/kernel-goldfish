@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_355e8793",
+        "filename": "arch/x86/kernel/apic/io_apic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2017-01-05T00:15:32Z",
+      "side": 1,
+      "message": "what about limiting the time and failing the boot if it didn\u0027t start in ~second or two? otherwise it might just hang here",
+      "range": {
+        "startLine": 2092,
+        "startChar": 0,
+        "endLine": 2092,
+        "endChar": 15
+      },
+      "revId": "a9834b6f3851ea4fab5ba302ba8c5afe8a98870b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
