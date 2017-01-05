@@ -117,6 +117,30 @@
       "revId": "a9834b6f3851ea4fab5ba302ba8c5afe8a98870b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_f53a4ff3",
+        "filename": "arch/x86/kernel/apic/io_apic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-01-05T00:30:18Z",
+      "side": 1,
+      "message": "I guess they never expect a long delay and it works almost 100% so no one touches it.\n\nIt will delay emulator startup. I hope we just need a little bit more time on those slow machines. If that\u0027s true, 10 ticks vs 100 ticks is barely noticeable to user. For longer delay, we will need a loop.\n\nDo we know why it\u0027s slow and how much slower? They are not super low-end cpus.",
+      "parentUuid": "77acba9b_b53a9724",
+      "range": {
+        "startLine": 2096,
+        "startChar": 10,
+        "endLine": 2096,
+        "endChar": 19
+      },
+      "revId": "a9834b6f3851ea4fab5ba302ba8c5afe8a98870b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
