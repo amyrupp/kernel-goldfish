@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_757c7fd4",
+        "filename": "arch/x86/kernel/apic/io_apic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-01-05T00:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_355e8793",
+      "range": {
+        "startLine": 2092,
+        "startChar": 0,
+        "endLine": 2092,
+        "endChar": 15
+      },
+      "revId": "a9834b6f3851ea4fab5ba302ba8c5afe8a98870b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_155983a2",
         "filename": "arch/x86/kernel/apic/io_apic.c",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2017-01-05T00:19:12Z",
       "side": 1,
       "message": "1. kernel.org:\n\tmdelay is macro wrapper around udelay, to account for\n\tpossible overflow when passing large arguments to udelay.\n\tIn general, use of mdelay is discouraged and code should\n\tbe refactored to allow for the use of msleep.\n\n2. Wouldn\u0027t that delay the startup of the emulator?",
+      "parentUuid": "77acba9b_155983a2",
+      "range": {
+        "startLine": 2096,
+        "startChar": 10,
+        "endLine": 2096,
+        "endChar": 19
+      },
+      "revId": "a9834b6f3851ea4fab5ba302ba8c5afe8a98870b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_156d031d",
+        "filename": "arch/x86/kernel/apic/io_apic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-01-05T00:26:27Z",
+      "side": 1,
+      "message": "Idk, it seems with emulator, machines can get super slow or processes get scheduled super unfavorabley, so the timing constraints in this file generally should not apply.",
       "parentUuid": "77acba9b_155983a2",
       "range": {
         "startLine": 2096,
