@@ -22,6 +22,29 @@
       "revId": "a9834b6f3851ea4fab5ba302ba8c5afe8a98870b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_155983a2",
+        "filename": "arch/x86/kernel/apic/io_apic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-01-05T00:17:09Z",
+      "side": 1,
+      "message": "kernel expects a few ticks in normal case. maybe just increase this to some larger value?",
+      "range": {
+        "startLine": 2096,
+        "startChar": 10,
+        "endLine": 2096,
+        "endChar": 19
+      },
+      "revId": "a9834b6f3851ea4fab5ba302ba8c5afe8a98870b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
