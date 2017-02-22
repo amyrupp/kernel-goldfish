@@ -1,0 +1,9 @@
+Autosubmit+1: Lingfeng Yang <lfy@google.com>
+Verified+1: Bo Hu <bohu@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Jin Qian <jinqian@google.com>
+Submitted-by: Bo Hu <bohu@google.com>
+Submitted-at: Wed, 22 Feb 2017 16:11:33 +0000
+Reviewed-on: https://android-review.googlesource.com/303694
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.10-m-dev
