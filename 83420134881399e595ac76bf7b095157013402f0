@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f9b2ee6_0859c983",
+        "filename": "drivers/platform/goldfish/goldfish_virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2017-03-02T01:09:10Z",
+      "side": 1,
+      "message": "can this be negative?",
+      "revId": "83420134881399e595ac76bf7b095157013402f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da51a983_bc17ce81",
+        "filename": "drivers/platform/goldfish/goldfish_virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2017-03-02T01:09:10Z",
+      "side": 1,
+      "message": "Why not move this condition into the while?\nIs there a guarantee that this condition becomes true?",
+      "revId": "83420134881399e595ac76bf7b095157013402f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee49aada_03f488a3",
+        "filename": "drivers/platform/goldfish/goldfish_virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2017-03-02T01:09:10Z",
+      "side": 1,
+      "message": "It looks like do_ctrl_cmd is accessing file-\u003eprivate_data, causing a read from freed memory.",
+      "revId": "83420134881399e595ac76bf7b095157013402f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5411c7b3_c1bc602e",
+        "filename": "drivers/platform/goldfish/goldfish_virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2017-03-02T01:09:10Z",
+      "side": 1,
+      "message": "In theory this can loop forever as INT_MAX \u003c UINT_MAX.",
+      "range": {
+        "startLine": 175,
+        "startChar": 9,
+        "endLine": 175,
+        "endChar": 10
+      },
+      "revId": "83420134881399e595ac76bf7b095157013402f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95ea26ae_422c7d69",
+        "filename": "drivers/platform/goldfish/goldfish_virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2017-03-02T01:09:10Z",
+      "side": 1,
+      "message": "rc will now contain the value of copy_to_user which can be returned from this function. Is that ok?",
+      "revId": "83420134881399e595ac76bf7b095157013402f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b6e018e_7118b0fd",
+        "filename": "drivers/platform/goldfish/goldfish_virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2017-03-02T01:09:10Z",
+      "side": 1,
+      "message": "size \u003d min(WRITE_BUFSIZE - sizeof(struct vpipe_hdr) * 2, count - done);",
+      "revId": "83420134881399e595ac76bf7b095157013402f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e003c2d1_76fe766f",
+        "filename": "drivers/platform/goldfish/goldfish_virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2017-03-02T01:09:10Z",
+      "side": 1,
+      "message": "who releases g_dev?",
+      "revId": "83420134881399e595ac76bf7b095157013402f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eee9e7b9_fd278a22",
+        "filename": "drivers/platform/goldfish/goldfish_virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2017-03-02T01:09:10Z",
+      "side": 1,
+      "message": "Do we need to check if the allocation succeeded?",
+      "revId": "83420134881399e595ac76bf7b095157013402f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ff56e31_889622c0",
+        "filename": "include/uapi/linux/virtio_ids.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2017-03-02T01:09:10Z",
+      "side": 1,
+      "message": "*pet peeve* this breaks the layout :-)",
+      "revId": "83420134881399e595ac76bf7b095157013402f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
