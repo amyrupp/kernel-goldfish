@@ -38,9 +38,14 @@ static bool __init ms_hyperv_platform(void)
 	cpuid(HYPERV_CPUID_VENDOR_AND_MAX_FUNCTIONS,
 	      &eax, &hyp_signature[0], &hyp_signature[1], &hyp_signature[2]);
 
+//XXX: This is to work around a bug with Intel HAXM running on
+//     top of hyper-V. So disable enlightenment support of Hyper-V.
+#if 0
 	return eax >= HYPERV_CPUID_MIN &&
 		eax <= HYPERV_CPUID_MAX &&
 		!memcmp("Microsoft Hv", hyp_signature, 12);
+#endif
+        return 0;
 }
 
 static cycle_t read_hv_clock(struct clocksource *arg)
