@@ -22,6 +22,30 @@
       "revId": "a55bf7cf80ddc11cad13cb10ab043d0f9872b53f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ed57713_a2eb2544",
+        "filename": "arch/x86/kernel/cpu/mshyperv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2017-03-07T23:56:46Z",
+      "side": 1,
+      "message": "oops, I missed that this is kernel and not the emulator. In the emulator we have a definition of CPU features in target-i386/cpu.c (android32 and android64 cpus)\nDo you know if it could be enough changing the definitions there?",
+      "parentUuid": "1c5a941c_de5f54ce",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "a55bf7cf80ddc11cad13cb10ab043d0f9872b53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
