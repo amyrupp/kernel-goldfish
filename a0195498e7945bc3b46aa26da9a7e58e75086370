@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3faf0b8c_c6a4dd67",
+        "filename": "arch/x86/kernel/cpu/hypervisor.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-03-08T00:38:33Z",
+      "side": 1,
+      "message": "please add a comment around this line for why we need this WAR. Thanks.",
+      "revId": "a0195498e7945bc3b46aa26da9a7e58e75086370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
