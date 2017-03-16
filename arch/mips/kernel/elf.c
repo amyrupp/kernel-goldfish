@@ -156,9 +156,22 @@ int arch_check_elf(void *_ehdr, bool has_interpreter,
 		/* Disallow access to the various FPXX & FP64 ABIs */
 		max_abi = MIPS_ABI_FP_SOFT;
 	} else {
-		/* Default to a mode capable of running code expecting FR=0 */
-		state->overall_fp_mode = cpu_has_mips_r6 ? FP_FRE : FP_FR0;
-
+		/* On r6 all processes run in FR=1 and uses FP_FRE to emulate
+		 * FR=0 in processes with any FP32 code. Otherwise default to
+		 * a mode capable of running code expecting FR=0
+		 */
+		state->overall_fp_mode =
+#if !defined(CONFIG_ANDROID)
+			cpu_has_mips_r6 ? FP_FRE : FP_FR0;
+#else
+		/* On Android, 32r5 also runs all processes in FR=1 mode
+		 * to support MSA libraries at full speed; there are few
+		 * stale FP32 apps and their speed doesn't matter.
+		 * On Non-Android Linux, 32r5 runs FP32 and FPXX processes in
+		 * FR=0 mode like on 32r2 to run FP32 progs at full speed.
+		 */
+			(cpu_has_mips_r6 | cpu_has_msa) ? FP_FRE : FP_FR0;
+#endif
 		/* Allow all ABIs we know about */
 		max_abi = MIPS_ABI_FP_64A;
 	}
