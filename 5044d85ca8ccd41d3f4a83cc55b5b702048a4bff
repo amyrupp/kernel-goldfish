@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e599f7c9_14b67a6a",
+        "filename": "arch/x86/configs/i386_ranchu_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2017-03-24T19:19:19Z",
+      "side": 1,
+      "message": "jin: is this line required ?",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 25
+      },
+      "revId": "5044d85ca8ccd41d3f4a83cc55b5b702048a4bff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
