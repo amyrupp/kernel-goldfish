@@ -16,6 +16,24 @@
       "revId": "18f4e4e995047b52b42619bfd8bf39f3f3c310df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d824f9fb_838e0d5f",
+        "filename": "arch/x86/configs/i386_ranchu_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2017-03-24T21:11:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d05f9c9f_db38725a",
+      "revId": "18f4e4e995047b52b42619bfd8bf39f3f3c310df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
