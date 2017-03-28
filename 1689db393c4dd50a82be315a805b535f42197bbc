@@ -22,6 +22,30 @@
       "revId": "1689db393c4dd50a82be315a805b535f42197bbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36d5ad82_fb19d15a",
+        "filename": "arch/arm/configs/ranchu_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-03-28T18:46:33Z",
+      "side": 1,
+      "message": "Damnit, totaly missed the rotary device. Good catch",
+      "parentUuid": "c00171a4_66cda600",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 31
+      },
+      "revId": "1689db393c4dd50a82be315a805b535f42197bbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
