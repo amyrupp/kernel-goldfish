@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c00171a4_66cda600",
+        "filename": "arch/arm/configs/ranchu_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2017-03-28T18:36:21Z",
+      "side": 1,
+      "message": "curious if this already exists in Kconfig or needs to be also merged",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 31
+      },
+      "revId": "1689db393c4dd50a82be315a805b535f42197bbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
