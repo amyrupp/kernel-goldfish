@@ -250,7 +250,11 @@ LEAF(mips_cps_core_init)
 	mfc0	t0, CP0_MVPCONF0
 	srl	t0, t0, MVPCONF0_PVPE_SHIFT
 	andi	t0, t0, (MVPCONF0_PVPE >> MVPCONF0_PVPE_SHIFT)
+<<<<<<< HEAD   (bf10b0 goldfish: Get latest drivers of android-goldfish-3.10)
 	addiu	ta3, t0, 1
+=======
+	addiu	t7, t0, 1
+>>>>>>> BRANCH (2f498a ANDROID: sdcardfs: Directly pass lower file for mmap)
 
 	/* If there's only 1, we're done */
 	beqz	t0, 2f
@@ -280,8 +284,13 @@ LEAF(mips_cps_core_init)
 	mttc0	t0, CP0_TCHALT
 
 	/* Next VPE */
+<<<<<<< HEAD   (bf10b0 goldfish: Get latest drivers of android-goldfish-3.10)
 	addiu	ta1, ta1, 1
 	slt	t0, ta1, ta3
+=======
+	addiu	t5, t5, 1
+	slt	t0, t5, t7
+>>>>>>> BRANCH (2f498a ANDROID: sdcardfs: Directly pass lower file for mmap)
 	bnez	t0, 1b
 	 nop
 
@@ -423,9 +432,15 @@ LEAF(mips_cps_boot_vpes)
 	mttc0	t0, CP0_VPECONF0
 
 	/* Next VPE */
+<<<<<<< HEAD   (bf10b0 goldfish: Get latest drivers of android-goldfish-3.10)
 2:	srl	ta2, ta2, 1
 	addiu	ta1, ta1, 1
 	bnez	ta2, 1b
+=======
+2:	srl	t6, t6, 1
+	addiu	t5, t5, 1
+	bnez	t6, 1b
+>>>>>>> BRANCH (2f498a ANDROID: sdcardfs: Directly pass lower file for mmap)
 	 nop
 
 	/* Leave VPE configuration state */
