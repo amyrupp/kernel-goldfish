@@ -1,0 +1,9 @@
+Verified+1: Bjoern Johansson <bjoernj@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Bo Hu <bohu@google.com>
+Autosubmit+1: Bjoern Johansson <bjoernj@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 11 Apr 2017 18:20:46 +0000
+Reviewed-on: https://android-review.googlesource.com/366953
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.10
