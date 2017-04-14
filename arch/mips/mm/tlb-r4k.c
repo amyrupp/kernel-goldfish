@@ -544,6 +544,12 @@ static void r4k_tlb_configure(void)
 #else
 		set_c0_pagegrain(PG_RIE | PG_XIE);
 #endif
+<<<<<<< HEAD   (04cda5 Update kernel config to support emulator WiFi)
+=======
+		if (cpu_has_rixiex)
+			pg |= PG_IEC;
+		write_c0_pagegrain(pg);
+>>>>>>> BRANCH (2f498a ANDROID: sdcardfs: Directly pass lower file for mmap)
 	}
 
 	temp_tlb_entry = current_cpu_data.tlbsize - 1;

@@ -524,10 +524,13 @@ static inline unsigned int decode_config3(struct cpuinfo_mips *c)
 		c->htw_seq = 0;
 		c->options |= MIPS_CPU_HTW;
 	}
+<<<<<<< HEAD   (04cda5 Update kernel config to support emulator WiFi)
 	if (config3 & MIPS_CONF3_CDMM)
 		c->options |= MIPS_CPU_CDMM;
 	if (config3 & MIPS_CONF3_SP)
 		c->options |= MIPS_CPU_SP;
+=======
+>>>>>>> BRANCH (2f498a ANDROID: sdcardfs: Directly pass lower file for mmap)
 
 	return config3 & MIPS_CONF_M;
 }
