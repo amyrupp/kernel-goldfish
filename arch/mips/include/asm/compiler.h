@@ -17,6 +17,7 @@
 #endif
 
 #ifdef CONFIG_CPU_MIPSR6
+<<<<<<< HEAD   (916159 Enable logging of user space messages in the kernel.)
 /* All MIPS R6 toolchains support the ZC constrain */
 #define GCC_OFF_SMALL_ASM() "ZC"
 #else
@@ -30,6 +31,8 @@
 #endif /* CONFIG_CPU_MIPSR6 */
 
 #ifdef CONFIG_CPU_MIPSR6
+=======
+>>>>>>> BRANCH (756a50 Merge 3.18.51 into android-3.18)
 #define MIPS_ISA_LEVEL "mips64r6"
 #define MIPS_ISA_ARCH_LEVEL MIPS_ISA_LEVEL
 #define MIPS_ISA_LEVEL_RAW mips64r6
