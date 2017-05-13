@@ -16,6 +16,24 @@
       "revId": "efb7c944d66fabc9ccd8ee21fde5bd42567eef30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccf7352c_5def2b85",
+        "filename": "arch/mips/kernel/setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1050647
+      },
+      "writtenOn": "2017-05-13T16:00:22Z",
+      "side": 1,
+      "message": "yup, I\u0027ll update the patch. Thanks!",
+      "parentUuid": "1208863a_94020505",
+      "revId": "efb7c944d66fabc9ccd8ee21fde5bd42567eef30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
