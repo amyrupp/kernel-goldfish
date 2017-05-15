@@ -34,6 +34,24 @@
       "revId": "efb7c944d66fabc9ccd8ee21fde5bd42567eef30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "790674bd_9238b89a",
+        "filename": "arch/mips/kernel/setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1050647
+      },
+      "writtenOn": "2017-05-15T09:58:38Z",
+      "side": 1,
+      "message": "Done in PS 3",
+      "parentUuid": "1208863a_94020505",
+      "revId": "efb7c944d66fabc9ccd8ee21fde5bd42567eef30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
