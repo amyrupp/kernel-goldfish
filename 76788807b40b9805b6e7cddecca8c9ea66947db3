@@ -22,6 +22,30 @@
       "revId": "76788807b40b9805b6e7cddecca8c9ea66947db3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f951168_eb519e3d",
+        "filename": "arch/mips/goldfish/goldfish-reset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1050647
+      },
+      "writtenOn": "2017-05-15T11:40:14Z",
+      "side": 1,
+      "message": "I\u0027ll update this patch once the allmodconfig build fix gets in :https://android-review.googlesource.com/#/c/397273/",
+      "parentUuid": "52572f61_095f7fa7",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "76788807b40b9805b6e7cddecca8c9ea66947db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
