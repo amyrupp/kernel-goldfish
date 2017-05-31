@@ -1104,6 +1104,7 @@ static int goldfish_pipe_probe(struct platform_device *pdev)
 		dev_err(pdev_dev, "can't allocate i/o page\n");
 		return -EINVAL;
 	}
+    printk(KERN_ERR "ioremap for 0x%x", r->start);
 	dev->base = devm_ioremap(pdev_dev, r->start, PAGE_SIZE);
 	if (dev->base == NULL) {
 		dev_err(pdev_dev, "ioremap failed\n");
@@ -1133,6 +1134,13 @@ static int goldfish_pipe_probe(struct platform_device *pdev)
 		/* Host device supports the new interface */
 		err = goldfish_pipe_device_init_v2(pdev);
 	}
+
+    printk(KERN_ERR "pipe host ptr test start\n");
+    {
+	    void* kva = devm_ioremap(pdev_dev, 0xff030000, 0x1000);
+        printk(KERN_ERR "read: 0x%x\n", *(uint32_t*)(kva));
+    }
+    printk(KERN_ERR "pipe host ptr test end\n");
 	if (!err)
 		return 0;
 

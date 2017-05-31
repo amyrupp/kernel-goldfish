@@ -80,6 +80,7 @@ struct goldfish_pipe_dev {
 	int irq;
 	int version;
 	unsigned char __iomem *base;
+	unsigned char __iomem *hostmem;
 
 	/* v1-specific access parameters */
 	struct access_params *aps;
