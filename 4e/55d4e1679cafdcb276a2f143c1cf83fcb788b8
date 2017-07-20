@@ -1,0 +1,10 @@
+Verified+1: Weilun Du <wdu@google.com>
+Autosubmit+1: Weilun Du <wdu@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+1: Jim Kaye <jameskaye@google.com>
+Code-Review+2: Jin Qian <jinqian@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 20 Jul 2017 17:39:06 +0000
+Reviewed-on: https://android-review.googlesource.com/437600
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.18
