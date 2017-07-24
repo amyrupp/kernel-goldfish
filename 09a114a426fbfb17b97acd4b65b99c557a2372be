@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a55d0a2_5744e2a5",
+        "filename": "drivers/platform/goldfish/goldfish_fwdata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-07-24T17:49:10Z",
+      "side": 1,
+      "message": "just call remove function?",
+      "revId": "09a114a426fbfb17b97acd4b65b99c557a2372be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
