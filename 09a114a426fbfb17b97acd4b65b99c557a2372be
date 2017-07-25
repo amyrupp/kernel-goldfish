@@ -16,6 +16,42 @@
       "revId": "09a114a426fbfb17b97acd4b65b99c557a2372be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd020477_e2d66f7b",
+        "filename": "drivers/platform/goldfish/goldfish_fwdata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1057369
+      },
+      "writtenOn": "2017-07-25T16:22:07Z",
+      "side": 1,
+      "message": "Good idea, thanks. I\u0027ll refactor the goldfish_fwdata_remove() function to avoid code duplication. But I\u0027ll have to do it tomorrow...",
+      "parentUuid": "2a55d0a2_5744e2a5",
+      "revId": "09a114a426fbfb17b97acd4b65b99c557a2372be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cd539e3_8770d268",
+        "filename": "drivers/platform/goldfish/goldfish_fwdata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1057369
+      },
+      "writtenOn": "2017-07-25T16:22:07Z",
+      "side": 1,
+      "message": "Makes sense. I\u0027ll refactor the remove function but I\u0027ll have to do it tomorrow...",
+      "parentUuid": "2a55d0a2_5744e2a5",
+      "revId": "09a114a426fbfb17b97acd4b65b99c557a2372be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
