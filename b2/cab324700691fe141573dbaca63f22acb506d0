@@ -1,0 +1,10 @@
+Code-Review+1: Jerry Zhang <zhangjerry@google.com>
+Code-Review+2: Jin Qian <jinqian@google.com>
+Verified+1: Huihong Luo <huisinro@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Autosubmit+1: Huihong Luo <huisinro@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 25 Jul 2017 18:27:25 +0000
+Reviewed-on: https://android-review.googlesource.com/443556
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.18
