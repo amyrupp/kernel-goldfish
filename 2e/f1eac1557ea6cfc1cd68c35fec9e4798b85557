@@ -1,0 +1,11 @@
+Verified+1: Weilun Du <wdu@google.com>
+Code-Review+1: Weilun Du <wdu@google.com>
+Code-Review+2: Mark Salyzyn <salyzyn@google.com>
+Code-Review+2: Jin Qian <jinqian@google.com>
+Autosubmit+1: Weilun Du <wdu@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 03 Aug 2017 23:14:02 +0000
+Reviewed-on: https://android-review.googlesource.com/451419
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.10-k-dev
