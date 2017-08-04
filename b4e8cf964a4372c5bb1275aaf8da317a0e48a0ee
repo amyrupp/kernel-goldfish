@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "ec9a873d_81ca5893",
+        "filename": "drivers/input/misc/keychord.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1129123
+      },
+      "writtenOn": "2017-08-04T15:27:58Z",
+      "side": 1,
+      "message": "I think it is a valid fix for the double free issue.\nBut don\u0027t we take some action for the double register issue? though it is not related to the bug.",
+      "parentUuid": "2334e5e9_1e291468",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 22
+      },
+      "revId": "b4e8cf964a4372c5bb1275aaf8da317a0e48a0ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04cbeb86_5dafd0db",
         "filename": "drivers/input/misc/keychord.c",
         "patchSetId": 1
