@@ -1,0 +1,9 @@
+Verified+1: Haitao Shan <hshan@google.com>
+Code-Review+1: Haitao Shan <hshan@google.com>
+Code-Review+2: Jin Qian <jinqian@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Jin Qian <jinqian@google.com>
+Submitted-at: Fri, 04 Aug 2017 23:30:45 +0000
+Reviewed-on: https://android-review.googlesource.com/447057
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.18
