@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba211550_b3aa23a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-09-12T22:14:49Z",
+      "side": 1,
+      "message": "ranchu: defconfigs: ....",
+      "revId": "6832761b973f34fbb150f33aeffde2e13a9a596c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
