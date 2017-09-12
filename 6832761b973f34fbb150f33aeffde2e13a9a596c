@@ -16,6 +16,24 @@
       "revId": "6832761b973f34fbb150f33aeffde2e13a9a596c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "924135e1_0fa65c8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1087048
+      },
+      "writtenOn": "2017-09-12T22:16:40Z",
+      "side": 1,
+      "message": "Sorry about that, I guess autosubmit prevented that change from happening. I\u0027ll remember for next time.",
+      "parentUuid": "ba211550_b3aa23a8",
+      "revId": "6832761b973f34fbb150f33aeffde2e13a9a596c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
