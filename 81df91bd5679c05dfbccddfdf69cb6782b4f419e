@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8996aef_1750e1de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1087718
+      },
+      "writtenOn": "2017-09-26T20:54:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c44ec8b_43ef1640",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "81df91bd5679c05dfbccddfdf69cb6782b4f419e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bb7585e_af5b27cf",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-26T20:49:00Z",
       "side": 1,
       "message": "Cherry-pick from commit ...",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "81df91bd5679c05dfbccddfdf69cb6782b4f419e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9795210b_1421a67d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1087718
+      },
+      "writtenOn": "2017-09-26T20:54:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb7585e_af5b27cf",
       "range": {
         "startLine": 9,
         "startChar": 0,
