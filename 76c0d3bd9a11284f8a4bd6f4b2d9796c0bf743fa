@@ -46,6 +46,30 @@
       "revId": "76c0d3bd9a11284f8a4bd6f4b2d9796c0bf743fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe97bb02_5f2145ec",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-10-06T22:06:56Z",
+      "side": 1,
+      "message": "do we want to stop guest from sending new requests? e.g. adding pipe-\u003eclosing to write/open?",
+      "parentUuid": "17a89bde_64e815f0",
+      "range": {
+        "startLine": 785,
+        "startChar": 31,
+        "endLine": 785,
+        "endChar": 45
+      },
+      "revId": "76c0d3bd9a11284f8a4bd6f4b2d9796c0bf743fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
