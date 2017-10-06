@@ -22,6 +22,30 @@
       "revId": "7e0504db2d883e41b2b50f3e126d6ee3c86fe19d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03c244b1_ab756779",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2017-10-06T17:57:58Z",
+      "side": 1,
+      "message": "what about capturing it early instead:\ntype* dma \u003d pipe-\u003edma;\nif (dma) { ... }\n?",
+      "parentUuid": "2279b398_1bd67db3",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "7e0504db2d883e41b2b50f3e126d6ee3c86fe19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
