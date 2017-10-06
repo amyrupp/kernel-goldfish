@@ -777,11 +777,6 @@ static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 	struct goldfish_pipe_dev *dev = pipe->dev;
 
 	DPRINT("%s on 0x%p\n", __FUNCTION__, pipe);
-	/* Even if a fd is duped or involved in a forked process,
-	 * open/release methods are called only once, ever.
-	 * This makes goldfish_pipe_release a safe point
-	 * to delete the DMA region. */
-	goldfish_pipe_dma_release(pipe);
 
 	/* The guest is closing the channel, so tell the emulator right now */
 	(void)goldfish_pipe_cmd(pipe, PIPE_CMD_CLOSE);
@@ -792,6 +787,12 @@ static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 	spin_unlock_irqrestore(&dev->lock, flags);
 
 	filp->private_data = NULL;
+
+	/* Even if a fd is duped or involved in a forked process,
+	 * open/release methods are called only once, ever.
+	 * This makes goldfish_pipe_release a safe point
+	 * to delete the DMA region. */
+	goldfish_pipe_dma_release(pipe);
 
 	free_page((unsigned long)pipe->command_buffer);
 	kfree(pipe);
