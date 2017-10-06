@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2279b398_1bd67db3",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-10-06T17:56:38Z",
+      "side": 1,
+      "message": "This was the segfault, and the only reason I can think of is that in the middle, the dma context was released and pipe-\u003edma set to null.",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "7e0504db2d883e41b2b50f3e126d6ee3c86fe19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
