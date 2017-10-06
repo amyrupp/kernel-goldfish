@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "9c64c503_87f37afd",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2017-10-06T18:05:19Z",
+      "side": 1,
+      "message": "Well, the current way is also unsafe: thread could be preempted for a while and instructions after \u0026\u0026 will get the same null |dma| pointer.\nLooks like we need to mark the whole pipe with \"my dma is being closed now\" flag",
+      "parentUuid": "0a2309a9_f7beeea0",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "7e0504db2d883e41b2b50f3e126d6ee3c86fe19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52ce9cb9_3d93158e",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 2
