@@ -22,6 +22,30 @@
       "revId": "76c0d3bd9a11284f8a4bd6f4b2d9796c0bf743fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17a89bde_64e815f0",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-10-06T19:44:37Z",
+      "side": 1,
+      "message": "All pipe wakes (incl. dma clear lock) in the host are removed with this command, so I thought if I moved dma release after that, there wouldn\u0027t be another pending clear lock to interfere with dma release.",
+      "parentUuid": "479b7b79_2aacab71",
+      "range": {
+        "startLine": 785,
+        "startChar": 31,
+        "endLine": 785,
+        "endChar": 45
+      },
+      "revId": "76c0d3bd9a11284f8a4bd6f4b2d9796c0bf743fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
