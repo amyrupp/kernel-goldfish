@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "d17e24e8_a9465b42",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-10-06T18:22:38Z",
+      "side": 1,
+      "message": "I was thinking why we don\u0027t have a similar effect for the whole pipe, and maybe it has to do with how the wakes are cleared / signalled pipe removed. So I did that, and I also moved the dma release after the pipe has been cleared from the signalled list.",
+      "parentUuid": "9c64c503_87f37afd",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "7e0504db2d883e41b2b50f3e126d6ee3c86fe19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52ce9cb9_3d93158e",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 2
@@ -108,6 +132,30 @@
       "writtenOn": "2017-10-06T18:03:32Z",
       "side": 1,
       "message": "I was also consdiering taking the spinlock while setting |exiting|, but the release procedure runs in the interrupt task, which is not in the interrupt handler.",
+      "range": {
+        "startLine": 785,
+        "startChar": 0,
+        "endLine": 785,
+        "endChar": 28
+      },
+      "revId": "7e0504db2d883e41b2b50f3e126d6ee3c86fe19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae99e48_c799dfca",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-10-06T18:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52ce9cb9_3d93158e",
       "range": {
         "startLine": 785,
         "startChar": 0,
