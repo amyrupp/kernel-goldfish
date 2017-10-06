@@ -91,6 +91,7 @@ struct goldfish_dma_context {
 	  * It protects the entire goldfish dma surface area:
 	  * ioctl, mmap, and munmap.*/
 	struct mutex mutex_lock;
+	bool exiting;
 };
 
 struct goldfish_dma_ioctl_info {

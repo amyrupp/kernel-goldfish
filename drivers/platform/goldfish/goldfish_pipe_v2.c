@@ -558,7 +558,7 @@ static struct goldfish_pipe *signalled_pipes_pop_front(struct goldfish_pipe_dev 
 
 static void goldfish_pipe_dma_clear_lock(struct goldfish_pipe *pipe) {
 	DPRINT("PIPE_WAKE_UNLOCK_DMA: unlock pipe dma for pipe 0x%p\n", pipe);
-	if (pipe->dma) {
+	if (pipe->dma && !pipe->dma->exiting) {
 		WARN_ON(!pipe->dma->locked);
 		clear_bit(BIT_WAKE_ON_UNLOCK_DMA, &pipe->flags);
 		pipe->dma->locked = false;
@@ -781,6 +781,9 @@ static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 	 * open/release methods are called only once, ever.
 	 * This makes goldfish_pipe_release a safe point
 	 * to delete the DMA region. */
+	if (pipe->dma) {
+		pipe->dma->exiting = true;
+	}
 	goldfish_pipe_dma_release(pipe);
 
 	/* The guest is closing the channel, so tell the emulator right now */
