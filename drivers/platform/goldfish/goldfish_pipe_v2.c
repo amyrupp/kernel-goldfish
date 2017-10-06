@@ -208,6 +208,7 @@ struct goldfish_pipe {
 	wait_queue_head_t wake_queue;	/* A wake queue for sleeping until host signals an event */
 	struct goldfish_pipe_dev *dev;	/* Pointer to the parent goldfish_pipe_dev instance */
 	struct goldfish_dma_context *dma; /* Holds information about reserved DMA region for this pipe */
+	bool closing; /* Says whether or not this pipe is in the middle of a release operation */
 };
 
 struct goldfish_pipe_dev goldfish_pipe_dev[1] = {};
@@ -558,7 +559,7 @@ static struct goldfish_pipe *signalled_pipes_pop_front(struct goldfish_pipe_dev 
 
 static void goldfish_pipe_dma_clear_lock(struct goldfish_pipe *pipe) {
 	DPRINT("PIPE_WAKE_UNLOCK_DMA: unlock pipe dma for pipe 0x%p\n", pipe);
-	if (pipe->dma) {
+	if (!pipe->closing && pipe->dma) {
 		WARN_ON(!pipe->dma->locked);
 		clear_bit(BIT_WAKE_ON_UNLOCK_DMA, &pipe->flags);
 		pipe->dma->locked = false;
@@ -777,11 +778,8 @@ static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 	struct goldfish_pipe_dev *dev = pipe->dev;
 
 	DPRINT("%s on 0x%p\n", __FUNCTION__, pipe);
-	/* Even if a fd is duped or involved in a forked process,
-	 * open/release methods are called only once, ever.
-	 * This makes goldfish_pipe_release a safe point
-	 * to delete the DMA region. */
-	goldfish_pipe_dma_release(pipe);
+
+	pipe->closing = true;
 
 	/* The guest is closing the channel, so tell the emulator right now */
 	(void)goldfish_pipe_cmd(pipe, PIPE_CMD_CLOSE);
@@ -792,6 +790,12 @@ static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 	spin_unlock_irqrestore(&dev->lock, flags);
 
 	filp->private_data = NULL;
+
+	/* Even if a fd is duped or involved in a forked process,
+	 * open/release methods are called only once, ever.
+	 * This makes goldfish_pipe_release a safe point
+	 * to delete the DMA region. */
+	goldfish_pipe_dma_release(pipe);
 
 	free_page((unsigned long)pipe->command_buffer);
 	kfree(pipe);
