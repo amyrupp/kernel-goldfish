@@ -46,6 +46,30 @@
       "revId": "7e0504db2d883e41b2b50f3e126d6ee3c86fe19d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a2309a9_f7beeea0",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-10-06T18:01:47Z",
+      "side": 1,
+      "message": "Hrm, that also feels unsafe since in the release procedure, kfree(dma) is also run; by the time pipe-\u003edma is set to null, the memory at the previous value of pipe-\u003edma is freed.",
+      "parentUuid": "03c244b1_ab756779",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "7e0504db2d883e41b2b50f3e126d6ee3c86fe19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
