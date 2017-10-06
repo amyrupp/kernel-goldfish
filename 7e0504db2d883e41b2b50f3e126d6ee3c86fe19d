@@ -70,6 +70,29 @@
       "revId": "7e0504db2d883e41b2b50f3e126d6ee3c86fe19d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52ce9cb9_3d93158e",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-10-06T18:03:32Z",
+      "side": 1,
+      "message": "I was also consdiering taking the spinlock while setting |exiting|, but the release procedure runs in the interrupt task, which is not in the interrupt handler.",
+      "range": {
+        "startLine": 785,
+        "startChar": 0,
+        "endLine": 785,
+        "endChar": 28
+      },
+      "revId": "7e0504db2d883e41b2b50f3e126d6ee3c86fe19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
