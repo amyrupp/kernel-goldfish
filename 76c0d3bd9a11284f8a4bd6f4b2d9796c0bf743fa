@@ -70,6 +70,30 @@
       "revId": "76c0d3bd9a11284f8a4bd6f4b2d9796c0bf743fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "304f6ae3_1e0db4f4",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-10-10T15:27:08Z",
+      "side": 1,
+      "message": "I thought about how the guest might concurrently use these device opeartions, and it seems that read/write/open/close concurrency isn\u0027t what\u0027s currently expected for how the guest uses the pipe, but close/mmap/ioctl might happen as those are associated with dma regions, where the fd (and memory region) can be shared between different guest threads/processes. Added closing check to those, and a comment explaining the closing field.",
+      "parentUuid": "fe97bb02_5f2145ec",
+      "range": {
+        "startLine": 785,
+        "startChar": 31,
+        "endLine": 785,
+        "endChar": 45
+      },
+      "revId": "76c0d3bd9a11284f8a4bd6f4b2d9796c0bf743fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
