@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f31ecb78_2813cd85",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-10-17T19:18:36Z",
+      "side": 1,
+      "message": "oh, that locked is for the users of dma (guest/host) to sync on, not the internal dma-\u003emutex_lock.",
+      "parentUuid": "dc61a587_db8a1a8f",
+      "range": {
+        "startLine": 770,
+        "startChar": 1,
+        "endLine": 770,
+        "endChar": 21
+      },
+      "revId": "a656d2106ff0ce2f313695b0098ce7fe1579fddc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2875e5c_803fd12d",
         "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-17T18:06:07Z",
       "side": 1,
       "message": "is it possible someone access the dma right after it is unlocked but before it\u0027s freed?\n\nwhy we need the lock? Is it to wait until no one is using dma? Maybe a refcount is better.",
+      "range": {
+        "startLine": 819,
+        "startChar": 2,
+        "endLine": 821,
+        "endChar": 19
+      },
+      "revId": "a656d2106ff0ce2f313695b0098ce7fe1579fddc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c74df00e_3c7943d3",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2017-10-17T19:18:36Z",
+      "side": 1,
+      "message": "I thought about this for a bit and here is the current situation as I see it:\n\nIf we move the dma context freeing after the goldfish_pipe_cmd PIPE_CMD_CLOSE, that protects against an entire class of access: those from the host  Since that prevents the host from tickling the pipe any further with pending operations.\n\nThat however doesn\u0027t prevent the guest from doing other things at the same time as the last close (i.e., in two different threads of the process that has the last copy of the fd).\n\nBut the way it is used currently (only in gralloc, protected with a process-wide lock), I don\u0027t expect someone to access right after it is unlocked but before it is freed:\n\nhttps://android.googlesource.com/device/generic/goldfish-opengl/+/master/system/gralloc/gralloc.cpp",
+      "parentUuid": "a2875e5c_803fd12d",
       "range": {
         "startLine": 819,
         "startChar": 2,
