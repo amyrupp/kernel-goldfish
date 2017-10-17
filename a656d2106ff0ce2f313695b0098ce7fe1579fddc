@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc61a587_db8a1a8f",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-10-17T18:06:07Z",
+      "side": 1,
+      "message": "dma is still locked.",
+      "range": {
+        "startLine": 770,
+        "startChar": 1,
+        "endLine": 770,
+        "endChar": 21
+      },
+      "revId": "a656d2106ff0ce2f313695b0098ce7fe1579fddc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2875e5c_803fd12d",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-10-17T18:06:07Z",
+      "side": 1,
+      "message": "is it possible someone access the dma right after it is unlocked but before it\u0027s freed?\n\nwhy we need the lock? Is it to wait until no one is using dma? Maybe a refcount is better.",
+      "range": {
+        "startLine": 819,
+        "startChar": 2,
+        "endLine": 821,
+        "endChar": 19
+      },
+      "revId": "a656d2106ff0ce2f313695b0098ce7fe1579fddc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
