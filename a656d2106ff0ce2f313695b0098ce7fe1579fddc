@@ -93,6 +93,30 @@
       "revId": "a656d2106ff0ce2f313695b0098ce7fe1579fddc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5043074_748625b1",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-10-18T18:56:22Z",
+      "side": 1,
+      "message": "Also, could you point me where gralloc use pipe and how the lock is protecting it? Thanks.",
+      "parentUuid": "c74df00e_3c7943d3",
+      "range": {
+        "startLine": 819,
+        "startChar": 2,
+        "endLine": 821,
+        "endChar": 19
+      },
+      "revId": "a656d2106ff0ce2f313695b0098ce7fe1579fddc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
