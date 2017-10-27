@@ -1,0 +1,10 @@
+Code-Review+1: Miodrag Dinic <miodrag.dinic@mips.com>
+Code-Review+2: Jin Qian <jinqian@google.com>
+Autosubmit+1: Jin Qian <jinqian@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Miodrag Dinic <miodrag.dinic@mips.com>
+Submitted-by: Jin Qian <jinqian@google.com>
+Submitted-at: Fri, 27 Oct 2017 17:32:28 +0000
+Reviewed-on: https://android-review.googlesource.com/506136
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.18
