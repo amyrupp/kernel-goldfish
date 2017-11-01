@@ -2281,6 +2281,13 @@ bytes respectively. Such letter suffixes can also be entirely omitted.
 			noexec32=off: disable non-executable mappings
 				read implies executable mappings
 
+	nonxstack	[MIPS]
+			Control non executable stack & heap regardless of
+			PT_GNU_STACK header existence. This does apply
+			to both the heap & the stack, despite the name.
+			nonxstack=on	Force non-exec stack & heap
+			nonxstack=off	Force executable stack & heap
+
 	nofpu		[MIPS,SH] Disable hardware FPU at boot time.
 
 	nofxsr		[BUGS=X86-32] Disables x86 floating point extended
