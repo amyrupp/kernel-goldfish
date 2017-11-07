@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "726f5282_d4758af3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-11-07T18:24:18Z",
+      "side": 1,
+      "message": "please add a prefix.\n\nranchu_defconfig: Turn on...\n\nor goldfish: Turn on ...",
+      "revId": "70feb7b8489a5f83b5944264d643f6673abc1cb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
