@@ -1,0 +1,10 @@
+Verified+1: Tao Wu <lepton@google.com>
+Code-Review+1: Jin Qian <jinqian@google.com>
+Code-Review+2: Bo Hu <bohu@google.com>
+Code-Review+1: Lingfeng Yang <lfy@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Bo Hu <bohu@google.com>
+Submitted-at: Thu, 18 Jan 2018 05:19:49 +0000
+Reviewed-on: https://android-review.googlesource.com/591855
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.18
