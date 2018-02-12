@@ -9,3 +9,7 @@ obj-$(CONFIG_MTD_GOLDFISH_NAND)	+= goldfish_nand.o
 
 ccflags-y := -Idrivers/staging/android
 obj-$(CONFIG_GOLDFISH_SYNC) += goldfish_sync.o
+
+# and hostmem
+
+obj-$(CONFIG_GOLDFISH_HOSTMEM) += goldfish_hostmem.o

@@ -4,6 +4,12 @@ config GOLDFISH_AUDIO
 	---help---
 	  Emulated audio channel for the Goldfish Android Virtual Device
 
+config GOLDFISH_HOSTMEM
+    tristate "Goldfish AVD Hostmem Driver"
+    depends on GOLDFISH
+	---help---
+	  For mapping host ram to guest for Goldfish Android Virtual Device
+
 config GOLDFISH_SYNC
     tristate "Goldfish AVD Sync Driver"
     depends on GOLDFISH
