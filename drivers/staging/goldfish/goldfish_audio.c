@@ -1,5 +1,4 @@
-/*
- * drivers/misc/goldfish_audio.c
+/* drivers/misc/goldfish_audio.c
  *
  * Copyright (C) 2007 Google, Inc.
  * Copyright (C) 2012 Intel, Inc.
@@ -27,7 +26,6 @@
 #include <linux/dma-mapping.h>
 #include <linux/uaccess.h>
 #include <linux/slab.h>
-#include <linux/goldfish.h>
 #include <linux/acpi.h>
 #include <linux/goldfish.h>
 
@@ -39,7 +37,6 @@ MODULE_VERSION("1.0");
 struct goldfish_audio {
 	char __iomem *reg_base;
 	int irq;
-	/* lock protects access to buffer_status and to device registers */
 	spinlock_t lock;
 	wait_queue_head_t wait;
 
@@ -53,25 +50,22 @@ struct goldfish_audio {
 	int read_supported;         /* true if we have audio input support */
 };
 
-/*
- *  We will allocate two read buffers and two write buffers.
- *  Having two read buffers facilitate stereo -> mono conversion.
- *  Having two write buffers facilitate interleaved IO.
- */
-#define READ_BUFFER_SIZE        16384
-#define WRITE_BUFFER_SIZE       16384
-#define COMBINED_BUFFER_SIZE    ((2 * READ_BUFFER_SIZE) + \
-					(2 * WRITE_BUFFER_SIZE))
+/* We will allocate two read buffers and two write buffers.
+   Having two read buffers facilitate stereo -> mono conversion.
+   Having two write buffers facilitate interleaved IO.
+*/
+#define READ_BUFFER_SIZE	16384
+#define WRITE_BUFFER_SIZE	16384
+#define COMBINED_BUFFER_SIZE	((2 * READ_BUFFER_SIZE) + \
+				 (2 * WRITE_BUFFER_SIZE))
 
 #define AUDIO_READ(data, addr)		(readl(data->reg_base + addr))
 #define AUDIO_WRITE(data, addr, x)	(writel(x, data->reg_base + addr))
 #define AUDIO_WRITE64(data, addr, addr2, x)	\
 	(gf_write_dma_addr((x), data->reg_base + addr, data->reg_base+addr2))
 
-/*
- *  temporary variable used between goldfish_audio_probe() and
- *  goldfish_audio_open()
- */
+/* temporary variable used between goldfish_audio_probe() and
+   goldfish_audio_open() */
 static struct goldfish_audio *audio_data;
 
 enum {
@@ -115,7 +109,7 @@ enum {
 static atomic_t open_count = ATOMIC_INIT(0);
 
 static ssize_t goldfish_audio_read(struct file *fp, char __user *buf,
-				   size_t count, loff_t *pos)
+						size_t count, loff_t *pos)
 {
 	struct goldfish_audio *data = fp->private_data;
 	unsigned long irq_flags;
@@ -129,8 +123,8 @@ static ssize_t goldfish_audio_read(struct file *fp, char __user *buf,
 		length = (count > READ_BUFFER_SIZE ? READ_BUFFER_SIZE : count);
 		AUDIO_WRITE(data, AUDIO_START_READ, length);
 
-		wait_event_interruptible(data->wait, data->buffer_status &
-					 AUDIO_INT_READ_BUFFER_FULL);
+		wait_event_interruptible(data->wait,
+			(data->buffer_status & AUDIO_INT_READ_BUFFER_FULL));
 
 		spin_lock_irqsave(&data->lock, irq_flags);
 		data->buffer_status &= ~AUDIO_INT_READ_BUFFER_FULL;
@@ -150,7 +144,7 @@ static ssize_t goldfish_audio_read(struct file *fp, char __user *buf,
 }
 
 static ssize_t goldfish_audio_write(struct file *fp, const char __user *buf,
-				    size_t count, loff_t *pos)
+					size_t count, loff_t *pos)
 {
 	struct goldfish_audio *data = fp->private_data;
 	unsigned long irq_flags;
@@ -161,9 +155,9 @@ static ssize_t goldfish_audio_write(struct file *fp, const char __user *buf,
 		ssize_t copy = count;
 		if (copy > WRITE_BUFFER_SIZE)
 			copy = WRITE_BUFFER_SIZE;
-		wait_event_interruptible(data->wait, data->buffer_status &
+		wait_event_interruptible(data->wait, (data->buffer_status &
 					(AUDIO_INT_WRITE_BUFFER_1_EMPTY |
-					AUDIO_INT_WRITE_BUFFER_2_EMPTY));
+					AUDIO_INT_WRITE_BUFFER_2_EMPTY)));
 
 		if ((data->buffer_status & AUDIO_INT_WRITE_BUFFER_1_EMPTY) != 0)
 			kbuf = data->write_buffer1;
@@ -177,10 +171,8 @@ static ssize_t goldfish_audio_write(struct file *fp, const char __user *buf,
 		}
 
 		spin_lock_irqsave(&data->lock, irq_flags);
-		/*
-		 *  clear the buffer empty flag, and signal the emulator
-		 *  to start writing the buffer
-		 */
+		/* clear the buffer empty flag, and signal the emulator
+		 * to start writing the buffer */
 		if (kbuf == data->write_buffer1) {
 			data->buffer_status &= ~AUDIO_INT_WRITE_BUFFER_1_EMPTY;
 			AUDIO_WRITE(data, AUDIO_WRITE_BUFFER_1, copy);
@@ -208,10 +200,10 @@ static int goldfish_audio_open(struct inode *ip, struct file *fp)
 					     AUDIO_INT_WRITE_BUFFER_2_EMPTY);
 		AUDIO_WRITE(audio_data, AUDIO_INT_ENABLE, AUDIO_INT_MASK);
 		return 0;
+	} else {
+		atomic_dec(&open_count);
+		return -EBUSY;
 	}
-
-	atomic_dec(&open_count);
-	return -EBUSY;
 }
 
 static int goldfish_audio_release(struct inode *ip, struct file *fp)
@@ -223,13 +215,13 @@ static int goldfish_audio_release(struct inode *ip, struct file *fp)
 }
 
 static long goldfish_audio_ioctl(struct file *fp, unsigned int cmd,
-				 unsigned long arg)
+					unsigned long arg)
 {
 	/* temporary workaround, until we switch to the ALSA API */
 	if (cmd == 315)
 		return -1;
-
-	return 0;
+	else
+		return 0;
 }
 
 static irqreturn_t goldfish_audio_interrupt(int irq, void *dev_id)
@@ -243,10 +235,8 @@ static irqreturn_t goldfish_audio_interrupt(int irq, void *dev_id)
 	/* read buffer status flags */
 	status = AUDIO_READ(data, AUDIO_INT_STATUS);
 	status &= AUDIO_INT_MASK;
-	/*
-	 *  if buffers are newly empty, wake up blocked
-	 *  goldfish_audio_write() call
-	 */
+	/* if buffers are newly empty, wake up blocked
+	   goldfish_audio_write() call */
 	if (status) {
 		data->buffer_status = status;
 		wake_up(&data->wait);
@@ -319,7 +309,7 @@ static int goldfish_audio_probe(struct platform_device *pdev)
 	data->read_buffer = data->buffer_virt + 2 * WRITE_BUFFER_SIZE;
 
 	ret = request_irq(data->irq, goldfish_audio_interrupt,
-					IRQF_SHARED, pdev->name, data);
+				IRQF_SHARED, pdev->name, data);
 	if (ret) {
 		dev_err(&pdev->dev, "request_irq failed\n");
 		goto err_request_irq_failed;
@@ -366,6 +356,7 @@ err_data_alloc_failed:
 static int goldfish_audio_remove(struct platform_device *pdev)
 {
 	struct goldfish_audio *data = platform_get_drvdata(pdev);
+
 	misc_deregister(&goldfish_audio_device);
 	free_irq(data->irq, data);
 	dma_free_coherent(&pdev->dev, COMBINED_BUFFER_SIZE,
