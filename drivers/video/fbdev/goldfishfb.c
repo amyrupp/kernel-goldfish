@@ -362,7 +362,11 @@ static int goldfish_fb_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id goldfish_fb_of_match[] = {
+<<<<<<< HEAD   (2fb3c5 x86, defconfig: add ranchu defconfigs)
 	{ .compatible = "generic,goldfish-fb", },
+=======
+	{ .compatible = "google,goldfish-fb", },
+>>>>>>> BRANCH (64913a ANDROID: goldfish: Fix typo in goldfish_cmd_locked() call)
 	{},
 };
 MODULE_DEVICE_TABLE(of, goldfish_fb_of_match);
@@ -378,7 +382,10 @@ static struct platform_driver goldfish_fb_driver = {
 	.remove		= goldfish_fb_remove,
 	.driver = {
 		.name = "goldfish_fb",
+<<<<<<< HEAD   (2fb3c5 x86, defconfig: add ranchu defconfigs)
 		.owner = THIS_MODULE,
+=======
+>>>>>>> BRANCH (64913a ANDROID: goldfish: Fix typo in goldfish_cmd_locked() call)
 		.of_match_table = goldfish_fb_of_match,
 		.acpi_match_table = ACPI_PTR(goldfish_fb_acpi_match),
 	}

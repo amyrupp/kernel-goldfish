@@ -229,7 +229,11 @@ static int goldfish_battery_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id goldfish_battery_of_match[] = {
+<<<<<<< HEAD   (2fb3c5 x86, defconfig: add ranchu defconfigs)
 	{ .compatible = "generic,goldfish-battery", },
+=======
+	{ .compatible = "google,goldfish-battery", },
+>>>>>>> BRANCH (64913a ANDROID: goldfish: Fix typo in goldfish_cmd_locked() call)
 	{},
 };
 MODULE_DEVICE_TABLE(of, goldfish_battery_of_match);
