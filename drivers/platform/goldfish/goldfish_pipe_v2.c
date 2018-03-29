@@ -138,7 +138,9 @@ enum PipeCmdCode {
 enum {
 	MAX_BUFFERS_PER_COMMAND = 336,
 	MAX_SIGNALLED_PIPES = 64,
-	INITIAL_PIPES_CAPACITY = 64
+	INITIAL_PIPES_CAPACITY = 64,
+	DMA_REGION_MIN_SIZE = PAGE_SIZE,
+	DMA_REGION_MAX_SIZE = 256 << 20
 };
 
 struct goldfish_pipe_dev;
@@ -228,22 +230,6 @@ struct goldfish_pipe {
 	struct goldfish_pipe_dev *dev;
 	/* Holds information about reserved DMA region for this pipe */
 	struct goldfish_dma_context *dma;
-
-	/* Says whether or not this pipe is in the middle of a release
-	 * operation. This can affect concurrent device operations. However,
-	 * note that there are two types of concurrency:
-	 *   1. Guest does pipe operations from two separate threads/processes
-	 *      for the same pipe fd.
-	 *   2. Host performs a pipe operation at the same time as the guest.
-	 * We do not use the pipe for (1) unless the pipe is used as a DMA
-	 * region, in which case it will be shared across processes and we
-	 * can have potential simultaneous close/ioctl/mmap operations.
-	 * For (2), we need to make sure that all pipe cleanup operations
-	 * take place after shutting down all host -> guest communications.
-	 * |closing| protects both kinds of access.
-	 * TODO: Test concurrent pipe read/write as well
-	 */
-	bool closing;
 };
 
 struct goldfish_pipe_dev goldfish_pipe_dev[1] = {};
@@ -549,36 +535,49 @@ static unsigned int goldfish_pipe_poll(struct file *filp, poll_table *wait)
 	return mask;
 }
 
-static void signalled_pipes_add_locked(struct goldfish_pipe_dev *dev,
+static int signalled_pipes_add_locked(struct goldfish_pipe_dev *dev,
 	u32 id, u32 flags)
 {
-	struct goldfish_pipe *pipe;
+	if (id >= dev->pipes_capacity) {
+		return -EINVAL;
+	} else {
+		struct goldfish_pipe *pipe = dev->pipes[id];
+		if (pipe) {
+			pipe->signalled_flags |= flags;
 
-	BUG_ON(id >= dev->pipes_capacity);
+			if (pipe->prev_signalled || pipe->next_signalled
+				|| dev->first_signalled_pipe == pipe) {
+				return 0; /* already in the list */
+			} else {
+				struct goldfish_pipe *head = dev->first_signalled_pipe;
+				pipe->next_signalled = head;
+				if (head)
+					head->prev_signalled = pipe;
+				dev->first_signalled_pipe = pipe;
 
-	pipe = dev->pipes[id];
-	if (!pipe)
-		return;
-	pipe->signalled_flags |= flags;
-
-	if (pipe->prev_signalled || pipe->next_signalled
-		|| dev->first_signalled_pipe == pipe)
-		return;	/* already in the list */
-	pipe->next_signalled = dev->first_signalled_pipe;
-	if (dev->first_signalled_pipe)
-		dev->first_signalled_pipe->prev_signalled = pipe;
-
-	dev->first_signalled_pipe = pipe;
+				return 0;
+			}
+		} else {
+			return 0;
+		}
+	}
 }
 
 static void signalled_pipes_remove_locked(struct goldfish_pipe_dev *dev,
 	struct goldfish_pipe *pipe) {
-	if (pipe->prev_signalled)
-		pipe->prev_signalled->next_signalled = pipe->next_signalled;
-	if (pipe->next_signalled)
-		pipe->next_signalled->prev_signalled = pipe->prev_signalled;
+	struct goldfish_pipe *prev_signalled = pipe->prev_signalled;
+	struct goldfish_pipe *next_signalled = pipe->next_signalled;
+
+	if (prev_signalled)
+		prev_signalled->next_signalled = next_signalled;
+
+	if (next_signalled)
+		next_signalled->prev_signalled = prev_signalled;
+
+	/* if pipe is the head if the list */
 	if (pipe == dev->first_signalled_pipe)
-		dev->first_signalled_pipe = pipe->next_signalled;
+		dev->first_signalled_pipe = next_signalled;
+
 	pipe->prev_signalled = NULL;
 	pipe->next_signalled = NULL;
 }
@@ -594,16 +593,19 @@ static struct goldfish_pipe *signalled_pipes_pop_front(
 
 	pipe = dev->first_signalled_pipe;
 	if (pipe) {
+		struct goldfish_pipe *next_signalled;
+
 		*wakes = pipe->signalled_flags;
 		pipe->signalled_flags = 0;
 		/* This is an optimized version of
 		 * signalled_pipes_remove_locked() - we want to make it as fast
 		 * as possible to wake the sleeping pipe operations faster.
 		 */
-		dev->first_signalled_pipe = pipe->next_signalled;
-		if (dev->first_signalled_pipe)
-			dev->first_signalled_pipe->prev_signalled = NULL;
-		pipe->next_signalled = NULL;
+		next_signalled = pipe->next_signalled;
+		if (next_signalled)
+			next_signalled->prev_signalled = NULL;
+
+		dev->first_signalled_pipe = next_signalled;
 	}
 
 	spin_unlock_irqrestore(&dev->lock, flags);
@@ -612,15 +614,12 @@ static struct goldfish_pipe *signalled_pipes_pop_front(
 
 static void goldfish_pipe_dma_clear_lock(struct goldfish_pipe *pipe)
 {
-	pr_debug("PIPE_WAKE_UNLOCK_DMA: unlock pipe dma for pipe 0x%p\n", pipe);
-	BUG_ON(!mutex_is_locked(&pipe->lock));
+	pr_debug("PIPE_WAKE_UNLOCK_DMA: unlock pipe dma for pipe %p\n", pipe);
 
-	if (!pipe->closing) {
-		struct goldfish_dma_context *dma = pipe->dma;
-		if (dma) {
-			clear_bit(BIT_WAKE_ON_UNLOCK_DMA, &pipe->flags);
-			mutex_unlock(&pipe->lock);
-		}
+	/* pipe->lock is assumed to be locked here */
+	if (pipe->dma) {
+		clear_bit(BIT_WAKE_ON_UNLOCK_DMA, &pipe->flags);
+		mutex_unlock(&pipe->lock);
 	}
 }
 
@@ -778,11 +777,11 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 	dev->buffers->open_command_params.rw_params_max_count =
 			MAX_BUFFERS_PER_COMMAND;
 	dev->buffers->open_command_params.command_buffer_ptr =
-			(u64)(unsigned long)__pa(pipe->command_buffer);
+			(unsigned long)__pa(pipe->command_buffer);
 	status = goldfish_pipe_cmd_locked(pipe, PIPE_CMD_OPEN);
 	spin_unlock_irqrestore(&dev->lock, flags);
 	if (status < 0) {
-		pr_err("Could not tell host of new pipe! status=%d", status);
+		pr_err("Could not tell host of new pipe! status=%d\n", status);
 		goto err_cmd;
 	}
 
@@ -790,7 +789,7 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 
 	/* All is done, save the pipe into the file's private data field */
 	file->private_data = pipe;
-	pr_debug("%s on 0x%p\n", __func__, pipe);
+	pr_debug("%s on %p\n", __func__, pipe);
 	return 0;
 
 err_cmd:
@@ -847,9 +846,7 @@ static int goldfish_pipe_release(struct inode *inode, struct file *filp)
 	struct goldfish_pipe *pipe = filp->private_data;
 	struct goldfish_pipe_dev *dev = pipe->dev;
 
-	pr_debug("%s on 0x%p\n", __func__, pipe);
-
-	pipe->closing = true;
+	pr_debug("%s on %p\n", __func__, pipe);
 
 	/* The guest is closing the channel, so tell the emulator right now */
 	goldfish_pipe_dma_release_host_locked(pipe);
@@ -916,17 +913,28 @@ static bool is_page_size_multiple(unsigned long sz)
 	return !(sz & (PAGE_SIZE - 1));
 }
 
-static void goldfish_pipe_dma_alloc_locked(struct goldfish_pipe *pipe)
+static bool check_region_size_valid(size_t size)
+{
+	if (size < DMA_REGION_MIN_SIZE)
+		return false;
+
+	if (size > DMA_REGION_MAX_SIZE)
+		return false;
+
+	return is_page_size_multiple(size);
+}
+
+static int goldfish_pipe_dma_alloc_locked(struct goldfish_pipe *pipe)
 {
 	struct goldfish_dma_context *dma = pipe->dma;
 
-	pr_debug("%s: try alloc dma for pipe 0x%p\n",
+	pr_debug("%s: try alloc dma for pipe %p\n",
 			__func__, pipe);
 
 	if (dma->dma_vaddr) {
 		pr_debug("%s: already alloced, return.\n",
 			__func__);
-		return;
+		return 0;
 	}
 
 	dma->phys_begin = 0;
@@ -936,13 +944,13 @@ static void goldfish_pipe_dma_alloc_locked(struct goldfish_pipe *pipe)
 				dma->dma_size,
 				&dma->phys_begin,
 				GFP_KERNEL);
-	BUG_ON(!dma->dma_vaddr);
+	return -ENOMEM;
 
 	dma->phys_end = dma->phys_begin + dma->dma_size;
 	pipe->dev->dma_alloc_total += dma->dma_size;
 
 	pr_debug("%s: got v/p addrs "
-			"0x%p 0x%llx sz %zu total alloc %zu\n",
+			"%p 0x%llx sz %zu total alloc %zu\n",
 			__func__,
 			dma->dma_vaddr,
 			dma->phys_begin,
@@ -950,23 +958,18 @@ static void goldfish_pipe_dma_alloc_locked(struct goldfish_pipe *pipe)
 			pipe->dev->dma_alloc_total);
 	pipe->command_buffer->dma_maphost_params.dma_paddr = dma->phys_begin;
 	pipe->command_buffer->dma_maphost_params.sz = dma->dma_size;
-	goldfish_pipe_cmd_locked(pipe, PIPE_CMD_DMA_HOST_MAP);
+	return goldfish_pipe_cmd_locked(pipe, PIPE_CMD_DMA_HOST_MAP);
 }
 
 static int goldfish_dma_mmap_locked(
 	struct goldfish_pipe *pipe, struct vm_area_struct *vma)
 {
 	struct goldfish_dma_context *dma = pipe->dma;
-	unsigned long sz_requested = vma->vm_end - vma->vm_start;
+	size_t sz_requested = vma->vm_end - vma->vm_start;
 	int map_err;
 
-	if (pipe->closing)
-		return -EINVAL;
-
-	if (!is_page_size_multiple(sz_requested)) {
-		pr_err("Cannot mmap dma buffer of size %lx "
-			"(is not multiple of page size)\n",
-			sz_requested);
+	if (!check_region_size_valid(sz_requested)) {
+		pr_err("%s: bad size (%zu) requested\n", __func__, sz_requested);
 		return -EINVAL;
 	}
 
@@ -1014,25 +1017,30 @@ static int goldfish_dma_mmap(struct file *filp, struct vm_area_struct *vma)
 }
 
 static int goldfish_pipe_dma_create_region(
-	struct goldfish_pipe *pipe,
-	uint64_t size)
+	struct goldfish_pipe *pipe, size_t size)
 {
 	struct goldfish_dma_context *dma =
 		kzalloc(sizeof(struct goldfish_dma_context), GFP_KERNEL);
 	if (dma) {
-		dma->dma_size = size;
-
 		if (mutex_lock_interruptible(&pipe->lock)) {
 			kfree(dma);
 			return -ERESTARTSYS;
 		} else {
-			dma->pdev_dev = pipe->dev->pdev_dev;
-			pipe->dma = dma;
-			mutex_unlock(&pipe->lock);
-			return 0;
+			if (pipe->dma) {
+				mutex_unlock(&pipe->lock);
+				kfree(dma);
+				pr_err("The DMA region already allocated\n");
+				return -EBUSY;
+			} else {
+				dma->dma_size = size;
+				dma->pdev_dev = pipe->dev->pdev_dev;
+				pipe->dma = dma;
+				mutex_unlock(&pipe->lock);
+				return 0;
+			}
 		}
 	} else {
-		pr_err("Could not allocate DMA context info!");
+		pr_err("Could not allocate DMA context info!\n");
 		return -ENOMEM;
 	}
 }
@@ -1040,18 +1048,13 @@ static int goldfish_pipe_dma_create_region(
 static int goldfish_pipe_dma_acquire_lock(struct goldfish_pipe *pipe)
 {
 	if (mutex_trylock(&pipe->lock)) {
-		if (pipe->closing) {
-			mutex_unlock(&pipe->lock);
-			return -ENODEV;
+		struct goldfish_dma_context *dma = pipe->dma;
+		if (dma) {
+			return 0;
 		} else {
-			struct goldfish_dma_context *dma = pipe->dma;
-			if (dma) {
-				return 0;
-			} else {
-				pr_err("No dma context for this pipe!");
-				mutex_unlock(&pipe->lock);
-				return -EINVAL;
-			}
+			pr_err("No dma context for this pipe!\n");
+			mutex_unlock(&pipe->lock);
+			return -EINVAL;
 		}
 	} else {
 		set_bit(BIT_WAKE_ON_UNLOCK_DMA, &pipe->flags);
@@ -1059,65 +1062,88 @@ static int goldfish_pipe_dma_acquire_lock(struct goldfish_pipe *pipe)
 	}
 }
 
-static long goldfish_dma_ioctl(
-	struct file *file, unsigned int cmd, unsigned long arg)
+long goldfish_dma_ioctl_lock(struct goldfish_pipe *pipe)
 {
-	struct goldfish_pipe *pipe;
-	struct goldfish_dma_context *dma;
+	int status;
+
+	pr_debug("LOCK_DMA for pipe %p\n", pipe);
+	status = goldfish_pipe_dma_acquire_lock(pipe);
+	pr_debug("acquired lock, for pipe %p - %s (%d)\n",
+		pipe, (status ? "failed" : "ok"), status);
+
+	return status;
+}
+
+long goldfish_dma_ioctl_unlock(struct goldfish_pipe *pipe)
+{
+	pr_debug("UNLOCK_DMA for pipe %p\n", pipe);
+	goldfish_pipe_dma_clear_lock(pipe);
+	wake_up_interruptible(&pipe->wake_queue);
+	return 0;
+}
+
+long goldfish_dma_ioctl_getoff(struct goldfish_pipe *pipe, unsigned long arg)
+{
 	struct goldfish_dma_ioctl_info ioctl_data;
-	int ret = 0;
+	struct goldfish_dma_context *dma;
 
-	pr_debug("%s: call.", __func__);
-	pipe = (struct goldfish_pipe *)(file->private_data);
+	pr_debug("DMA_GETOFF for pipe=%p\n", pipe);
+	if (mutex_is_locked(&pipe->lock)) {
+		dma = pipe->dma;
+		if (dma) {
+			ioctl_data.phys_begin = dma->phys_begin;
+			ioctl_data.size = dma->dma_size;
+		} else {
+			ioctl_data.phys_begin = 0;
+			ioctl_data.size = 0;
+		}
 
-	if (pipe->closing)
-		return -ENOTTY;
+		if (copy_to_user((void __user *)arg, &ioctl_data,
+			sizeof(ioctl_data))) {
+			return -EFAULT;
+		} else {
+			pr_debug("DMA_IOC_GETOFF: phys_begin=0x%llx size=%zu\n",
+				ioctl_data.phys_begin, ioctl_data.size);
+			return 0;
+		}
+	} else {
+		pr_err("DMA_GETOFF: the pipe is not locked\n");
+		return -EACCES;
+	}
+}
 
-	pr_debug("%s: get dma ptr.", __func__);
-	dma = pipe->dma;
-	pr_debug("%s: continuing", __func__);
+long goldfish_dma_ioctl_create_region(struct goldfish_pipe *pipe, unsigned long arg)
+{
+	struct goldfish_dma_ioctl_info ioctl_data;
+
+	pr_debug("DMA_CREATE_REGION for pipe %p\n", pipe);
 
 	if (copy_from_user(&ioctl_data, (void __user *)arg, sizeof(ioctl_data)))
 		return -EFAULT;
 
-	pr_debug("%s: copied ioctl data from user", __func__);
+	if (!check_region_size_valid(ioctl_data.size)) {
+		pr_err("DMA_CREATE_REGION: bad size (%zu) requested\n",
+			ioctl_data.size);
+		return -EINVAL;
+	}
+
+	return goldfish_pipe_dma_create_region(pipe, ioctl_data.size);
+}
+
+static long goldfish_dma_ioctl(
+	struct file *file, unsigned int cmd, unsigned long arg)
+{
+	struct goldfish_pipe *pipe = (struct goldfish_pipe *)(file->private_data);
 
 	switch (cmd) {
 	case GOLDFISH_DMA_IOC_LOCK:
-		pr_debug("LOCK_DMA for pipe 0x%p\n", pipe);
-		ret = goldfish_pipe_dma_acquire_lock(pipe);
-		if (ret == 0) {
-			pr_debug("acquired lock, proceeding for pipe 0x%p\n",
-				pipe);
-		}
-		return ret;
-
+		return goldfish_dma_ioctl_lock(pipe);
 	case GOLDFISH_DMA_IOC_UNLOCK:
-		pr_debug("UNLOCK_DMA for pipe 0x%p\n", pipe);
-		goldfish_pipe_dma_clear_lock(pipe);
-		wake_up_interruptible(&pipe->wake_queue);
-		return 0;
-
+		return goldfish_dma_ioctl_unlock(pipe);
 	case GOLDFISH_DMA_IOC_GETOFF:
-		pr_debug("DMA_GETOFF for pipe 0x%p\n", pipe);
-		ioctl_data.phys_begin = dma->phys_begin;
-		if (copy_to_user((void __user *)arg, &ioctl_data,
-			sizeof(ioctl_data)))
-			return -EFAULT;
-
-		pr_debug("GOLDFISH_DMA_IOC_GETOFF: return 0x%llx",
-			dma->phys_begin);
-		return 0;
-
+		return goldfish_dma_ioctl_getoff(pipe, arg);
 	case GOLDFISH_DMA_IOC_CREATE_REGION:
-		pr_debug("DMA_CREATE_REGION for pipe 0x%p\n", pipe);
-		if (!is_page_size_multiple(ioctl_data.size)) {
-			pr_err("DMA_CREATE_REGION: %zu not a multiple "
-				"of page size!\n",
-				ioctl_data.size);
-			return -EINVAL;
-		}
-		return goldfish_pipe_dma_create_region(pipe, ioctl_data.size);
+		return goldfish_dma_ioctl_create_region(pipe, arg);
 	}
 	return -ENOTTY;
 }
@@ -1173,7 +1199,7 @@ static int goldfish_pipe_device_init_v2(struct platform_device *pdev)
 	 * needs to be contained in a single physical page. The easiest choice
 	 * is to just allocate a page and place the buffers in it.
 	 */
-	BUG_ON(sizeof(*dev->buffers) > PAGE_SIZE);
+	BUILD_BUG_ON(sizeof(*dev->buffers) > PAGE_SIZE);
 	page = (char*)__get_free_page(GFP_KERNEL);
 	if (!page) {
 		kfree(dev->pipes);
@@ -1199,10 +1225,6 @@ static int goldfish_pipe_device_init_v2(struct platform_device *pdev)
 			dev->base + PIPE_REG_OPEN_BUFFER);
 	}
 
-	/* Perform initial checks for pipe DMA */
-	/* Only support up to 64-bit dma_addr_t's
-	 */
-	BUG_ON(sizeof(dma_addr_t) > sizeof(u64));
 	return 0;
 }
 
@@ -1222,7 +1244,7 @@ static int goldfish_pipe_probe(struct platform_device *pdev)
 	struct goldfish_pipe_dev *dev = goldfish_pipe_dev;
 	struct device *pdev_dev = &pdev->dev;
 
-	BUG_ON(sizeof(struct goldfish_pipe_command) > PAGE_SIZE);
+	BUILD_BUG_ON(sizeof(struct goldfish_pipe_command) > PAGE_SIZE);
 
 	/* not thread safe, but this should not happen */
 	WARN_ON(dev->base != NULL);
