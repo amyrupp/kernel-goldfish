@@ -44,6 +44,7 @@ static void mips_machine_halt(void)
 static int __init mips_reboot_setup(void)
 {
 	if ((dn = of_find_node_by_name(NULL, "goldfish_reset")) == NULL) {
+<<<<<<< HEAD   (3ca543 MIPS: Attach ranchu machine reset and power-off routines)
 		printk(KERN_WARNING "mips_reboot_setup() failed to "
 			"fetch device node \'goldfish_reset\'!\n");
 		return -1;
@@ -56,6 +57,24 @@ static int __init mips_reboot_setup(void)
 	}
 
 	softres_reg = ioremap(base, sizeof(unsigned int));
+=======
+		pr_err("mips_reboot_setup() failed to "
+			"fetch device node \'goldfish_reset\'!\n");
+		return -ENODEV;
+	}
+
+	if (of_property_read_u32(dn, "reg", &base) < 0) {
+		pr_err("mips_reboot_setup() failed to "
+			"fetch device base address property \'reg\'! %x\n", base);
+		return -EINVAL;
+	}
+
+	softres_reg = ioremap(base, sizeof(unsigned int));
+	if (softres_reg == NULL) {
+		pr_err("error to ioremap goldfish_reset base\n");
+		return -ENOMEM;
+	}
+>>>>>>> BRANCH (4f46e5 MIPS: goldfish: Remove EARLY_PRINTK support)
 
 	_machine_restart = mips_machine_restart;
 	_machine_halt = mips_machine_halt;

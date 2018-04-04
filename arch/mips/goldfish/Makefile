@@ -6,11 +6,19 @@ EXTRA_CFLAGS += -Wno-error
 
 CFLAGS_goldfish-platform.o	= -I$(src)/../../../scripts/dtc/libfdt
 
+<<<<<<< HEAD   (3ca543 MIPS: Attach ranchu machine reset and power-off routines)
 obj-$(CONFIG_GOLDFISH)	+= goldfish-platform.o
 obj-$(CONFIG_GOLDFISH)	+= goldfish-interrupt.o
 obj-$(CONFIG_GOLDFISH)	+= goldfish-time.o
 obj-$(CONFIG_GOLDFISH)	+= pm.o
 obj-$(CONFIG_GOLDFISH)	+= goldfish-reset.o
+=======
+obj-$(CONFIG_MIPS_RANCHU)	+= goldfish-platform.o
+obj-$(CONFIG_MIPS_RANCHU)	+= goldfish-interrupt.o
+obj-$(CONFIG_MIPS_RANCHU)	+= goldfish-time.o
+obj-$(CONFIG_MIPS_RANCHU)	+= pm.o
+obj-$(CONFIG_MIPS_RANCHU)	+= goldfish-reset.o
+>>>>>>> BRANCH (4f46e5 MIPS: goldfish: Remove EARLY_PRINTK support)
 
 obj-$(CONFIG_MIPS_GOLDFISH_SWITCH)	+= switch.o
 
