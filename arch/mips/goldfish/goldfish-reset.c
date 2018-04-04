@@ -44,18 +44,22 @@ static void mips_machine_halt(void)
 static int __init mips_reboot_setup(void)
 {
 	if ((dn = of_find_node_by_name(NULL, "goldfish_reset")) == NULL) {
-		printk(KERN_WARNING "mips_reboot_setup() failed to "
+		pr_err("mips_reboot_setup() failed to "
 			"fetch device node \'goldfish_reset\'!\n");
-		return -1;
+		return -ENODEV;
 	}
 
 	if (of_property_read_u32(dn, "reg", &base) < 0) {
-		printk(KERN_WARNING "mips_reboot_setup() failed to "
+		pr_err("mips_reboot_setup() failed to "
 			"fetch device base address property \'reg\'! %x\n", base);
-		return -1;
+		return -EINVAL;
 	}
 
 	softres_reg = ioremap(base, sizeof(unsigned int));
+	if (softres_reg == NULL) {
+		pr_err("error to ioremap goldfish_reset base\n");
+		return -ENOMEM;
+	}
 
 	_machine_restart = mips_machine_restart;
 	_machine_halt = mips_machine_halt;

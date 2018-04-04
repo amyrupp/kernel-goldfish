@@ -492,11 +492,8 @@ static inline void local_r4k_flush_cache_range(void * args)
 		return;
 
 	r4k_blast_dcache();
-	if (exec) {
-		if (!cpu_has_ic_fills_f_dc)
-			wmb();
+	if (exec)
 		r4k_blast_icache();
-	}
 }
 
 static void r4k_flush_cache_range(struct vm_area_struct *vma,
@@ -560,7 +557,6 @@ static inline void local_r4k_flush_cache_page(void *args)
 	pmd_t *pmdp;
 	pte_t *ptep;
 	void *vaddr;
-	int dontflash = 0;
 
 	/*
 	 * If ownes no valid ASID yet, cannot possibly have gotten
@@ -582,10 +578,6 @@ static inline void local_r4k_flush_cache_page(void *args)
 	if (!(pte_present(*ptep)))
 		return;
 
-	/*  accelerate it! See below, just skipping kmap_*()/kunmap_*() */
-	if ((!exec) && !cpu_has_dc_aliases)
-		return;
-
 	if ((mm == current->active_mm) && (pte_val(*ptep) & _PAGE_VALID))
 		vaddr = NULL;
 	else {
@@ -605,8 +597,6 @@ static inline void local_r4k_flush_cache_page(void *args)
 	if (cpu_has_dc_aliases || (exec && !cpu_has_ic_fills_f_dc)) {
 		vaddr ? r4k_blast_dcache_page(addr) :
 			r4k_blast_dcache_user_page(addr);
-		if (exec && !cpu_has_ic_fills_f_dc)
-			wmb();
 		if (exec && !cpu_icache_snoops_remote_store)
 			r4k_blast_scache_page(addr);
 	}
@@ -616,11 +606,9 @@ static inline void local_r4k_flush_cache_page(void *args)
 
 			if (cpu_context(cpu, mm) != 0)
 				drop_mmu_context(mm, cpu);
-			dontflash = 1;
-		} else if (map_coherent || !cpu_has_ic_aliases) {
+		} else
 			vaddr ? r4k_blast_icache_page(addr) :
 				r4k_blast_icache_user_page(addr);
-		}
 	}
 
 	if (vaddr) {
@@ -628,13 +616,6 @@ static inline void local_r4k_flush_cache_page(void *args)
 			kunmap_coherent();
 		else
 			kunmap_atomic(vaddr);
-	}
-
-	/*  in case of I-cache aliasing - blast it via coherent page */
-	if (exec && cpu_has_ic_aliases && (!dontflash) && !map_coherent) {
-		vaddr = kmap_coherent(page, addr);
-		r4k_blast_icache_page((unsigned long)vaddr);
-		kunmap_coherent();
 	}
 }
 
@@ -648,8 +629,6 @@ static void r4k_flush_cache_page(struct vm_area_struct *vma,
 	args.pfn = pfn;
 
 	r4k_on_each_cpu(local_r4k_flush_cache_page, &args);
-	if (cpu_has_dc_aliases)
-		ClearPageDcacheDirty(pfn_to_page(pfn));
 }
 
 static inline void local_r4k_flush_data_cache_page(void * addr)
@@ -663,48 +642,6 @@ static void r4k_flush_data_cache_page(unsigned long addr)
 		local_r4k_flush_data_cache_page((void *)addr);
 	else
 		r4k_on_each_cpu(local_r4k_flush_data_cache_page, (void *) addr);
-}
-
-struct mips_flush_data_cache_range_args {
-	struct vm_area_struct *vma;
-	unsigned long vaddr;
-	unsigned long start;
-	unsigned long len;
-};
-
-static inline void local_r4k_mips_flush_data_cache_range(void *args)
-{
-	struct mips_flush_data_cache_range_args *f_args = args;
-	unsigned long vaddr = f_args->vaddr;
-	unsigned long start = f_args->start;
-	unsigned long len = f_args->len;
-	struct vm_area_struct * vma = f_args->vma;
-
-	blast_dcache_range(start, start + len);
-
-	if ((vma->vm_flags & VM_EXEC) && !cpu_has_ic_fills_f_dc) {
-			wmb();
-
-		/* vma is given for exec check only, mmap is current,
-		   so - no non-current vma page flush, just user or kernel */
-		protected_blast_icache_range(vaddr, vaddr + len);
-	}
-}
-
-/* flush dirty kernel data and a corresponding user instructions (if needed).
-   used in copy_to_user_page() */
-static void r4k_mips_flush_data_cache_range(struct vm_area_struct *vma,
-	unsigned long vaddr, struct page *page, unsigned long start,
-	unsigned long len)
-{
-	struct mips_flush_data_cache_range_args args;
-
-	args.vma = vma;
-	args.vaddr = vaddr;
-	args.start = start;
-	args.len = len;
-
-	r4k_on_each_cpu(local_r4k_mips_flush_data_cache_range, (void *)&args);
 }
 
 struct flush_icache_range_args {
@@ -722,8 +659,6 @@ static inline void local_r4k_flush_icache_range(unsigned long start, unsigned lo
 			protected_blast_dcache_range(start, end);
 		}
 	}
-
-	wmb();
 
 	if (end - start > icache_size)
 		r4k_blast_icache();
@@ -1342,14 +1277,6 @@ static void probe_pcache(void)
 			c->dcache.flags |= MIPS_CACHE_ALIASES;
 	}
 
-#ifdef  CONFIG_HIGHMEM
-	if (((c->dcache.flags & MIPS_CACHE_ALIASES) &&
-	     ((c->dcache.waysize / PAGE_SIZE) > FIX_N_COLOURS)) ||
-	     ((c->icache.flags & MIPS_CACHE_ALIASES) &&
-	     ((c->icache.waysize / PAGE_SIZE) > FIX_N_COLOURS)))
-		panic("PAGE_SIZE*WAYS too small for L1 size, too many colors");
-#endif
-
 	switch (current_cpu_type()) {
 	case CPU_20KC:
 		/*
@@ -1371,12 +1298,10 @@ static void probe_pcache(void)
 		c->icache.ways = 1;
 	}
 
-	printk("Primary instruction cache %ldkB, %s, %s, %slinesize %d bytes.\n",
-	       icache_size >> 10, way_string[c->icache.ways],
+	printk("Primary instruction cache %ldkB, %s, %s, linesize %d bytes.\n",
+	       icache_size >> 10,
 	       c->icache.flags & MIPS_CACHE_VTAG ? "VIVT" : "VIPT",
-	       (c->icache.flags & MIPS_CACHE_ALIASES) ?
-			"I-cache aliases, " : "",
-	       c->icache.linesz);
+	       way_string[c->icache.ways], c->icache.linesz);
 
 	printk("Primary data cache %ldkB, %s, %s, %s, linesize %d bytes\n",
 	       dcache_size >> 10, way_string[c->dcache.ways],
@@ -1728,7 +1653,7 @@ void r4k_cache_init(void)
 	 * This code supports virtually indexed processors and will be
 	 * unnecessarily inefficient on physically indexed processors.
 	 */
-	if (c->dcache.linesz)
+	if (c->dcache.linesz && cpu_has_dc_aliases)
 		shm_align_mask = max_t( unsigned long,
 					c->dcache.sets * c->dcache.linesz - 1,
 					PAGE_SIZE - 1);
@@ -1750,7 +1675,6 @@ void r4k_cache_init(void)
 	flush_icache_all	= r4k_flush_icache_all;
 	local_flush_data_cache_page	= local_r4k_flush_data_cache_page;
 	flush_data_cache_page	= r4k_flush_data_cache_page;
-	mips_flush_data_cache_range = r4k_mips_flush_data_cache_range;
 	flush_icache_range	= r4k_flush_icache_range;
 	local_flush_icache_range	= local_r4k_flush_icache_range;
 
