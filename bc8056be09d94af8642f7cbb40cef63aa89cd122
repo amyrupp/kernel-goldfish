@@ -22,6 +22,30 @@
       "revId": "bc8056be09d94af8642f7cbb40cef63aa89cd122",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6bce9ce_836174a6",
+        "filename": "drivers/tty/goldfish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-04-05T22:23:46Z",
+      "side": 0,
+      "message": "This line is unreachable.",
+      "parentUuid": "fc4f8924_82f6291c",
+      "range": {
+        "startLine": 397,
+        "startChar": 1,
+        "endLine": 397,
+        "endChar": 22
+      },
+      "revId": "bc8056be09d94af8642f7cbb40cef63aa89cd122",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
