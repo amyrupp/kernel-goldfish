@@ -14,6 +14,7 @@
  *
  */
 
+#include <linux/types.h>
 #include <linux/console.h>
 #include <linux/init.h>
 #include <linux/interrupt.h>
@@ -27,6 +28,7 @@
 #include <linux/mm.h>
 #include <linux/dma-mapping.h>
 #include <linux/serial_core.h>
+#include <linux/of.h>
 
 enum {
 	/* Goldfish tty register's offsets */
@@ -73,7 +75,7 @@ static void do_rw_io(struct goldfish_tty *qtty,
 	void __iomem *base = qtty->base;
 
 	spin_lock_irqsave(&qtty->lock, irq_flags);
-	gf_write_ptr(address, base + GOLDFISH_TTY_DATA_PTR,
+	gf_write_ptr((void *)address, base + GOLDFISH_TTY_DATA_PTR,
 		base + GOLDFISH_TTY_DATA_PTR_HIGH);
 	writel(count, base + GOLDFISH_TTY_DATA_LEN);
 
@@ -87,12 +89,13 @@ static void do_rw_io(struct goldfish_tty *qtty,
 
 static inline void goldfish_tty_rw(
 	struct goldfish_tty *qtty,
-	unsigned long address,
+	const void *address_ptr,
 	unsigned count,
 	int is_write)
 {
 	dma_addr_t dma_handle;
 	enum dma_data_direction dma_dir;
+	uintptr_t address = (uintptr_t)address_ptr;
 	dma_dir = (is_write ? DMA_TO_DEVICE : DMA_FROM_DEVICE);
 
 	if (qtty->version) {
@@ -139,16 +142,13 @@ static void goldfish_tty_do_write(int line, const char *buf,
 				  unsigned int count)
 {
 	struct goldfish_tty *qtty = &goldfish_ttys[line];
-	unsigned long address = (unsigned long)(void *)buf;
-
-	goldfish_tty_rw(qtty, address, count, 1);
+	goldfish_tty_rw(qtty, buf, count, 1);
 }
 
 static irqreturn_t goldfish_tty_interrupt(int irq, void *dev_id)
 {
 	struct goldfish_tty *qtty = dev_id;
 	void __iomem *base = qtty->base;
-	unsigned long address;
 	unsigned char *buf;
 	u32 count;
 
@@ -157,9 +157,7 @@ static irqreturn_t goldfish_tty_interrupt(int irq, void *dev_id)
 		return IRQ_NONE;
 
 	count = tty_prepare_flip_string(&qtty->port, &buf, count);
-
-	address = (unsigned long)(void *)buf;
-	goldfish_tty_rw(qtty, address, count, 0);
+	goldfish_tty_rw(qtty, buf, count, 0);
 
 	tty_schedule_flip(&qtty->port);
 	return IRQ_HANDLED;
