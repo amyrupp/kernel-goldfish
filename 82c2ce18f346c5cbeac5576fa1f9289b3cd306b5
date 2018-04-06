@@ -22,6 +22,30 @@
       "revId": "82c2ce18f346c5cbeac5576fa1f9289b3cd306b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d84350e_1693efc8",
+        "filename": "build.config.goldfish.x86_64",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-04-06T17:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e0bfd7_77e0bce1",
+      "range": {
+        "startLine": 2,
+        "startChar": 7,
+        "endLine": 2,
+        "endChar": 31
+      },
+      "revId": "82c2ce18f346c5cbeac5576fa1f9289b3cd306b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
