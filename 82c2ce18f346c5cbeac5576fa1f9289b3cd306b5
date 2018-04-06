@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04e0bfd7_77e0bce1",
+        "filename": "build.config.goldfish.x86_64",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2018-04-06T16:53:02Z",
+      "side": 1,
+      "message": "it should probably be\nmirror-aosp-android-goldfish-4.4-dev",
+      "range": {
+        "startLine": 2,
+        "startChar": 7,
+        "endLine": 2,
+        "endChar": 31
+      },
+      "revId": "82c2ce18f346c5cbeac5576fa1f9289b3cd306b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
