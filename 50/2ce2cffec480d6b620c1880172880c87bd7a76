@@ -1,0 +1,10 @@
+Code-Review+1: Benedict Wong <benedictwong@google.com>
+Code-Review+2: Bo Hu <bohu@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Roman Kiryanov <rkir@google.com>
+Autosubmit+1: Roman Kiryanov <rkir@google.com>
+Submitted-by: android-build-prod (mdb) <android-build-team-robot@google.com>
+Submitted-at: Thu, 26 Apr 2018 21:48:09 +0000
+Reviewed-on: https://android-review.googlesource.com/672431
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.18
