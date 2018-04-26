@@ -22,6 +22,30 @@
       "revId": "d8c37f6dfccfd5560097eb8341da2d97b7a8b9ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346fae7f_bc9c5cd0",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-04-26T20:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "987afdd3_19ed2f36",
+      "range": {
+        "startLine": 615,
+        "startChar": 4,
+        "endLine": 615,
+        "endChar": 7
+      },
+      "revId": "d8c37f6dfccfd5560097eb8341da2d97b7a8b9ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
