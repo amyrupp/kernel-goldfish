@@ -124,6 +124,18 @@ static int goldfish_battery_get_property(struct power_supply *psy,
 	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
 		val->intval = GOLDFISH_BATTERY_READ(data, BATTERY_CHARGE_COUNTER);
 		break;
+	case POWER_SUPPLY_PROP_CURRENT_NOW:
+		val->intval = 900000;//Instantaneous battery current in uA
+		break;
+	case POWER_SUPPLY_PROP_CURRENT_AVG:
+		val->intval = 900000;//Battery current in uA
+		break;
+	case POWER_SUPPLY_PROP_CHARGE_FULL:
+		val->intval = 3000000;//Battery charge value when it is considered to be "full" in uA-h
+		break;
+	case POWER_SUPPLY_PROP_CYCLE_COUNT:
+		val->intval = 10;
+		break;
 	default:
 		ret = -EINVAL;
 		break;
@@ -141,6 +153,10 @@ static enum power_supply_property goldfish_battery_props[] = {
 	POWER_SUPPLY_PROP_VOLTAGE_NOW,
 	POWER_SUPPLY_PROP_TEMP,
 	POWER_SUPPLY_PROP_CHARGE_COUNTER,
+	POWER_SUPPLY_PROP_CURRENT_NOW,
+	POWER_SUPPLY_PROP_CURRENT_AVG,
+	POWER_SUPPLY_PROP_CHARGE_FULL,
+	POWER_SUPPLY_PROP_CYCLE_COUNT,
 };
 
 static enum power_supply_property goldfish_ac_props[] = {
