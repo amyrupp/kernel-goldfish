@@ -91,6 +91,7 @@ ifeq ($(CONFIG_X86_32),y)
 
         # temporary until string.h is fixed
         KBUILD_CFLAGS += -ffreestanding
+        APPENDED_DTB_IMAGE_NAMES = $(CONFIG_BUILD_X86_APPENDED_DTB_IMAGE_NAMES)
 else
         BITS := 64
         UTS_MACHINE := x86_64
@@ -145,6 +146,7 @@ else
         # this works around some issues with generating unwind tables in older gccs
         # newer gccs do it by default
         KBUILD_CFLAGS += $(call cc-option,-maccumulate-outgoing-args)
+        APPENDED_DTB_IMAGE_NAMES = $(CONFIG_BUILD_X86_64_APPENDED_DTB_IMAGE_NAMES)
 endif
 
 # Make sure compiler does not have buggy stack-protector support.
@@ -218,6 +220,17 @@ ifdef CONFIG_RETPOLINE
     endif
 endif
 
+%.dtb: | scripts
+	$(Q)$(MAKE) $(build)=$(boot)/dts MACHINE=$(MACHINE) $(boot)/dts/$@
+
+PHONY += dtbs dtbs_install
+
+dtbs: prepare scripts
+	$(Q)$(MAKE) $(build)=$(boot)/dts
+
+dtbs_install:
+	$(Q)$(MAKE) $(dtbinst)=$(boot)/dts
+
 archscripts: scripts_basic
 	$(Q)$(MAKE) $(build)=arch/x86/tools relocs
 
@@ -272,6 +285,14 @@ all: bzImage
 
 # KBUILD_IMAGE specify target image being built
 KBUILD_IMAGE := $(boot)/bzImage
+
+DTB_NAMES := $(subst $\",,$(APPENDED_DTB_IMAGE_NAMES))
+ifneq ($(DTB_NAMES),)
+DTB_LIST := $(addsuffix .dtb,$(DTB_NAMES))
+else
+DTB_LIST := $(dtb-y)
+endif
+DTB_OBJS := $(addprefix $(obj)/dts/,$(DTB_LIST))
 
 bzImage: vmlinux
 ifeq ($(CONFIG_X86_DECODER_SELFTEST),y)
