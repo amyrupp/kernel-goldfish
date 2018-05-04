@@ -26,6 +26,9 @@
 #include <linux/io.h>
 #include <linux/acpi.h>
 
+#define CURRENT_900000_UA 900000 /* 900000 uA */
+#define CHARGE_300000_UAH 3000000 /* 3000000 uA-h*/
+
 struct goldfish_battery_data {
 	void __iomem *reg_base;
 	int irq;
@@ -124,6 +127,18 @@ static int goldfish_battery_get_property(struct power_supply *psy,
 	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
 		val->intval = GOLDFISH_BATTERY_READ(data, BATTERY_CHARGE_COUNTER);
 		break;
+	case POWER_SUPPLY_PROP_CURRENT_NOW:
+		val->intval = CURRENT_900000_UA;
+		break;
+	case POWER_SUPPLY_PROP_CURRENT_AVG:
+		val->intval = CURRENT_900000_UA;
+		break;
+	case POWER_SUPPLY_PROP_CHARGE_FULL:
+		val->intval = CHARGE_300000_UAH;
+		break;
+	case POWER_SUPPLY_PROP_CYCLE_COUNT:
+		val->intval = 10;
+		break;
 	default:
 		ret = -EINVAL;
 		break;
@@ -141,6 +156,10 @@ static enum power_supply_property goldfish_battery_props[] = {
 	POWER_SUPPLY_PROP_VOLTAGE_NOW,
 	POWER_SUPPLY_PROP_TEMP,
 	POWER_SUPPLY_PROP_CHARGE_COUNTER,
+	POWER_SUPPLY_PROP_CURRENT_NOW,
+	POWER_SUPPLY_PROP_CURRENT_AVG,
+	POWER_SUPPLY_PROP_CHARGE_FULL,
+	POWER_SUPPLY_PROP_CYCLE_COUNT,
 };
 
 static enum power_supply_property goldfish_ac_props[] = {
