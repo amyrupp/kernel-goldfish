@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "002e8c94_81deeee5",
+        "filename": "drivers/power/goldfish_battery.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-07T17:25:17Z",
+      "side": 1,
+      "message": "Could you please create named constants? This will save on comments.",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "8f72871cec44e561612545f5d89f197aecea13c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47d47042_9267252f",
+        "filename": "drivers/power/goldfish_battery.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-07T17:25:17Z",
+      "side": 1,
+      "message": "Is this home many times the device was powered on?",
+      "range": {
+        "startLine": 137,
+        "startChar": 16,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "8f72871cec44e561612545f5d89f197aecea13c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
