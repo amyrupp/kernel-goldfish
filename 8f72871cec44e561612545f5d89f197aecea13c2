@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d065e4f7_ff5e0647",
+        "filename": "drivers/power/goldfish_battery.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2018-05-07T17:39:38Z",
+      "side": 1,
+      "message": "yeah, I agree using a constant is better.",
+      "parentUuid": "002e8c94_81deeee5",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "8f72871cec44e561612545f5d89f197aecea13c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47d47042_9267252f",
         "filename": "drivers/power/goldfish_battery.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-07T17:25:17Z",
       "side": 1,
       "message": "Is this home many times the device was powered on?",
+      "range": {
+        "startLine": 137,
+        "startChar": 16,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "8f72871cec44e561612545f5d89f197aecea13c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a72f50d0_8c96122a",
+        "filename": "drivers/power/goldfish_battery.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2018-05-07T17:39:38Z",
+      "side": 1,
+      "message": "This is the how many times the battery has a full charging cycle.",
+      "parentUuid": "47d47042_9267252f",
       "range": {
         "startLine": 137,
         "startChar": 16,
