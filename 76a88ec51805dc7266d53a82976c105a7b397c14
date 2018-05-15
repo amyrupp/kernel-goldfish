@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "446cd2cd_3c078224",
+        "filename": "drivers/power/goldfish_battery.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-15T22:38:31Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to add the constant value into the name of the constant.\n\n#define POWER_SUPPLY_CURRENT_UA (900000) /* in uAmp */\n#define POWER_SUPPLY_CHARGE_FULL_UAH (300000) /* in uAmp*H */",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "76a88ec51805dc7266d53a82976c105a7b397c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
