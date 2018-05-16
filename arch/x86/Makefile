@@ -218,6 +218,17 @@ ifdef CONFIG_RETPOLINE
     endif
 endif
 
+%.dtb: | scripts
+	$(Q)$(MAKE) $(build)=$(boot)/dts MACHINE=$(MACHINE) $(boot)/dts/$@
+
+PHONY += dtbs dtbs_install
+
+dtbs: prepare scripts
+	$(Q)$(MAKE) $(build)=$(boot)/dts
+
+dtbs_install:
+	$(Q)$(MAKE) $(dtbinst)=$(boot)/dts
+
 archscripts: scripts_basic
 	$(Q)$(MAKE) $(build)=arch/x86/tools relocs
 
@@ -265,13 +276,22 @@ boot := arch/x86/boot
 
 BOOT_TARGETS = bzlilo bzdisk fdimage fdimage144 fdimage288 isoimage
 
-PHONY += bzImage $(BOOT_TARGETS)
+# KBUILD_IMAGE specify target image being built
+ifeq ($(CONFIG_BUILD_X86_APPENDED_DTB_IMAGE),y)
+$(error with DTB)
+# Build the DT binary blobs if we have OF configured
+KBUILD_IMAGE := $(boot)/bzImage-dtb
+KBUILD_DTBS := dtbs
+else
+$(error no DTB)
+KBUILD_IMAGE := $(boot)/bzImage
+KBUILD_DTBS := # none
+endif
+
+PHONY += $(KBUILD_IMAGE) $(BOOT_TARGETS)
 
 # Default kernel to build
-all: bzImage
-
-# KBUILD_IMAGE specify target image being built
-KBUILD_IMAGE := $(boot)/bzImage
+all: $(KBUILD_IMAGE) $(KBUILD_DTBS)
 
 bzImage: vmlinux
 ifeq ($(CONFIG_X86_DECODER_SELFTEST),y)
@@ -281,12 +301,27 @@ endif
 	$(Q)mkdir -p $(objtree)/arch/$(UTS_MACHINE)/boot
 	$(Q)ln -fsn ../../x86/boot/bzImage $(objtree)/arch/$(UTS_MACHINE)/boot/$@
 
+bzImage-dtb: vmlinux scripts dtbs
+	$(error DTB*DTB)
+#	$(Q)$(MAKE) $(build)=$(boot) $(KBUILD_IMAGE) $(boot)/$@
+
 $(BOOT_TARGETS): vmlinux
 	$(Q)$(MAKE) $(build)=$(boot) $@
 
 PHONY += install
 install:
 	$(Q)$(MAKE) $(build)=$(boot) $@
+
+%.dtb: | scripts
+	$(Q)$(MAKE) $(build)=$(boot)/dts $(boot)/dts/$@
+
+PHONY += dtbs dtbs_install
+
+dtbs: prepare scripts
+	$(Q)$(MAKE) $(build)=$(boot)/dts
+
+dtbs_install:
+	$(Q)$(MAKE) $(dtbinst)=$(boot)/dts
 
 PHONY += vdso_install
 vdso_install:

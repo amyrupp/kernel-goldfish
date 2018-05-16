@@ -2695,6 +2695,21 @@ config PMC_ATOM
 	def_bool y
         depends on PCI
 
+config USE_OF
+	bool "Flattened Device Tree support"
+	select OF
+	select OF_UNITTEST
+	help
+	  Include support for flattened device tree machine descriptions.
+
+config BUILD_X86_APPENDED_DTB_IMAGE
+	bool "Build a concatenated zImage/dtb by default"
+	select USE_OF
+	help
+	  Enabling this option will cause a concatenated zImage and DTB to
+	  be built by default (instead of a standalone zImage.)  The image
+	  will built in arch/x86/boot/zImage-dtb.<dtb name> .
+
 source "net/Kconfig"
 
 source "drivers/Kconfig"
