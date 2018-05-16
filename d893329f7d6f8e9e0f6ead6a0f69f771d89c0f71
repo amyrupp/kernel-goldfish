@@ -22,6 +22,30 @@
       "revId": "d893329f7d6f8e9e0f6ead6a0f69f771d89c0f71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41995e01_8089b694",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2018-05-16T13:59:32Z",
+      "side": 1,
+      "message": "True. Ideally, we want to use the values supplied from emulator but I avoid the error logs \"goldfish_battery_read: Bad offset \" as we did the update last time. So what I think could be practical is, to have the driver use constant value for a while and also update emulator\u0027s goldfish_battery.c. After a while, change the driver to use the value provided by emulator.",
+      "parentUuid": "72cad950_5c0b64ee",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "d893329f7d6f8e9e0f6ead6a0f69f771d89c0f71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
