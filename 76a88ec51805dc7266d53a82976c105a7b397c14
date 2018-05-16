@@ -46,6 +46,30 @@
       "revId": "76a88ec51805dc7266d53a82976c105a7b397c14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d8b95fd_79e23ed4",
+        "filename": "drivers/power/goldfish_battery.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2018-05-16T00:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3207d50d_4a85cf23",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "76a88ec51805dc7266d53a82976c105a7b397c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
