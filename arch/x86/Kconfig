@@ -2695,6 +2695,33 @@ config PMC_ATOM
 	def_bool y
         depends on PCI
 
+config USE_OF
+	bool "Flattened Device Tree support"
+	select OF
+	select OF_UNITTEST
+	help
+	  Include support for flattened device tree machine descriptions.
+
+config BUILD_X86_APPENDED_DTB_IMAGE
+	bool "Build a concatenated zImage/dtb by default"
+	select USE_OF
+	help
+	  Enabling this option will cause a concatenated zImage and DTB to
+	  be built by default (instead of a standalone zImage.)  The image
+	  will built in arch/x86/boot/zImage-dtb.<dtb name> .
+
+config APPENDED_DTB_ARCH_X86_RANCHU
+	bool "Use x86_ranchu.dts to build DTB"
+	select BUILD_X86_APPENDED_DTB_IMAGE
+	help
+	  This option builds x86_ranchu.dts and bakes it into the kernel.
+
+config APPENDED_DTB_ARCH_X86_64_RANCHU
+	bool "Use x86_64_ranchu.dts to build DTB"
+	select BUILD_X86_APPENDED_DTB_IMAGE
+	help
+	  This option builds x86_64_ranchu.dts and bakes it into the kernel.
+
 source "net/Kconfig"
 
 source "drivers/Kconfig"
