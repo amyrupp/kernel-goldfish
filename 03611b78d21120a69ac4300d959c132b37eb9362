@@ -22,6 +22,30 @@
       "revId": "03611b78d21120a69ac4300d959c132b37eb9362",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4423470_8701687b",
+        "filename": "arch/x86/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-17T20:44:27Z",
+      "side": 1,
+      "message": "Image.gz will not have the fwdata driver inside. I am not sure if it will be useful. Also image consumers expect Image.gz. If we go with Image.gz-dtb, we need to update places where we consume this file.",
+      "parentUuid": "274c8b4c_38a8c403",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 0
+      },
+      "revId": "03611b78d21120a69ac4300d959c132b37eb9362",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
