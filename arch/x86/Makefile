@@ -265,21 +265,31 @@ boot := arch/x86/boot
 
 BOOT_TARGETS = bzlilo bzdisk fdimage fdimage144 fdimage288 isoimage
 
-PHONY += bzImage $(BOOT_TARGETS)
+ifeq ($(CONFIG_USE_OF),y)
+# Build the DT binary blobs if requested
+DTB_NAME := $(subst $\",,$(CONFIG_BUILD_X86_APPENDED_DTB_IMAGE_NAME))
+KBUILD_IMAGE_NAME := bzImage-$(DTB_NAME)
+DTBS_DEPS := dtbs
+else
+KBUILD_IMAGE_NAME := bzImage
+DTBS_DEPS := # none
+endif
+
+PHONY += $(BOOT_TARGETS)
 
 # Default kernel to build
-all: bzImage
+all: $(KBUILD_IMAGE_NAME)
 
 # KBUILD_IMAGE specify target image being built
-KBUILD_IMAGE := $(boot)/bzImage
+KBUILD_IMAGE := $(boot)/$(KBUILD_IMAGE_NAME)
 
-bzImage: vmlinux
+$(KBUILD_IMAGE_NAME): vmlinux $(DTBS_DEPS)
 ifeq ($(CONFIG_X86_DECODER_SELFTEST),y)
 	$(Q)$(MAKE) $(build)=arch/x86/tools posttest
 endif
 	$(Q)$(MAKE) $(build)=$(boot) $(KBUILD_IMAGE)
 	$(Q)mkdir -p $(objtree)/arch/$(UTS_MACHINE)/boot
-	$(Q)ln -fsn ../../x86/boot/bzImage $(objtree)/arch/$(UTS_MACHINE)/boot/$@
+	$(Q)ln -fsn ../../x86/boot/$(KBUILD_IMAGE_NAME) $(objtree)/arch/$(UTS_MACHINE)/boot/$@
 
 $(BOOT_TARGETS): vmlinux
 	$(Q)$(MAKE) $(build)=$(boot) $@
@@ -287,6 +297,17 @@ $(BOOT_TARGETS): vmlinux
 PHONY += install
 install:
 	$(Q)$(MAKE) $(build)=$(boot) $@
+
+%.dtb: | scripts
+	$(Q)$(MAKE) $(build)=$(boot)/dts $(boot)/dts/$@
+
+PHONY += dtbs dtbs_install
+
+dtbs: prepare scripts
+	$(Q)$(MAKE) $(build)=$(boot)/dts
+
+dtbs_install:
+	$(Q)$(MAKE) $(dtbinst)=$(boot)/dts
 
 PHONY += vdso_install
 vdso_install:

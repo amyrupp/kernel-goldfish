@@ -9,6 +9,8 @@
 # Changed by many, many contributors over the years.
 #
 
+include $(srctree)/arch/x86/boot/dts/Makefile
+
 KASAN_SANITIZE := n
 
 # Kernel does not boot with kcov instrumentation here.
