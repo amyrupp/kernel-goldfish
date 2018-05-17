@@ -46,6 +46,30 @@
       "revId": "03611b78d21120a69ac4300d959c132b37eb9362",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e545db22_4d9a138d",
+        "filename": "arch/x86/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-05-17T20:50:53Z",
+      "side": 1,
+      "message": "Since this is not an upstream feature I think that\u0027s OK.",
+      "parentUuid": "f4423470_8701687b",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 0
+      },
+      "revId": "03611b78d21120a69ac4300d959c132b37eb9362",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
