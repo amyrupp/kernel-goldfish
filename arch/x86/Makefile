@@ -265,21 +265,38 @@ boot := arch/x86/boot
 
 BOOT_TARGETS = bzlilo bzdisk fdimage fdimage144 fdimage288 isoimage
 
-PHONY += bzImage $(BOOT_TARGETS)
+ifeq ($(CONFIG_USE_OF),y)
+# Build the DT binary blobs if requested
+KBUILD_IMAGE_NAME := bzImage-dtb
+DTBS_DEPS := dtbs
+PHONY += $(KBUILD_IMAGE_NAME)
+else
+KBUILD_IMAGE_NAME := bzImage-nodtb
+DTBS_DEPS := # none
+endif
+
+OUTPUT_IMAGE_NAME := $(objtree)/arch/$(UTS_MACHINE)/boot/bzImage
+
+PHONY += bzImage-dtb bzImage-nodtb ImageBase $(BOOT_TARGETS)
 
 # Default kernel to build
-all: bzImage
+all: $(KBUILD_IMAGE_NAME)
 
 # KBUILD_IMAGE specify target image being built
-KBUILD_IMAGE := $(boot)/bzImage
+KBUILD_IMAGE := $(boot)/$(KBUILD_IMAGE_NAME)
 
-bzImage: vmlinux
+ImageBase: vmlinux
 ifeq ($(CONFIG_X86_DECODER_SELFTEST),y)
 	$(Q)$(MAKE) $(build)=arch/x86/tools posttest
 endif
 	$(Q)$(MAKE) $(build)=$(boot) $(KBUILD_IMAGE)
 	$(Q)mkdir -p $(objtree)/arch/$(UTS_MACHINE)/boot
-	$(Q)ln -fsn ../../x86/boot/bzImage $(objtree)/arch/$(UTS_MACHINE)/boot/$@
+
+bzImage-nodtb: ImageBase
+	$(Q)ln -fsn ../../x86/boot/bzImage-nodtb $(OUTPUT_IMAGE_NAME)
+
+bzImage-dtb: ImageBase $(DTBS_DEPS)
+	$(Q)ln -fsn ../../x86/boot/bzImage-dtb $(OUTPUT_IMAGE_NAME)
 
 $(BOOT_TARGETS): vmlinux
 	$(Q)$(MAKE) $(build)=$(boot) $@
@@ -287,6 +304,17 @@ $(BOOT_TARGETS): vmlinux
 PHONY += install
 install:
 	$(Q)$(MAKE) $(build)=$(boot) $@
+
+%.dtb: | scripts
+	$(Q)$(MAKE) $(build)=$(boot)/dts $(boot)/dts/$@
+
+PHONY += dtbs dtbs_install
+
+dtbs: prepare scripts
+	$(Q)$(MAKE) $(build)=$(boot)/dts
+
+dtbs_install:
+	$(Q)$(MAKE) $(dtbinst)=$(boot)/dts
 
 PHONY += vdso_install
 vdso_install:
