@@ -2695,6 +2695,13 @@ config PMC_ATOM
 	def_bool y
         depends on PCI
 
+config USE_OF
+	bool "Flattened Device Tree support"
+	select OF
+	select OF_UNITTEST
+	help
+	  Include support for flattened device tree machine descriptions.
+
 source "net/Kconfig"
 
 source "drivers/Kconfig"
