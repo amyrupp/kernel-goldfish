@@ -166,6 +166,30 @@
       "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c85663_a1c9ce35",
+        "filename": "arch/x86/boot/dts/ranchu.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-05-18T20:10:02Z",
+      "side": 1,
+      "message": "I think that\u0027s correct, you probably shouldn\u0027t use a tightly-packed number because if a new partition has to be introduced later that relates to userdata or encryption, you would ideally not need to modify the dtb for vendor.",
+      "parentUuid": "c82e391a_42dd65a0",
+      "range": {
+        "startLine": 15,
+        "startChar": 77,
+        "endLine": 15,
+        "endChar": 85
+      },
+      "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
