@@ -142,6 +142,30 @@
       "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c82e391a_42dd65a0",
+        "filename": "arch/x86/boot/dts/ranchu.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-18T19:56:59Z",
+      "side": 1,
+      "message": "If I understand this correctly, we can put some random value (e.g. 0000:00:25.0) into DTS and put the same value in QEMU. Is this correct? Will 6 or 7 work then?",
+      "parentUuid": "22a91a71_483b71cf",
+      "range": {
+        "startLine": 15,
+        "startChar": 77,
+        "endLine": 15,
+        "endChar": 85
+      },
+      "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
