@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06f9ceab_5d3bcc68",
+        "filename": "arch/x86/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-05-18T18:19:57Z",
+      "side": 1,
+      "message": "Can you make sure this builds if USE_OF is selected but BUILD_X86_APPENDED_DTB_IMAGE_NAME is the empty string?",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 5
+      },
+      "revId": "b6f908dcde221e934a5a0c71150a18854a85821f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
