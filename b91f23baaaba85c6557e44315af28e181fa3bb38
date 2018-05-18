@@ -118,6 +118,30 @@
       "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a91a71_483b71cf",
+        "filename": "arch/x86/boot/dts/ranchu.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-05-18T18:29:08Z",
+      "side": 1,
+      "message": "So if I understand correctly, the reason this becomes a problem is that all of your \u0027partitions\u0027 are being attached a different block devices, so the PCI address increments for each block device.\n\nIt sounds like changing userdata\u0027s device name would be painful because it would involve filesystem fstab changes -- got it. However, vendor should not be an issue any more because init will mount that after reading the DT, so we are free to change it?\n\nIf I am right, then I believe the easy fix is to \u0027fix\u0027 the assigned PCI bus address for vendor. I believe QEMU allows you to do this with the \"addr\" parameter to -device when you attach the disk. That should be a backwards compatible change because you were previously retrieving the vendor device from the fwdata device instead.",
+      "parentUuid": "ff99dee0_663b04f0",
+      "range": {
+        "startLine": 15,
+        "startChar": 77,
+        "endLine": 15,
+        "endChar": 85
+      },
+      "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
