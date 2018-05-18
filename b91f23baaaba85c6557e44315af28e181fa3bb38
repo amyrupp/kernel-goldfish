@@ -22,6 +22,30 @@
       "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21e62960_18a50116",
+        "filename": "arch/x86/boot/dts/ranchu.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-18T17:56:06Z",
+      "side": 1,
+      "message": "Thank you for pointing this.\n\nAlistair, we have two disks (6 (unencrypted) and 7 (encrypted)). We need to use different DTB depending on which one provided. How do you solve this issue in arm?",
+      "parentUuid": "65fc5726_af125a29",
+      "range": {
+        "startLine": 15,
+        "startChar": 77,
+        "endLine": 15,
+        "endChar": 85
+      },
+      "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
