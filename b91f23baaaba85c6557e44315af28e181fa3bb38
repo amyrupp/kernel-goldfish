@@ -46,6 +46,30 @@
       "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f161dd2_098bf3cc",
+        "filename": "arch/x86/boot/dts/ranchu.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-05-18T18:01:13Z",
+      "side": 1,
+      "message": "Seems odd you would have an encrypted \u0027vendor\u0027 partition? Are you sure about this?\n\nIs there any reason you guys are using the /dev/block/pci paths? Have you explored using virtio-blk or virtio-scsi instead?",
+      "parentUuid": "21e62960_18a50116",
+      "range": {
+        "startLine": 15,
+        "startChar": 77,
+        "endLine": 15,
+        "endChar": 85
+      },
+      "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
