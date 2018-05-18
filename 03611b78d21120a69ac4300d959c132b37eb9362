@@ -70,6 +70,30 @@
       "revId": "03611b78d21120a69ac4300d959c132b37eb9362",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf50925_bc7dc151",
+        "filename": "arch/x86/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-18T00:31:51Z",
+      "side": 1,
+      "message": "Do you mean to leave it as is?",
+      "parentUuid": "e545db22_4d9a138d",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 0
+      },
+      "revId": "03611b78d21120a69ac4300d959c132b37eb9362",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
