@@ -190,6 +190,30 @@
       "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa843c38_b00beeec",
+        "filename": "arch/x86/boot/dts/ranchu.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-18T21:15:31Z",
+      "side": 1,
+      "message": "I set it to 20. Could you please take a look?",
+      "parentUuid": "b6c85663_a1c9ce35",
+      "range": {
+        "startLine": 15,
+        "startChar": 77,
+        "endLine": 15,
+        "endChar": 85
+      },
+      "revId": "b91f23baaaba85c6557e44315af28e181fa3bb38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
