@@ -94,6 +94,30 @@
       "revId": "03611b78d21120a69ac4300d959c132b37eb9362",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "333b61e1_7ee395c2",
+        "filename": "arch/x86/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-05-18T00:43:06Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "9bf50925_bc7dc151",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 0
+      },
+      "revId": "03611b78d21120a69ac4300d959c132b37eb9362",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
