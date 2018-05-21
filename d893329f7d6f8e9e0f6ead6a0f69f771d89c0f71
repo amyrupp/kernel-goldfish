@@ -70,6 +70,30 @@
       "revId": "d893329f7d6f8e9e0f6ead6a0f69f771d89c0f71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d7a9909_dcb5a889",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2018-05-21T17:57:05Z",
+      "side": 1,
+      "message": "I will look into the versioning probing solution.",
+      "parentUuid": "13bb97ca_43f9da46",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "d893329f7d6f8e9e0f6ead6a0f69f771d89c0f71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
