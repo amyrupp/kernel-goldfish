@@ -46,6 +46,30 @@
       "revId": "d893329f7d6f8e9e0f6ead6a0f69f771d89c0f71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13bb97ca_43f9da46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2018-05-21T14:53:33Z",
+      "side": 1,
+      "message": "can you make such changes in emu-master-dev ?\nmaybe have something like versioning probing so that we\ncan update kernel driver and emulator easier in the future?\n\nyou can take a look at goldfish pipe to find out how it is done",
+      "parentUuid": "41995e01_8089b694",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "d893329f7d6f8e9e0f6ead6a0f69f771d89c0f71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
