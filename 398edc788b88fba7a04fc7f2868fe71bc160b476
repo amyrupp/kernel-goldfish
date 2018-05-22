@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64f31da4_daa6e860",
+        "filename": "arch/x86/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-22T21:52:06Z",
+      "side": 1,
+      "message": "Bo, could you please confirm if this is ok?",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 60
+      },
+      "revId": "398edc788b88fba7a04fc7f2868fe71bc160b476",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
