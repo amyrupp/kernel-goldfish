@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a774463_8ed7f448",
+        "filename": "arch/x86/boot/dts/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-23T22:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a217fac_b7b33539",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 5
+      },
+      "revId": "ba58daaa4709334c99992d2b7d98db4b84a5c113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "600d28f3_2e24f3f3",
         "filename": "arch/x86/boot/dts/Makefile",
         "patchSetId": 3
@@ -69,6 +93,30 @@
       "revId": "ba58daaa4709334c99992d2b7d98db4b84a5c113",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6aa203a_99747389",
+        "filename": "arch/x86/boot/dts/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-23T22:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "386971d7_11b4ec00",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "ba58daaa4709334c99992d2b7d98db4b84a5c113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
