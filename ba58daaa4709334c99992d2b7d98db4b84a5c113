@@ -22,6 +22,30 @@
       "revId": "ba58daaa4709334c99992d2b7d98db4b84a5c113",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "386971d7_11b4ec00",
+        "filename": "arch/x86/boot/dts/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-05-23T19:41:33Z",
+      "side": 1,
+      "message": "Yes it will. What happened to CONFIG_BUILD_X86_APPENDED_DTB_IMAGE_NAME? This was a fine way to handle this problem.",
+      "parentUuid": "600d28f3_2e24f3f3",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "ba58daaa4709334c99992d2b7d98db4b84a5c113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
