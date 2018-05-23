@@ -22,6 +22,30 @@
       "revId": "734061232966a3bead0ca486ccfaeab9e210fce9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c992c5b_39ba2bc8",
+        "filename": "arch/x86/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-05-23T22:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f66ed79_42ff920b",
+      "range": {
+        "startLine": 2710,
+        "startChar": 13,
+        "endLine": 2710,
+        "endChar": 16
+      },
+      "revId": "734061232966a3bead0ca486ccfaeab9e210fce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
