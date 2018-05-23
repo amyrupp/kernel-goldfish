@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9a217fac_b7b33539",
+        "filename": "arch/x86/boot/dts/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-05-23T19:45:20Z",
+      "side": 1,
+      "message": "Can you cherry-pick abc5896b778581fb2396f018a82334c701a1c261 from upstream instead? I think it would be a cleaner solution.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 5
+      },
+      "revId": "ba58daaa4709334c99992d2b7d98db4b84a5c113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "600d28f3_2e24f3f3",
         "filename": "arch/x86/boot/dts/Makefile",
         "patchSetId": 3
