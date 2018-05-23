@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "600d28f3_2e24f3f3",
+        "filename": "arch/x86/boot/dts/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2018-05-23T17:35:36Z",
+      "side": 1,
+      "message": "this is too emulator specific, and we might get rejected by kernel/common\nat least it should be some variable configurable in config file",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "ba58daaa4709334c99992d2b7d98db4b84a5c113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
