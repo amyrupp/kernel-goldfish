@@ -22,6 +22,30 @@
       "revId": "398edc788b88fba7a04fc7f2868fe71bc160b476",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ff336e_1c9f12e7",
+        "filename": "arch/x86/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-05-23T19:40:08Z",
+      "side": 1,
+      "message": "Adding a static bzImage-dtb or just plain bzImage for your appended version is OK, for sure.\n\nHardcoding bzImage-nodtb for the non-dtb path is not acceptable because if the kernel is not configured with FDT or a DTB file, it should not have a bzImage-nodtb file.",
+      "parentUuid": "64f31da4_daa6e860",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 60
+      },
+      "revId": "398edc788b88fba7a04fc7f2868fe71bc160b476",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
