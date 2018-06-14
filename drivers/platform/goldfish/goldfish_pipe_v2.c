@@ -825,9 +825,9 @@ static void goldfish_pipe_dma_release_guest_locked(struct goldfish_pipe *pipe)
 
 	if (dma->dma_vaddr) {
 		dma_free_coherent(
-				dma->pdev_dev,
+				pipe->dev->pdev_dev,
 				dma->dma_size,
-				dma->dma_vaddr,
+				(void *)dma->dma_vaddr,
 				dma->phys_begin);
 		pipe->dev->dma_alloc_total -= dma->dma_size;
 		pr_debug("after delete of dma @ 0x%llx: alloc total %zu\n",
@@ -924,9 +924,9 @@ static void goldfish_pipe_dma_alloc_locked(struct goldfish_pipe *pipe)
 	}
 
 	dma->phys_begin = 0;
-	dma->dma_vaddr =
+	dma->dma_vaddr = (uint64_t)
 		dma_alloc_coherent(
-				dma->pdev_dev,
+				pipe->dev->pdev_dev,
 				dma->dma_size,
 				&dma->phys_begin,
 				GFP_KERNEL);
@@ -936,7 +936,7 @@ static void goldfish_pipe_dma_alloc_locked(struct goldfish_pipe *pipe)
 	pipe->dev->dma_alloc_total += dma->dma_size;
 
 	pr_debug("%s: got v/p addrs "
-			"0x%p 0x%llx sz %zu total alloc %zu\n",
+			"0x%llx 0x%llx sz %llu total alloc %zu\n",
 			__func__,
 			dma->dma_vaddr,
 			dma->phys_begin,
@@ -1020,7 +1020,6 @@ static int goldfish_pipe_dma_create_region(
 			kfree(dma);
 			return -ERESTARTSYS;
 		} else {
-			dma->pdev_dev = pipe->dev->pdev_dev;
 			pipe->dma = dma;
 			mutex_unlock(&pipe->lock);
 			return 0;

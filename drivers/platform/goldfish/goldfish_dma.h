@@ -81,11 +81,12 @@
 struct goldfish_pipe_command;
 
 struct goldfish_dma_context {
-	struct device *pdev_dev;	/* pointer to feed to dma_***_coherent */
-	void *dma_vaddr;		/* kernel vaddr of dma region */
-	size_t dma_size;		/* size of dma region */
-	dma_addr_t phys_begin;		/* paddr of dma region */
-	dma_addr_t phys_end;		/* paddr of dma region + dma_size */
+	uint64_t dma_vaddr;		/* kernel vaddr of dma region */
+	uint64_t dma_size;		/* size of dma region */
+	uint64_t phys_begin;		/* paddr of dma region */
+	uint64_t phys_end;		/* paddr of dma region + dma_size */
+	int32_t fd;			/* used in the user space */
+	int32_t fd_padding;		/* not used */
 };
 
 struct goldfish_dma_ioctl_info {
