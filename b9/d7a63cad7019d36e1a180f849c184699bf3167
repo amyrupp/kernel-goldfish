@@ -1,0 +1,10 @@
+Code-Review+2: Bo Hu <bohu@google.com>
+Code-Review+1: Haitao Shan <hshan@google.com>
+Verified+1: Haitao Shan <hshan@google.com>
+Autosubmit+1: Haitao Shan <hshan@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Wed, 25 Jul 2018 16:25:29 +0000
+Reviewed-on: https://android-review.googlesource.com/721231
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-3.10
