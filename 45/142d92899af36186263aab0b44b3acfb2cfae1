@@ -1,0 +1,12 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Bo Hu <bohu@google.com>
+Code-Review+1: Roman Kiryanov <rkir@google.com>
+Code-Review+1: Weilun Du <wdu@google.com>
+Autosubmit+1: Weilun Du <wdu@google.com>
+Presubmit-Ready+1: Weilun Du <wdu@google.com>
+Verified+1: Weilun Du <wdu@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 30 Jul 2018 20:59:09 +0000
+Reviewed-on: https://android-review.googlesource.com/679196
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-4.4-dev
