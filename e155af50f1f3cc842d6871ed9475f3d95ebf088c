@@ -46,6 +46,30 @@
       "revId": "e155af50f1f3cc842d6871ed9475f3d95ebf088c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a8f78f_e4ac87f8",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-08-02T23:25:46Z",
+      "side": 1,
+      "message": "It is fixed here:\n\nhttps://android-review.googlesource.com/c/platform/external/qemu/+/705851",
+      "parentUuid": "65c8920f_11ce3e9b",
+      "range": {
+        "startLine": 967,
+        "startChar": 1,
+        "endLine": 967,
+        "endChar": 8
+      },
+      "revId": "e155af50f1f3cc842d6871ed9475f3d95ebf088c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
