@@ -22,6 +22,30 @@
       "revId": "e155af50f1f3cc842d6871ed9475f3d95ebf088c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c8920f_11ce3e9b",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-08-02T23:18:04Z",
+      "side": 1,
+      "message": "Do you know which CL fixes it? I recall there was a status code fix somewhere that you did a while ago. It is likely in the latest stable emulator already.\n\nAlternatively, what if we just take these two lines:\n\n\tif (!dma-\u003edma_vaddr)\n\t\treturn -ENOMEM;\n\nthat is low risk, since we go from kernel panic to not kernel panic",
+      "parentUuid": "c3868e05_ac51bc7d",
+      "range": {
+        "startLine": 967,
+        "startChar": 1,
+        "endLine": 967,
+        "endChar": 8
+      },
+      "revId": "e155af50f1f3cc842d6871ed9475f3d95ebf088c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
