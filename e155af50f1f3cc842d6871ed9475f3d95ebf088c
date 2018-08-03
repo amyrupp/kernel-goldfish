@@ -142,6 +142,30 @@
       "revId": "e155af50f1f3cc842d6871ed9475f3d95ebf088c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a052dd1_617493f6",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-08-03T20:22:10Z",
+      "side": 1,
+      "message": "CTS results look similar.",
+      "parentUuid": "5bb5b83c_c1259d79",
+      "range": {
+        "startLine": 967,
+        "startChar": 1,
+        "endLine": 967,
+        "endChar": 8
+      },
+      "revId": "e155af50f1f3cc842d6871ed9475f3d95ebf088c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
