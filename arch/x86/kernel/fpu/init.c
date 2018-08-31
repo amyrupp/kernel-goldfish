@@ -267,7 +267,7 @@ static void __init fpu__init_system_xstate_size_legacy(void)
  *   to use 'eager' restores, if we detect that a task is using the FPU
  *   frequently. See the fpu->counter logic in fpu/internal.h for that. ]
  */
-static enum { ENABLE, DISABLE } eagerfpu = ENABLE;
+static enum { ENABLE, DISABLE } eagerfpu = DISABLE;
 
 /*
  * Find supported xfeatures based on cpu features and command-line input.
