@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75eaf3c5_b23612f2",
+        "filename": "arch/x86/kernel/fpu/init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1057369
+      },
+      "writtenOn": "2018-08-31T06:55:38Z",
+      "side": 1,
+      "message": "It seems we can also force the use of lazy FPU mode by appending \"eagerfpu\u003doff\" to the kernel cmdline. But the lazy FPU mode is no longer available in 4.10 and later kernels:\n\ncommit ca6938a1cd8a1c5e861a99b67f84ac166fc2b9e7\nRefs: v4.8-920-gca6938a\nAuthor:     Andy Lutomirski \u003cluto@kernel.org\u003e\nAuthorDate: Tue Oct 4 20:34:31 2016 -0400\nCommit:     Ingo Molnar \u003cmingo@kernel.org\u003e\nCommitDate: Fri Oct 7 11:14:17 2016 +0200\n\n    x86/fpu: Hard-disable lazy FPU mode",
+      "revId": "b9fd6f6a223b40484e19afde624888129a929acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
