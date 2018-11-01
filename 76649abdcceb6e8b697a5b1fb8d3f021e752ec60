@@ -46,6 +46,30 @@
       "revId": "76649abdcceb6e8b697a5b1fb8d3f021e752ec60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e63334f_082e0638",
+        "filename": "drivers/net/wireless/mac80211_hwsim.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-11-01T16:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3333f1f4_923225d6",
+      "range": {
+        "startLine": 2383,
+        "startChar": 1,
+        "endLine": 2383,
+        "endChar": 5
+      },
+      "revId": "76649abdcceb6e8b697a5b1fb8d3f021e752ec60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
