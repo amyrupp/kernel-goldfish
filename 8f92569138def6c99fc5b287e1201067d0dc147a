@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74f46af6_a936d8b8",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-01T22:44:53Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "revId": "8f92569138def6c99fc5b287e1201067d0dc147a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2acfade6_f4fbf4f5",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-01T22:44:53Z",
+      "side": 1,
+      "message": "should we use pr_debug here or KERN_INFO or something",
+      "revId": "8f92569138def6c99fc5b287e1201067d0dc147a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89473cae_aeb1e4db",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-01T22:44:53Z",
+      "side": 1,
+      "message": "this could cause random corruptions instead of crashing if we forgot something. possible to turn this into a BUG_ON?",
+      "revId": "8f92569138def6c99fc5b287e1201067d0dc147a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
