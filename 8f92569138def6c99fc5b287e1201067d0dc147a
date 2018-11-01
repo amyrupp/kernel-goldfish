@@ -50,6 +50,24 @@
       "revId": "8f92569138def6c99fc5b287e1201067d0dc147a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ad97c9_d49abe3d",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-11-01T22:56:25Z",
+      "side": 1,
+      "message": "This should crash the kernel if it tries to access g_driver_state after exit_address_space. This is just a static variable, its space stays forever.",
+      "parentUuid": "89473cae_aeb1e4db",
+      "revId": "8f92569138def6c99fc5b287e1201067d0dc147a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
