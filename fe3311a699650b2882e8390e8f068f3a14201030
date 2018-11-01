@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "55b1a709_8cd22e29",
+        "filename": "drivers/net/wireless/mac80211_hwsim.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1087048
+      },
+      "writtenOn": "2018-11-01T16:46:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fbc5ea2c_2b572859",
+      "range": {
+        "startLine": 1064,
+        "startChar": 4,
+        "endLine": 1064,
+        "endChar": 10
+      },
+      "revId": "fe3311a699650b2882e8390e8f068f3a14201030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04ec76cb_82513d14",
         "filename": "drivers/net/wireless/mac80211_hwsim.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "518b6a8f_d4b0aebe",
+        "filename": "drivers/net/wireless/mac80211_hwsim.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1087048
+      },
+      "writtenOn": "2018-11-01T16:46:10Z",
+      "side": 1,
+      "message": "This code was copied from another part of the driver, if you search for the comment on the lines above you\u0027ll find it. I\u0027d rather stick what was already there since that seems like the safer, more conservative approach.",
+      "parentUuid": "04ec76cb_82513d14",
+      "range": {
+        "startLine": 1476,
+        "startChar": 15,
+        "endLine": 1476,
+        "endChar": 16
+      },
+      "revId": "fe3311a699650b2882e8390e8f068f3a14201030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8fc2481_f113f5cc",
         "filename": "drivers/net/wireless/mac80211_hwsim.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-01T00:25:35Z",
       "side": 1,
       "message": "Where does 128 come from?",
+      "range": {
+        "startLine": 1482,
+        "startChar": 24,
+        "endLine": 1482,
+        "endChar": 27
+      },
+      "revId": "fe3311a699650b2882e8390e8f068f3a14201030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a43faa_84136673",
+        "filename": "drivers/net/wireless/mac80211_hwsim.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1087048
+      },
+      "writtenOn": "2018-11-01T16:46:10Z",
+      "side": 1,
+      "message": "Similar to above this was from another part of the code, it\u0027s probably chosen to be large enough to add extra vendor radiotap headers if needed.",
+      "parentUuid": "f8fc2481_f113f5cc",
       "range": {
         "startLine": 1482,
         "startChar": 24,
