@@ -32,6 +32,10 @@ enum address_space_pci_bar_id {
 	ADDRESS_SPACE_PCI_AREA_BAR_ID = 1,
 };
 
+enum address_space_control_register_id {
+	ADDRESS_SPACE_CONTROL_REGISTER_GET_VERSION = 0,
+};
+
 struct address_space_driver_state;
 
 struct address_space_device_state {
@@ -98,8 +102,10 @@ static struct address_space_device_state
 				    driver_state->userspace_root,
 				    device_state,
 				    &userspace_file_operations);
-	if (!device_state->userspace_file)
+	if (!device_state->userspace_file) {
+		kzfree(device_state);
 		return ERR_PTR(-ENOENT);
+	}
 
 	device_state->magic = ADDRESS_SPACE_MAGIC_U32;
 	device_state->dev = dev;
@@ -250,8 +256,10 @@ static int __init init_address_space_impl(struct address_space_driver_state *sta
 
 	state->userspace_root = debugfs_create_dir(ADDRESS_SPACE_USERSPACE_ROOT,
 						   state->goldfish_dir);
-	if (!state->userspace_root)
+	if (!state->userspace_root) {
+		debugfs_remove(state->goldfish_dir);
 		return -ENOENT;
+	}
 
 	fill_pci_driver(&state->pci);
 	return pci_register_driver(&state->pci);
