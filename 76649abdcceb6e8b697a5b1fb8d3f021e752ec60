@@ -22,6 +22,30 @@
       "revId": "76649abdcceb6e8b697a5b1fb8d3f021e752ec60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3333f1f4_923225d6",
+        "filename": "drivers/net/wireless/mac80211_hwsim.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1087048
+      },
+      "writtenOn": "2018-11-01T16:30:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure why the original author decided to place the index in the 3rd and 4th byte, maybe it\u0027s so the last byte can be used for something else. Either way, that\u0027s just the way the code was originally, since the whole address is set to zero earlier it\u0027s safe to do so.",
+      "parentUuid": "2f682c74_80ad9dcb",
+      "range": {
+        "startLine": 2383,
+        "startChar": 1,
+        "endLine": 2383,
+        "endChar": 5
+      },
+      "revId": "76649abdcceb6e8b697a5b1fb8d3f021e752ec60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
