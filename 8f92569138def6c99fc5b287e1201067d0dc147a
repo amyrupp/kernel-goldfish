@@ -68,6 +68,24 @@
       "revId": "8f92569138def6c99fc5b287e1201067d0dc147a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0b92bf5_62679445",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-01T23:16:07Z",
+      "side": 1,
+      "message": "Ok, if crashing is the only possibility when accessing, then thats good.",
+      "parentUuid": "e8ad97c9_d49abe3d",
+      "revId": "8f92569138def6c99fc5b287e1201067d0dc147a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
