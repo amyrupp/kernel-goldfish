@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbc5ea2c_2b572859",
+        "filename": "drivers/net/wireless/mac80211_hwsim.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-11-01T00:25:35Z",
+      "side": 1,
+      "message": "nit: *chan \u003d *channel;",
+      "range": {
+        "startLine": 1064,
+        "startChar": 4,
+        "endLine": 1064,
+        "endChar": 10
+      },
+      "revId": "fe3311a699650b2882e8390e8f068f3a14201030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04ec76cb_82513d14",
+        "filename": "drivers/net/wireless/mac80211_hwsim.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-11-01T00:25:35Z",
+      "side": 1,
+      "message": "\u003c\u003d\nI believe.",
+      "range": {
+        "startLine": 1476,
+        "startChar": 15,
+        "endLine": 1476,
+        "endChar": 16
+      },
+      "revId": "fe3311a699650b2882e8390e8f068f3a14201030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fc2481_f113f5cc",
+        "filename": "drivers/net/wireless/mac80211_hwsim.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-11-01T00:25:35Z",
+      "side": 1,
+      "message": "Where does 128 come from?",
+      "range": {
+        "startLine": 1482,
+        "startChar": 24,
+        "endLine": 1482,
+        "endChar": 27
+      },
+      "revId": "fe3311a699650b2882e8390e8f068f3a14201030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
