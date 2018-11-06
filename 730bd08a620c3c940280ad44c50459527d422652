@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3913f283_ca25475c",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-06T23:14:55Z",
+      "side": 1,
+      "message": "FISH",
+      "revId": "730bd08a620c3c940280ad44c50459527d422652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
