@@ -16,6 +16,24 @@
       "revId": "730bd08a620c3c940280ad44c50459527d422652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974f4de1_7fc72a91",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-11-07T04:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3913f283_ca25475c",
+      "revId": "730bd08a620c3c940280ad44c50459527d422652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
