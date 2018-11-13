@@ -25,10 +25,11 @@ MODULE_LICENSE("GPLv2");
 enum address_space_register_id {
 	ADDRESS_SPACE_REGISTER_COMMAND = 0,
 	ADDRESS_SPACE_REGISTER_STATUS = 4,
-	ADDRESS_SPACE_REGISTER_BLOCK_SIZE_LOW = 8,
-	ADDRESS_SPACE_REGISTER_BLOCK_SIZE_HIGH = 12,
-	ADDRESS_SPACE_REGISTER_BLOCK_OFFSET_LOW = 16,
-	ADDRESS_SPACE_REGISTER_BLOCK_OFFSET_HIGH = 20,
+	ADDRESS_SPACE_REGISTER_GUEST_PAGE_SIZE = 8,
+	ADDRESS_SPACE_REGISTER_BLOCK_SIZE_LOW = 12,
+	ADDRESS_SPACE_REGISTER_BLOCK_SIZE_HIGH = 16,
+	ADDRESS_SPACE_REGISTER_BLOCK_OFFSET_LOW = 20,
+	ADDRESS_SPACE_REGISTER_BLOCK_OFFSET_HIGH = 24,
 };
 
 enum address_space_command_id {
@@ -173,17 +174,20 @@ static long address_space_ioctl_allocate_block_locked(struct address_space_devic
 						      void __user *ptr)
 {
 	long res;
-	u64 size;
-	u64 offset;
+	struct goldfish_address_space_allocate_block request;
 
-	if (copy_from_user(&size, ptr, sizeof(size)))
+	if (copy_from_user(&request, ptr, sizeof(request)))
 		return -EFAULT;
 
-	res = address_space_ioctl_allocate_block_locked_impl(state, size, &offset);
+	res = address_space_ioctl_allocate_block_locked_impl(state,
+							     request.size,
+							     &request.offset);
 
 	if (!res) {
-		if (copy_to_user(ptr, &offset, sizeof(offset))) {
-			BUG_ON(address_space_ioctl_unallocate_block_locked_impl(state, offset));
+		request.phys_addr = virt_to_phys(state->address_area) + request.offset;
+
+		if (copy_to_user(ptr, &request, sizeof(request))) {
+			BUG_ON(address_space_ioctl_unallocate_block_locked_impl(state, request.offset));
 			res = -EFAULT;
 		}
 	}
@@ -393,6 +397,10 @@ static int __must_check create_address_space_device(struct pci_dev *dev,
 	if (res) {
 		goto out_memunmap;
 	}
+
+	address_space_write_register(state->io_registers,
+				     ADDRESS_SPACE_REGISTER_GUEST_PAGE_SIZE,
+				     PAGE_SIZE);
 
 	state->magic = ADDRESS_SPACE_MAGIC_U32;
 	state->dev = dev;
