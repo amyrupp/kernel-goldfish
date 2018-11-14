@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "082a4537_93029014",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-14T00:53:19Z",
+      "side": 1,
+      "message": "nit: protects",
+      "range": {
+        "startLine": 90,
+        "startChar": 30,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "c27d9290885fdd9aa2e7a8453e1a98f79a630e5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f9fd655_41eefd0c",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-14T00:53:19Z",
+      "side": 1,
+      "message": "We could alternatively grow based on min(maxblocks, twice the requested blocks) instead of twice the current capacity so it coudl be satisfed a bit sooner and have fewer growings later on.",
+      "revId": "c27d9290885fdd9aa2e7a8453e1a98f79a630e5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
