@@ -57,6 +57,24 @@
       "revId": "c27d9290885fdd9aa2e7a8453e1a98f79a630e5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bfc5498_fff4cfb7",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-14T21:09:42Z",
+      "side": 1,
+      "message": "\u0027maxblocks\u0027 is optional just refers to if we want an absolute limit to the numbe rof blocks. we can just use twice requested for now.",
+      "parentUuid": "490bc100_74208dbd",
+      "revId": "c27d9290885fdd9aa2e7a8453e1a98f79a630e5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
