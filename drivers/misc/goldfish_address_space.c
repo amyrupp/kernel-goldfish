@@ -269,7 +269,12 @@ static int address_space_blocks_check_if_mine(struct address_space_allocated_blo
 
 	for (; blocks_size > 0; --blocks_size, ++block) {
 		if (block->offset == offset) {
-			res = (block->size >= size) ? 0 : -EPERM;
+			if (block->size >= size) {
+				res = 0;
+			} else {
+				printk("rkir %s:%d too small offset=%llu size=%llu block->size=%llu\n", __func__, __LINE__, offset, size, block->size);
+				res = -EPERM;
+			}
 			break;
 		}
 	}
@@ -360,10 +365,12 @@ static int address_space_mmap(struct file *filp, struct vm_area_struct *vma)
 						 vma->vm_pgoff << PAGE_SHIFT,
 						 size);
 
-	if (res)
+	if (res) {
+		printk("rkir %s:%d not mine offset=%llu\n", __func__, __LINE__, (unsigned long long)(vma->vm_pgoff << PAGE_SHIFT));
 		return res;
-	else
+	} else {
 		return address_space_mmap_impl(allocated_blocks->state, size, vma);
+	}
 }
 
 static long address_space_ioctl_allocate_block_impl(struct address_space_device_state *state,
@@ -405,11 +412,13 @@ static long address_space_ioctl_allocate_block(struct address_space_allocated_bl
 	if (copy_from_user(&request, ptr, sizeof(request)))
 		return -EFAULT;
 
-	res = (long)address_space_ioctl_allocate_block_impl(state, &request);
+	res = address_space_ioctl_allocate_block_impl(state, &request);
 	if (!res) {
 		res = address_space_blocks_insert(allocated_blocks,
 						  request.offset,
 						  request.size);
+
+		printk("rkir %s:%d res=%ld offset=%llu size=%llu\n", __func__, __LINE__, res, request.offset, request.size);
 
 		if (res) {
 			address_space_ioctl_unallocate_block_impl(state, request.offset);
@@ -432,8 +441,12 @@ static long address_space_ioctl_unallocate_block(struct address_space_allocated_
 		return -EFAULT;
 
 	res = address_space_blocks_remove(allocated_blocks, offset);
-	if (!res)
+	if (!res) {
 		address_space_ioctl_unallocate_block_impl(allocated_blocks->state, offset);
+		printk("rkir %s:%d ok offset=%llu\n", __func__, __LINE__, offset);
+	} else {
+		printk("rkir %s:%d not mine res=%ld offset=%llu\n", __func__, __LINE__, res, offset);
+	}
 
 	return res;
 }
@@ -444,12 +457,15 @@ static long address_space_ioctl(struct file *filp, unsigned int cmd, unsigned lo
 
 	switch (cmd) {
 	case GOLDFISH_ADDRESS_SPACE_IOCTL_ALLOCATE_BLOCK:
+		printk("rkir %s:%d cmd=%d (allocate)\n", __func__, __LINE__, cmd);
 		return address_space_ioctl_allocate_block(allocated_blocks, (void __user *)arg);
 
 	case GOLDFISH_ADDRESS_SPACE_IOCTL_DEALLOCATE_BLOCK:
+		printk("rkir %s:%d cmd=%d (deallocate)\n", __func__, __LINE__, cmd);
 		return address_space_ioctl_unallocate_block(allocated_blocks, (void __user *)arg);
 
 	default:
+		printk("rkir %s:%d cmd=%d (unknown)\n", __func__, __LINE__, cmd);
 		return -ENOSYS;
 	}
 }
