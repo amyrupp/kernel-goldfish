@@ -239,10 +239,10 @@ static int address_space_blocks_remove(struct address_space_allocated_blocks *al
 			int last = blocks_size - 1;
 			if (last > i) {
 				blocks[i] = blocks[last];
-				--allocated_blocks->blocks_size;
-				res = 0;
-				break;
 			}
+			--allocated_blocks->blocks_size;
+			res = 0;
+			break;
 		}
 	}
 
