@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edcf304e_9678328c",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-01-25T22:53:34Z",
+      "side": 1,
+      "message": "How do we guarantee that HW is done here?",
+      "range": {
+        "startLine": 115,
+        "startChar": 9,
+        "endLine": 115,
+        "endChar": 25
+      },
+      "revId": "70087b8c3f13acacf5fe0bb85343483fc9029514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
