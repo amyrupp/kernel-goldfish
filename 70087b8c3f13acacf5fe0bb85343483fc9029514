@@ -22,6 +22,30 @@
       "revId": "70087b8c3f13acacf5fe0bb85343483fc9029514",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe9646f_3e0d98a9",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-01-25T22:57:35Z",
+      "side": 1,
+      "message": "write_register is MMIO access, and while it is happening, the vCPU that did the MMIO access actually exits via EPT fault, then switches to the host vcpu thread context and runs the host MMIO handler. The above call does not return until the command is accomplished.",
+      "parentUuid": "edcf304e_9678328c",
+      "range": {
+        "startLine": 115,
+        "startChar": 9,
+        "endLine": 115,
+        "endChar": 25
+      },
+      "revId": "70087b8c3f13acacf5fe0bb85343483fc9029514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
