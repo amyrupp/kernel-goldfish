@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e338f5f_845b7c7a",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-02-05T01:01:33Z",
+      "side": 1,
+      "message": "It looks like your editor replaced tabs with spaces everywhere. Linux uses tabs.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "895f733bd26a2da2f633f471205f6b3eccf1caca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
