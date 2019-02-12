@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea172b78_7f59e353",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-02-12T00:54:13Z",
+      "side": 1,
+      "message": "Can we pass the error though the status register since we use the command one? This looks inconsistent.",
+      "range": {
+        "startLine": 357,
+        "startChar": 5,
+        "endLine": 357,
+        "endChar": 44
+      },
+      "revId": "bd17699ca0890654b8ffdb22fb48f04b1722e753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
