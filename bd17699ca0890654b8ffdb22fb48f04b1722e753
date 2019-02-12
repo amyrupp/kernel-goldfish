@@ -46,6 +46,30 @@
       "revId": "bd17699ca0890654b8ffdb22fb48f04b1722e753",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1857cb07_8d5f9476",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-02-12T01:42:18Z",
+      "side": 1,
+      "message": "Ah sorry, missed this. Yeah let\u0027s keep it the way it is since that error-\u003estatus protocol isn\u0027t accounted for yet in the host side.",
+      "parentUuid": "15fa48dc_18891c3f",
+      "range": {
+        "startLine": 357,
+        "startChar": 5,
+        "endLine": 357,
+        "endChar": 44
+      },
+      "revId": "bd17699ca0890654b8ffdb22fb48f04b1722e753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
