@@ -22,6 +22,30 @@
       "revId": "bd17699ca0890654b8ffdb22fb48f04b1722e753",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15fa48dc_18891c3f",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-02-12T01:40:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea172b78_7f59e353",
+      "range": {
+        "startLine": 357,
+        "startChar": 5,
+        "endLine": 357,
+        "endChar": 44
+      },
+      "revId": "bd17699ca0890654b8ffdb22fb48f04b1722e753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
