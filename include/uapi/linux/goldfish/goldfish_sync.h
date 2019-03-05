@@ -24,5 +24,7 @@ struct goldfish_sync_ioctl_info {
 
 #define GOLDFISH_SYNC_IOC_QUEUE_WORK	\
 	_IOWR(GOLDFISH_SYNC_IOC_MAGIC, 0, struct goldfish_sync_ioctl_info)
+#define GOLDFISH_SYNC_IOC_SIGNAL	\
+	_IOWR(GOLDFISH_SYNC_IOC_MAGIC, 1, struct goldfish_sync_ioctl_info)
 
 #endif /* UAPI_GOLDFISH_SYNC_H */
