@@ -674,7 +674,9 @@ goldfish_sync_ioctl_locked(struct goldfish_sync_timeline *tl,
 				ioctl_data.host_syncthread_handle_in,
 				(u64)(uintptr_t)tl);
 		return 0;
-
+	case GOLDFISH_SYNC_IOC_SIGNAL:
+		goldfish_sync_timeline_signal(tl, 1);
+		return 0;
 	default:
 		return -ENOTTY;
 	}
