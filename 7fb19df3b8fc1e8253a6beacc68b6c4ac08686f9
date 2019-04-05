@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e66febb_0a8842cc",
+        "filename": "arch/x86/configs/x86_64_ranchu_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2019-04-05T01:04:27Z",
+      "side": 1,
+      "message": "probably not needed",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 17
+      },
+      "revId": "7fb19df3b8fc1e8253a6beacc68b6c4ac08686f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
