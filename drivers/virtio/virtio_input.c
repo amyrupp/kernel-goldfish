@@ -2,9 +2,12 @@
 #include <linux/virtio.h>
 #include <linux/virtio_config.h>
 #include <linux/input.h>
+#include <linux/input/mt.h>
 
 #include <uapi/linux/virtio_ids.h>
 #include <uapi/linux/virtio_input.h>
+
+#define VIRTIO_INPUT_MAX_FINGERS 5
 
 struct virtio_input {
 	struct virtio_device       *vdev;
@@ -289,6 +292,15 @@ static int virtinput_probe(struct virtio_device *vdev)
 		}
 	}
 
+    // Set the VirtIO Input Device to be multi-touch.
+    // In the Ranchu kernel, there is multi-touch-specific
+    // code for handling ABS_MT_SLOT events.
+    // See drivers/input/input.c:input_handle_abs_event.
+    // If we do not issue input_mt_init_slots,
+    // the kernel will filter out needed ABS_MT_SLOT
+    // events when we touch the screen in more than one place,
+    // preventing multi-touch with more than one finger from working.
+    input_mt_init_slots(vi->idev, VIRTIO_INPUT_MAX_FINGERS, 0);
 	virtio_device_ready(vdev);
 	vi->ready = true;
 	err = input_register_device(vi->idev);
