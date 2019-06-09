@@ -22,6 +22,29 @@
       "revId": "4190a796c7d5e7667bc6e1f6f4f6a061265786a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f59676_1f1bc5e5",
+        "filename": "arch/x86/configs/x86_64_ranchu_defconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-09T04:17:33Z",
+      "side": 1,
+      "message": "Do we need this one?",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 14
+      },
+      "revId": "4190a796c7d5e7667bc6e1f6f4f6a061265786a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
