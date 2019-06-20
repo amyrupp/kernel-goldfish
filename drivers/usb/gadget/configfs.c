@@ -1577,7 +1577,7 @@ static ssize_t state_show(struct device *pdev, struct device_attribute *attr,
 {
 	struct gadget_info *dev = dev_get_drvdata(pdev);
 	struct usb_composite_dev *cdev;
-	char *state = "DISCONNECTED";
+	char *state = "CONNECTED";
 	unsigned long flags;
 
 	if (!dev)
