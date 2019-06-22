@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "645050f9_0015f335",
+        "filename": "arch/x86/configs/x86_64_ranchu_defconfig",
+        "patchSetId": 15
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-06-22T00:54:30Z",
+      "side": 0,
+      "message": "make sure sound still works, we use this",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 22
+      },
+      "revId": "199dc12d7b673d2c5439e6a1e515bd003a3e6906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
