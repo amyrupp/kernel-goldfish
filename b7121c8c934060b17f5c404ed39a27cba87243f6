@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "717d5aa6_2f42774f",
+        "filename": "arch/x86/configs/x86_64_ranchu_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-24T17:06:55Z",
+      "side": 1,
+      "message": "I can move these lines into a separate cl.",
+      "parentUuid": "c449b9b3_bde3f486",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 27
+      },
+      "revId": "b7121c8c934060b17f5c404ed39a27cba87243f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bff317c_73ba9224",
         "filename": "arch/x86/configs/x86_64_ranchu_defconfig",
         "patchSetId": 2
