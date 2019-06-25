@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e72897ea_b739830c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-25T21:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b151b511_e5817aa3",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "4190a796c7d5e7667bc6e1f6f4f6a061265786a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3f59676_1f1bc5e5",
         "filename": "arch/x86/configs/x86_64_ranchu_defconfig",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "4190a796c7d5e7667bc6e1f6f4f6a061265786a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd3be619_cc9ee2e3",
+        "filename": "arch/x86/configs/x86_64_ranchu_defconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-25T21:54:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3f59676_1f1bc5e5",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 14
+      },
+      "revId": "4190a796c7d5e7667bc6e1f6f4f6a061265786a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
