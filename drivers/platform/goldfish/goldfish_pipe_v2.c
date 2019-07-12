@@ -114,6 +114,7 @@ struct goldfish_pipe_command {
 			u64 sz;
 		} dma_maphost_params;
 	};
+	u32 pipe_call_read_index;	/* For PIPE_CMD_CALL, the index of where the read buffers begin. */
 };
 
 /* A single signalled pipe information */
@@ -1075,6 +1076,255 @@ static long goldfish_dma_ioctl_create_region(struct goldfish_pipe *pipe,
 	return goldfish_pipe_dma_create_region(pipe, ioctl_data.size);
 }
 
+static int goldfish_pipe_call_pin_rw_locked(struct goldfish_pipe *pipe, int is_write_part, int pages_count_start, size_t buf_index_start, char __user *buffer, size_t bufflen, int *pages_count_end) {
+
+	unsigned long address, address_end, last_page;
+	unsigned int last_page_size;
+	int pages_count;
+	struct goldfish_pipe_command *command = pipe->command_buffer;
+	unsigned int iter_last_page_size;
+	unsigned long first_page;
+
+	address = (unsigned long)buffer;
+	address_end = address + bufflen;
+	last_page = (address_end - 1) & PAGE_MASK;
+	last_page_size = ((address_end - 1) & ~PAGE_MASK) + 1;
+	first_page = address & PAGE_MASK;
+
+    // printk(KERN_ERR "%s: write? %d count_start %d buf_index_start %d buf %p len %zu\n", __FUNCTION__, is_write_part, pages_count_start, buf_index_start, buffer, bufflen);
+
+	pages_count = pin_user_pages(
+		first_page,
+		last_page, last_page_size, is_write_part,
+		pipe->pages + pages_count_start,
+		&iter_last_page_size);
+
+	if (pages_count < 0)
+		return pages_count;
+
+	if (pages_count_end)
+		*pages_count_end = pages_count_start + pages_count;
+
+	{
+		/*
+		 * Process the first page separately - it's the only page that
+		 * needs special handling for its start address.
+		 */
+		unsigned long xaddr = page_to_phys(pipe->pages[pages_count_start]);
+		unsigned long xaddr_prev = xaddr;
+		int buffer_idx = buf_index_start;
+		int i = pages_count_start + 1;
+		int size_on_page = first_page == last_page
+				? (int)(address_end - address)
+				: (PAGE_SIZE - (address & ~PAGE_MASK));
+		command->rw_params.ptrs[buffer_idx] = (u64)(xaddr | (address & ~PAGE_MASK));
+		command->rw_params.sizes[buffer_idx] = size_on_page;
+		for (; i < pages_count_start + pages_count; ++i) {
+			xaddr = page_to_phys(pipe->pages[i]);
+			size_on_page = (i == pages_count_start + pages_count - 1) ?
+				iter_last_page_size : PAGE_SIZE;
+			if (xaddr == xaddr_prev + PAGE_SIZE) {
+				command->rw_params.sizes[buffer_idx] += size_on_page;
+			} else {
+				++buffer_idx;
+				command->rw_params.ptrs[buffer_idx] = (u64)xaddr;
+				command->rw_params.sizes[buffer_idx] = size_on_page;
+			}
+			xaddr_prev = xaddr;
+		}
+		command->rw_params.buffers_count = buffer_idx + 1;
+        // printk(KERN_ERR "%s: result buffers count: %u\n", __FUNCTION__, command->rw_params.buffers_count);
+	}
+
+	return command->rw_params.buffers_count;
+}
+
+static long goldfish_dma_ioctl_pipe_call(struct goldfish_pipe *pipe,
+						 unsigned long arg)
+{
+	struct goldfish_dma_pipe_call_info ioctl_data;
+
+	size_t write_bufflen;
+	size_t read_bufflen;
+	char __user *write_buffer;
+	char __user *read_buffer;
+	int write_buffers_count;
+	int write_pages_count;
+	int total_pages_count;
+
+	if (copy_from_user(&ioctl_data, (void __user *)arg, sizeof(ioctl_data)))
+		return -EFAULT;
+
+	/* If the emulator already closed the pipe, no need to go further */
+	if (unlikely(test_bit(BIT_CLOSED_ON_HOST, &pipe->flags)))
+		return -EIO;
+
+	write_bufflen = ioctl_data.write_size;
+	read_bufflen = ioctl_data.read_size;
+	write_buffer = (char __user*)ioctl_data.write_address;
+	read_buffer = (char __user*)ioctl_data.read_address;
+
+	/* Null reads or writes succeeds */
+	if (unlikely(write_bufflen == 0 && read_bufflen == 0))
+		return 0;
+	/* Check the buffer range for access */
+	if (unlikely(!access_ok(VERIFY_WRITE, write_buffer, write_bufflen)))
+		return -EFAULT;
+	if (unlikely(!access_ok(VERIFY_READ, read_buffer, read_bufflen)))
+		return -EFAULT;
+
+	{
+		int ret = -EINVAL;
+		s32 total_consumed_size = 0;
+		s32 total_wanted_consume = write_bufflen + read_bufflen;
+		s32 consumed_this_time = 0;
+
+		char __user *current_write_buf = write_buffer;
+		size_t current_write_size = write_bufflen;
+
+		char __user *current_read_buf = read_buffer;
+		size_t current_read_size = read_bufflen;
+	
+		while (total_consumed_size < total_wanted_consume) {
+
+            // printk(KERN_ERR "%s: total consumed %zu write %zu read %zu\n", __FUNCTION__, total_consumed_size, write_bufflen, read_bufflen);
+
+			int read_buffers_count = 0;
+			int cmd_status = -EINVAL;
+			write_buffers_count = 0;
+			write_pages_count = 0;
+
+			/* Serialize access to the pipe command buffers */
+			if (mutex_lock_interruptible(&pipe->lock)) {
+                ret = -ERESTARTSYS;
+                break;
+            }
+
+			/* Collect read/write physical addresses, if
+			 * there is stuff to write/read */
+			if (current_write_size) {
+				write_buffers_count = goldfish_pipe_call_pin_rw_locked(pipe, 1 /* is write part */, 0 /* pages count start */, 0 /* use first buffer */, current_write_buf, current_write_size, &write_pages_count);
+			}
+
+			/* Error happened in pinning pages for write, abort. */
+			if (write_buffers_count < 0) {
+				mutex_unlock(&pipe->lock);
+				ret = write_buffers_count;
+				break;
+			}
+
+			/* Do the read part if there is stuff to read */
+			if (current_read_size) {
+				read_buffers_count = goldfish_pipe_call_pin_rw_locked(pipe, 0 /* is read part */, write_pages_count, write_buffers_count, current_read_buf, current_read_size, &total_pages_count);
+			}
+		
+			/* Error happened in pinning pages for read, abort. */
+			if (read_buffers_count < 0) {
+			    /* If we did a write, unpin the pages. */
+			    if (current_write_size) {
+			    	release_user_pages(pipe->pages, write_pages_count, 1 /* is write */, 0 /* doesn't matter for page dirtying */);
+			    }
+				mutex_unlock(&pipe->lock);
+				ret = read_buffers_count;
+				break;
+			}
+	
+			/* Set read index of goldfish_pipe_command to the resulting write_index */
+			pipe->command_buffer->pipe_call_read_index = write_buffers_count;
+
+			/* RW params are now set up; tell the host */
+			/* Then get the status and consumed size */
+			cmd_status = goldfish_pipe_cmd_locked(pipe, PIPE_CMD_CALL);
+			consumed_this_time = pipe->command_buffer->rw_params.consumed_size;
+            // printk(KERN_ERR "%s: status %d consumedThisTime %d\n", __func__, cmd_status, consumed_this_time);
+
+			/* Unpin the user pages. */
+			/* If we did a write, unpin the pages. */
+			if (current_write_size) {
+				release_user_pages(pipe->pages, write_pages_count, 1 /* is write */, 0 /* doesn't matter for page dirtying */);
+			}
+			/* Also unpin the read pages, marking them dirty. */
+			if (current_read_size) {
+				s32 read_consumed = (total_consumed_size + consumed_this_time) - write_bufflen;
+				if (read_consumed < 0) read_consumed = 0;
+				release_user_pages(pipe->pages + write_pages_count, total_pages_count - write_pages_count, 0 /* is read */, read_consumed);
+			}
+
+			/* Unlock the pipe as we're done unpinning user pages. */
+			mutex_unlock(&pipe->lock);
+
+			if (consumed_this_time > 0) {
+				/* No matter the status, we've transferreed something. */
+				total_consumed_size += consumed_this_time;
+
+				/* Adjust the write and read pointers accordingly */
+				if (total_consumed_size < write_bufflen) {
+					current_write_buf = write_buffer + total_consumed_size;
+					current_write_size = write_bufflen - total_consumed_size;
+				} else {
+					s32 read_consumed = (total_consumed_size - write_bufflen);
+					current_write_size = 0;
+					current_read_buf = read_buffer + read_consumed;
+					current_read_size = read_bufflen - read_consumed;
+				}
+			}
+
+			if (cmd_status > 0)
+				continue;
+
+			/* EOF */
+			if (cmd_status == 0) {
+				ret = 0;
+                // printk(KERN_ERR "%s: eof. count: %d\n", __func__, total_consumed_size);
+				break;
+			}
+
+			if (total_consumed_size > 0) {
+				/* An error occurred, but we already transferred
+				 * something on one of the previous iterations.
+				 * Just return what we already copied and log this
+				 * err.
+				 */
+				if (cmd_status != PIPE_ERROR_AGAIN)
+					dev_err_ratelimited(pipe->dev->pdev_dev,
+						"backend error %d on call\n",
+						cmd_status);
+				break;
+			}
+
+			/*
+			 * If the error is not PIPE_ERROR_AGAIN, just return the error code.
+			 */
+
+			if (cmd_status != PIPE_ERROR_AGAIN) {
+				ret = goldfish_pipe_error_convert(cmd_status);
+				break;
+			}
+
+            // printk(KERN_ERR "%s: in EAGAIN\n", __func__);
+
+			if (total_consumed_size < write_bufflen) {
+                // printk(KERN_ERR "%s: in EAGAIN, wait host signal write\n", __func__);
+				cmd_status = wait_for_host_signal(pipe, 1 /* is write */);
+			} else {
+                // printk(KERN_ERR "%s: in EAGAIN, wait host signal read\n", __func__);
+				cmd_status = wait_for_host_signal(pipe, 0 /* is read */);
+			}
+
+			if (cmd_status < 0)
+				return cmd_status;
+		}
+
+		if (total_consumed_size > 0) {
+            // printk(KERN_ERR "%s: return. consumed: %d\n", __func__, total_consumed_size);
+			return total_consumed_size;
+        }
+
+            // printk(KERN_ERR "%s: return %d\n", __func__, ret);
+	    return ret;
+	}
+}
+
 static long goldfish_dma_ioctl(struct file *file, unsigned int cmd,
 			       unsigned long arg)
 {
@@ -1091,6 +1341,9 @@ static long goldfish_dma_ioctl(struct file *file, unsigned int cmd,
 		return goldfish_dma_ioctl_getoff(pipe, arg);
 	case GOLDFISH_DMA_IOC_CREATE_REGION:
 		return goldfish_dma_ioctl_create_region(pipe, arg);
+	case GOLDFISH_DMA_IOC_PIPE_CALL:
+        // printk(KERN_ERR "%s: PIPE CALL\n", __func__);
+		return goldfish_dma_ioctl_pipe_call(pipe, arg);
 	}
 	return -ENOTTY;
 }
@@ -1102,7 +1355,6 @@ static const struct file_operations goldfish_pipe_fops = {
 	.poll = goldfish_pipe_poll,
 	.open = goldfish_pipe_open,
 	.release = goldfish_pipe_release,
-	/* DMA-related operations */
 	.mmap = goldfish_dma_mmap,
 	.unlocked_ioctl = goldfish_dma_ioctl,
 	.compat_ioctl = goldfish_dma_ioctl,
