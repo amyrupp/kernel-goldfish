@@ -66,6 +66,13 @@ struct goldfish_dma_ioctl_info {
 	__u64 size;
 };
 
+struct goldfish_dma_pipe_call_info {
+    __u64 write_size;
+    __u64 read_size;
+    __u64 write_address;
+    __u64 read_address;
+};
+
 /* There is an ioctl associated with goldfish dma driver.
  * Make it conflict with ioctls that are not likely to be used
  * in the emulator.
@@ -75,10 +82,13 @@ struct goldfish_dma_ioctl_info {
 #define GOLDFISH_DMA_IOC_MAGIC	'G'
 #define GOLDFISH_DMA_IOC_OP(OP)	_IOWR(GOLDFISH_DMA_IOC_MAGIC, OP, \
 				struct goldfish_dma_ioctl_info)
+#define GOLDFISH_DMA_IOC_PIPE_CALL_OP(OP)	_IOWR(GOLDFISH_DMA_IOC_MAGIC, OP, \
+				struct goldfish_dma_pipe_call_info)
 
 #define GOLDFISH_DMA_IOC_LOCK		GOLDFISH_DMA_IOC_OP(0)
 #define GOLDFISH_DMA_IOC_UNLOCK		GOLDFISH_DMA_IOC_OP(1)
 #define GOLDFISH_DMA_IOC_GETOFF		GOLDFISH_DMA_IOC_OP(2)
 #define GOLDFISH_DMA_IOC_CREATE_REGION	GOLDFISH_DMA_IOC_OP(3)
+#define GOLDFISH_DMA_IOC_PIPE_CALL	GOLDFISH_DMA_IOC_PIPE_CALL_OP(4)
 
 #endif /* UAPI_GOLDFISH_DMA_H */
