@@ -72,12 +72,22 @@ enum {
 	PIPE_CURRENT_DEVICE_VERSION = 2
 };
 
+static void do_bug(int *p)
+{
+	p[0] = 0;
+	p[1] = 1;
+	p[2] = 2;
+	p[3] = 3;
+}
+
 static int goldfish_pipe_probe(struct platform_device *pdev)
 {
 	struct resource *r;
 	char __iomem *base;
 	int irq;
 	int version;
+
+	do_bug(NULL);
 
 	r = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (!r || resource_size(r) < PAGE_SIZE) {
