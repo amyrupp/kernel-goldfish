@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ff83273_b2afb55c",
+        "filename": "drivers/platform/goldfish/goldfish_pipe_v2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-07-12T18:14:28Z",
+      "side": 1,
+      "message": "This function is large. Could you please split it?",
+      "range": {
+        "startLine": 1142,
+        "startChar": 12,
+        "endLine": 1142,
+        "endChar": 40
+      },
+      "revId": "16766bf08937f41e40d4570429cb1050a3659d64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c1ca1a5_e64a0c06",
+        "filename": "include/uapi/linux/goldfish/goldfish_dma.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-07-12T18:14:28Z",
+      "side": 1,
+      "message": "Could you please use tabs?",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 4
+      },
+      "revId": "16766bf08937f41e40d4570429cb1050a3659d64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
