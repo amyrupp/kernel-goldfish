@@ -47,6 +47,7 @@
  * exchange is properly mapped during a transfer.
  */
 
+#include <linux/bug.h>
 #include <linux/module.h>
 #include <linux/mod_devicetable.h>
 #include <linux/interrupt.h>
@@ -72,12 +73,19 @@ enum {
 	PIPE_CURRENT_DEVICE_VERSION = 2
 };
 
+static void do_bug()
+{
+	BUG();
+}
+
 static int goldfish_pipe_probe(struct platform_device *pdev)
 {
 	struct resource *r;
 	char __iomem *base;
 	int irq;
 	int version;
+
+	do_bug();
 
 	r = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (!r || resource_size(r) < PAGE_SIZE) {
