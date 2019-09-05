@@ -338,6 +338,7 @@ int kobject_uevent_env(struct kobject *kobj, enum kobject_action action,
 	int retval = 0;
 #ifdef CONFIG_NET
 	struct uevent_sock *ue_sk;
+	u32 additional_nl_groups = 0;
 #endif
 
 	pr_debug("kobject: '%s' (%p): %s\n",
@@ -462,6 +463,9 @@ int kobject_uevent_env(struct kobject *kobj, enum kobject_action action,
 	}
 
 #if defined(CONFIG_NET)
+	additional_nl_groups =
+		(strcmp(subsystem, "power_supply") == 0) ? (1u << 16) : 0;
+
 	/* send netlink message */
 	list_for_each_entry(ue_sk, &uevent_sock_list, list) {
 		struct sock *uevent_sock = ue_sk->sk;
@@ -490,9 +494,9 @@ int kobject_uevent_env(struct kobject *kobj, enum kobject_action action,
 
 			NETLINK_CB(skb).dst_group = 1;
 			retval = netlink_broadcast_filtered(uevent_sock, skb,
-							    0, 1, GFP_KERNEL,
-							    kobj_bcast_filter,
-							    kobj);
+				0, (1 | additional_nl_groups), GFP_KERNEL,
+				kobj_bcast_filter,
+				kobj);
 			/* ENOBUFS should be handled in userspace */
 			if (retval == -ENOBUFS || retval == -ESRCH)
 				retval = 0;
