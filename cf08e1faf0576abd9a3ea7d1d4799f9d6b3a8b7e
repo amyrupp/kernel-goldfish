@@ -46,6 +46,30 @@
       "revId": "cf08e1faf0576abd9a3ea7d1d4799f9d6b3a8b7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6584025_7d53963d",
+        "filename": "drivers/cpufreq/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-09-05T18:49:04Z",
+      "side": 1,
+      "message": "Have you tried\n\nCONFIG_PROC_UID\u003dy\nCONFIG_CPU_FREQ_TIMES\u003dy\n\n?",
+      "parentUuid": "1c44042b_000d9257",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "cf08e1faf0576abd9a3ea7d1d4799f9d6b3a8b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
