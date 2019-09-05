@@ -22,6 +22,30 @@
       "revId": "cf08e1faf0576abd9a3ea7d1d4799f9d6b3a8b7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c44042b_000d9257",
+        "filename": "drivers/cpufreq/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2019-09-05T17:42:54Z",
+      "side": 1,
+      "message": "When I turned on CPU_FREQ_STAT, `cat /proc/uid_time_in_state` returns empty result. So I guess VCPU doesn\u0027t support cpu freq stat.",
+      "parentUuid": "bec001ae_f16e9935",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "cf08e1faf0576abd9a3ea7d1d4799f9d6b3a8b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
