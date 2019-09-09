@@ -192,14 +192,21 @@ static int uid_time_in_state_seq_show(struct seq_file *m, void *v)
 	struct cpu_freqs *freqs, *last_freqs = NULL;
 	int i, cpu;
 
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
+
 	if (v == uid_hash_table) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		seq_puts(m, "uid:");
 		for_each_possible_cpu(cpu) {
 			freqs = all_freqs[cpu];
-			if (!freqs || freqs == last_freqs)
+			printk("rkir555 %s:%d cpu=%d freqs=%p\n", __func__, __LINE__, cpu, freqs);
+			if (!freqs || freqs == last_freqs) {
+				printk("rkir555 %s:%d\n", __func__, __LINE__);
 				continue;
+			}
 			last_freqs = freqs;
 			for (i = 0; i < freqs->max_state; i++) {
+				printk("rkir555 %s:%d\n", __func__, __LINE__);
 				seq_put_decimal_ull(m, " ",
 						    freqs->freq_table[i]);
 			}
@@ -207,22 +214,31 @@ static int uid_time_in_state_seq_show(struct seq_file *m, void *v)
 		seq_putc(m, '\n');
 	}
 
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
+
 	rcu_read_lock();
 
 	hlist_for_each_entry_rcu(uid_entry, (struct hlist_head *)v, hash) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
+
 		if (uid_entry->max_state) {
+			printk("rkir555 %s:%d\n", __func__, __LINE__);
+
 			seq_put_decimal_ull(m, "", uid_entry->uid);
 			seq_putc(m, ':');
 		}
 		for (i = 0; i < uid_entry->max_state; ++i) {
 			u64 time = nsec_to_clock_t(uid_entry->time_in_state[i]);
 			seq_put_decimal_ull(m, " ", time);
+			printk("rkir555 %s:%d\n", __func__, __LINE__);
 		}
 		if (uid_entry->max_state)
 			seq_putc(m, '\n');
 	}
 
 	rcu_read_unlock();
+
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
 	return 0;
 }
 
@@ -479,26 +495,36 @@ void cpufreq_times_create_policy(struct cpufreq_policy *policy)
 	struct cpu_freqs *freqs;
 	void *tmp;
 
-	if (all_freqs[policy->cpu])
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
+
+	if (all_freqs[policy->cpu]) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		return;
+	}
 
 	table = policy->freq_table;
-	if (!table)
+	if (!table) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		return;
+	}
 
 	cpufreq_for_each_valid_entry(pos, table)
 		count++;
 
 	tmp =  kzalloc(sizeof(*freqs) + sizeof(freqs->freq_table[0]) * count,
 		       GFP_KERNEL);
-	if (!tmp)
+	if (!tmp) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		return;
+	}
 
 	freqs = tmp;
 	freqs->max_state = count;
 
-	cpufreq_for_each_valid_entry(pos, table)
+	cpufreq_for_each_valid_entry(pos, table) {
+		printk("rkir555 %s:%d index=%d\n", __func__, __LINE__, index);
 		freqs->freq_table[index++] = pos->frequency;
+	}
 
 	index = cpufreq_times_get_index(freqs, policy->cur);
 	if (index >= 0)
@@ -506,8 +532,10 @@ void cpufreq_times_create_policy(struct cpufreq_policy *policy)
 
 	freqs->offset = next_offset;
 	WRITE_ONCE(next_offset, freqs->offset + count);
-	for_each_cpu(cpu, policy->related_cpus)
+	for_each_cpu(cpu, policy->related_cpus) {
+		printk("rkir555 %s:%d cpu=%d freqs=%p\n", __func__, __LINE__, cpu, freqs);
 		all_freqs[cpu] = freqs;
+	}
 }
 
 static void uid_entry_reclaim(struct rcu_head *rcu)

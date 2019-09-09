@@ -268,6 +268,15 @@ static void cpu_freq_write_intel(struct acpi_pct_register *not_used, u32 val)
 	wrmsr(MSR_IA32_PERF_CTL, lo, hi);
 }
 
+static u32 cpu_freq_read_goldfish(struct acpi_pct_register *not_used)
+{
+	return 0;
+}
+
+static void cpu_freq_write_goldfish(struct acpi_pct_register *not_used, u32 val)
+{
+}
+
 static u32 cpu_freq_read_amd(struct acpi_pct_register *not_used)
 {
 	u32 val, dummy;
@@ -655,18 +664,25 @@ static int acpi_cpufreq_cpu_init(struct cpufreq_policy *policy)
 	pr_debug("acpi_cpufreq_cpu_init\n");
 
 #ifdef CONFIG_SMP
-	if (blacklisted)
+	if (blacklisted) {
+		printk("rkir %s:%d\n", __func__, __LINE__);
 		return blacklisted;
+	}
 	blacklisted = acpi_cpufreq_blacklist(c);
-	if (blacklisted)
+	if (blacklisted) {
+		printk("rkir %s:%d\n", __func__, __LINE__);
 		return blacklisted;
+	}
 #endif
 
 	data = kzalloc(sizeof(*data), GFP_KERNEL);
-	if (!data)
+	if (!data) {
+		printk("rkir %s:%d\n", __func__, __LINE__);
 		return -ENOMEM;
+	}
 
 	if (!zalloc_cpumask_var(&data->freqdomain_cpus, GFP_KERNEL)) {
+		printk("rkir %s:%d\n", __func__, __LINE__);
 		result = -ENOMEM;
 		goto err_free;
 	}
@@ -679,8 +695,10 @@ static int acpi_cpufreq_cpu_init(struct cpufreq_policy *policy)
 		acpi_cpufreq_driver.flags |= CPUFREQ_CONST_LOOPS;
 
 	result = acpi_processor_register_performance(perf, cpu);
-	if (result)
+	if (result) {
+		printk("rkir %s:%d\n", __func__, __LINE__);
 		goto err_free_mask;
+	}
 
 	policy->shared_type = perf->shared_type;
 
@@ -713,12 +731,14 @@ static int acpi_cpufreq_cpu_init(struct cpufreq_policy *policy)
 
 	/* capability check */
 	if (perf->state_count <= 1) {
+		printk("rkir %s:%d\n", __func__, __LINE__);
 		pr_debug("No P-States\n");
 		result = -ENODEV;
 		goto err_unreg;
 	}
 
 	if (perf->control_register.space_id != perf->status_register.space_id) {
+		printk("rkir %s:%d\n", __func__, __LINE__);
 		result = -ENODEV;
 		goto err_unreg;
 	}
@@ -727,6 +747,7 @@ static int acpi_cpufreq_cpu_init(struct cpufreq_policy *policy)
 	case ACPI_ADR_SPACE_SYSTEM_IO:
 		if (boot_cpu_data.x86_vendor == X86_VENDOR_AMD &&
 		    boot_cpu_data.x86 == 0xf) {
+			printk("rkir %s:%d\n", __func__, __LINE__);
 			pr_debug("AMD K8 systems must use native drivers.\n");
 			result = -ENODEV;
 			goto err_unreg;
@@ -737,7 +758,11 @@ static int acpi_cpufreq_cpu_init(struct cpufreq_policy *policy)
 		data->cpu_freq_write = cpu_freq_write_io;
 		break;
 	case ACPI_ADR_SPACE_FIXED_HARDWARE:
-		pr_debug("HARDWARE addr space\n");
+		data->cpu_feature = SYSTEM_INTEL_MSR_CAPABLE;
+		data->cpu_freq_read = cpu_freq_read_goldfish;
+		data->cpu_freq_write = cpu_freq_write_goldfish;
+		break;
+		/*pr_debug("HARDWARE addr space\n");
 		if (check_est_cpu(cpu)) {
 			data->cpu_feature = SYSTEM_INTEL_MSR_CAPABLE;
 			data->cpu_freq_read = cpu_freq_read_intel;
@@ -750,9 +775,11 @@ static int acpi_cpufreq_cpu_init(struct cpufreq_policy *policy)
 			data->cpu_freq_write = cpu_freq_write_amd;
 			break;
 		}
+		printk("rkir %s:%d\n", __func__, __LINE__);
 		result = -ENODEV;
-		goto err_unreg;
+		goto err_unreg;*/
 	default:
+		printk("rkir %s:%d\n", __func__, __LINE__);
 		pr_debug("Unknown addr space %d\n",
 			(u32) (perf->control_register.space_id));
 		result = -ENODEV;
@@ -762,6 +789,7 @@ static int acpi_cpufreq_cpu_init(struct cpufreq_policy *policy)
 	freq_table = kzalloc(sizeof(*freq_table) *
 		    (perf->state_count+1), GFP_KERNEL);
 	if (!freq_table) {
+		printk("rkir %s:%d\n", __func__, __LINE__);
 		result = -ENOMEM;
 		goto err_unreg;
 	}
@@ -797,8 +825,10 @@ static int acpi_cpufreq_cpu_init(struct cpufreq_policy *policy)
 	perf->state = 0;
 
 	result = cpufreq_table_validate_and_show(policy, freq_table);
-	if (result)
+	if (result) {
+		printk("rkir %s:%d\n", __func__, __LINE__);
 		goto err_freqfree;
+	}
 
 	if (perf->states[0].core_frequency * 1000 != policy->cpuinfo.max_freq)
 		pr_warn(FW_WARN "P-state 0 is not max freq\n");

@@ -419,31 +419,40 @@ static int acpi_processor_get_performance_states(struct acpi_processor *pr)
 	return result;
 }
 
+#if 0
 int acpi_processor_get_performance_info(struct acpi_processor *pr)
 {
 	int result = 0;
 
-	if (!pr || !pr->performance || !pr->handle)
+	if (!pr || !pr->performance || !pr->handle) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		return -EINVAL;
+	}
 
 	if (!acpi_has_method(pr->handle, "_PCT")) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		ACPI_DEBUG_PRINT((ACPI_DB_INFO,
 				  "ACPI-based processor performance control unavailable\n"));
 		return -ENODEV;
 	}
 
 	result = acpi_processor_get_performance_control(pr);
-	if (result)
+	if (result) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		goto update_bios;
+	}
 
 	result = acpi_processor_get_performance_states(pr);
-	if (result)
+	if (result) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		goto update_bios;
+	}
 
 	/* We need to call _PPC once when cpufreq starts */
 	if (ignore_ppc != 1)
 		result = acpi_processor_get_platform_limit(pr);
 
+	printk("rkir555 %s:%d result=%d\n", __func__, __LINE__, result);
 	return result;
 
 	/*
@@ -459,6 +468,46 @@ int acpi_processor_get_performance_info(struct acpi_processor *pr)
 	}
 #endif
 	return result;
+}
+#endif
+
+const static struct acpi_processor_px perf_state_hi = {
+	.core_frequency		= 1500,	/* mHz */
+	.power			= 3000,	/* mWt */
+	.transition_latency	= 3,	/* uS */
+	.bus_master_latency	= 25,	/* uS */
+	.control		= 5,
+	.status			= 0,
+};
+
+const static struct acpi_processor_px perf_state_lo = {
+	.core_frequency		= 5,	/* mHz */
+	.power			= 50,	/* mWt */
+	.transition_latency	= 100,	/* uS */
+	.bus_master_latency	= 500,	/* uS */
+	.control		= 5,
+	.status			= 0,
+};
+
+int acpi_processor_get_performance_info(struct acpi_processor *pr)
+{
+	struct acpi_processor_performance *perf = pr->performance;
+
+	memset(&perf->control_register, 0, sizeof(perf->control_register));
+	perf->control_register.space_id = ACPI_ADR_SPACE_FIXED_HARDWARE;
+
+	perf->status_register = perf->control_register;
+
+	perf->state_count = 2;
+	perf->states = kmalloc_array(perf->state_count,
+				     sizeof(struct acpi_processor_px),
+				     GFP_KERNEL);
+	perf->states[0] = perf_state_hi;
+	perf->states[1] = perf_state_lo;
+
+	pr->performance_platform_limit = 1;
+
+	return 0;
 }
 EXPORT_SYMBOL_GPL(acpi_processor_get_performance_info);
 
@@ -776,6 +825,7 @@ acpi_processor_register_performance(struct acpi_processor_performance
 	pr->performance = performance;
 
 	if (acpi_processor_get_performance_info(pr)) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		pr->performance = NULL;
 		mutex_unlock(&performance_mutex);
 		return -EIO;

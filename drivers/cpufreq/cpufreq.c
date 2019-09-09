@@ -1178,14 +1178,20 @@ static int cpufreq_online(unsigned int cpu)
 	unsigned int j;
 	int ret;
 
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
+
 	pr_debug("%s: bringing CPU%u online\n", __func__, cpu);
 
 	/* Check if this CPU already has a policy to manage it */
 	policy = per_cpu(cpufreq_cpu_data, cpu);
 	if (policy) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
+
 		WARN_ON(!cpumask_test_cpu(cpu, policy->related_cpus));
-		if (!policy_is_inactive(policy))
+		if (!policy_is_inactive(policy)) {
+			printk("rkir555 %s:%d\n", __func__, __LINE__);
 			return cpufreq_add_policy_cpu(policy, cpu);
+		}
 
 		/* This is the only online CPU for the policy.  Start over. */
 		new_policy = false;
@@ -1194,10 +1200,14 @@ static int cpufreq_online(unsigned int cpu)
 		policy->governor = NULL;
 		up_write(&policy->rwsem);
 	} else {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
+
 		new_policy = true;
 		policy = cpufreq_policy_alloc(cpu);
-		if (!policy)
+		if (!policy) {
+			printk("rkir555 %s:%d\n", __func__, __LINE__);
 			return -ENOMEM;
+		}
 	}
 
 	cpumask_copy(policy->cpus, cpumask_of(cpu));
@@ -1207,6 +1217,7 @@ static int cpufreq_online(unsigned int cpu)
 	 */
 	ret = cpufreq_driver->init(policy);
 	if (ret) {
+		printk("rkir555 %s:%d red=%d\n", __func__, __LINE__, ret);
 		pr_debug("initialization failed\n");
 		goto out_free_policy;
 	}
@@ -1240,6 +1251,7 @@ static int cpufreq_online(unsigned int cpu)
 	if (cpufreq_driver->get && !cpufreq_driver->setpolicy) {
 		policy->cur = cpufreq_driver->get(policy->cpu);
 		if (!policy->cur) {
+			printk("rkir555 %s:%d\n", __func__, __LINE__);
 			pr_err("%s: ->get() failed\n", __func__);
 			goto out_exit_policy;
 		}
@@ -1285,10 +1297,16 @@ static int cpufreq_online(unsigned int cpu)
 		}
 	}
 
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
+
 	if (new_policy) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
+
 		ret = cpufreq_add_dev_interface(policy);
-		if (ret)
+		if (ret) {
+			printk("rkir555 %s:%d\n", __func__, __LINE__);
 			goto out_exit_policy;
+		}
 
 		cpufreq_stats_create_table(policy);
 		cpufreq_times_create_policy(policy);
@@ -1300,6 +1318,7 @@ static int cpufreq_online(unsigned int cpu)
 
 	ret = cpufreq_init_policy(policy);
 	if (ret) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		pr_err("%s: Failed to initialize policy for cpu: %d (%d)\n",
 		       __func__, cpu, ret);
 		/* cpufreq_policy_free() will notify based on this */
@@ -1317,9 +1336,12 @@ static int cpufreq_online(unsigned int cpu)
 
 	pr_debug("initialization complete\n");
 
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
 	return 0;
 
 out_exit_policy:
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
+
 	for_each_cpu(j, policy->real_cpus)
 		remove_cpu_dev_symlink(policy, get_cpu_device(j));
 
@@ -1329,6 +1351,7 @@ out_exit_policy:
 		cpufreq_driver->exit(policy);
 
 out_free_policy:
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
 	cpufreq_policy_free(policy);
 	return ret;
 }
@@ -1343,6 +1366,8 @@ static int cpufreq_add_dev(struct device *dev, struct subsys_interface *sif)
 	struct cpufreq_policy *policy;
 	unsigned cpu = dev->id;
 	int ret;
+
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
 
 	dev_dbg(dev, "%s: adding CPU%u\n", __func__, cpu);
 
@@ -2464,6 +2489,8 @@ static enum cpuhp_state hp_online;
 
 static int cpuhp_cpufreq_online(unsigned int cpu)
 {
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
+
 	cpufreq_online(cpu);
 
 	return 0;
@@ -2491,16 +2518,24 @@ int cpufreq_register_driver(struct cpufreq_driver *driver_data)
 	unsigned long flags;
 	int ret;
 
-	if (cpufreq_disabled())
+	dump_stack();
+
+	printk("rkir555 %s:%d driver_data=%p\n", __func__, __LINE__, driver_data);
+
+	if (cpufreq_disabled()) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		return -ENODEV;
+	}
 
 	if (!driver_data || !driver_data->verify || !driver_data->init ||
 	    !(driver_data->setpolicy || driver_data->target_index ||
 		    driver_data->target) ||
 	     (driver_data->setpolicy && (driver_data->target_index ||
 		    driver_data->target)) ||
-	     (!!driver_data->get_intermediate != !!driver_data->target_intermediate))
+	     (!!driver_data->get_intermediate != !!driver_data->target_intermediate)) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		return -EINVAL;
+	}
 
 	pr_debug("trying to register driver %s\n", driver_data->name);
 
@@ -2510,6 +2545,7 @@ int cpufreq_register_driver(struct cpufreq_driver *driver_data)
 	write_lock_irqsave(&cpufreq_driver_lock, flags);
 	if (cpufreq_driver) {
 		write_unlock_irqrestore(&cpufreq_driver_lock, flags);
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		ret = -EEXIST;
 		goto out;
 	}
@@ -2611,8 +2647,12 @@ EXPORT_SYMBOL(cpufreq_global_kobject);
 
 static int __init cpufreq_core_init(void)
 {
-	if (cpufreq_disabled())
+	printk("rkir555 %s:%d\n", __func__, __LINE__);
+
+	if (cpufreq_disabled()) {
+		printk("rkir555 %s:%d\n", __func__, __LINE__);
 		return -ENODEV;
+	}
 
 	cpufreq_global_kobject = kobject_create_and_add("cpufreq", &cpu_subsys.dev_root->kobj);
 	BUG_ON(!cpufreq_global_kobject);
