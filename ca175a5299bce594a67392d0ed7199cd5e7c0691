@@ -22,6 +22,29 @@
       "revId": "ca175a5299bce594a67392d0ed7199cd5e7c0691",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8245e827_1ca73e1a",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-09-25T18:18:18Z",
+      "side": 1,
+      "message": "Where does userspace get offset and size for this call?",
+      "range": {
+        "startLine": 700,
+        "startChar": 9,
+        "endLine": 700,
+        "endChar": 50
+      },
+      "revId": "ca175a5299bce594a67392d0ed7199cd5e7c0691",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
