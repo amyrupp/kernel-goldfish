@@ -69,6 +69,30 @@
       "revId": "ca175a5299bce594a67392d0ed7199cd5e7c0691",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db59141_e2cf68de",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-09-25T18:26:20Z",
+      "side": 1,
+      "message": "I believe this protocol should pre-populate these ranges so userspace could claim them later safely. It will be hard to debug otherwise when all userspace write to all address space.",
+      "parentUuid": "7b1e59c9_9c506426",
+      "range": {
+        "startLine": 700,
+        "startChar": 9,
+        "endLine": 700,
+        "endChar": 50
+      },
+      "revId": "ca175a5299bce594a67392d0ed7199cd5e7c0691",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
