@@ -93,6 +93,30 @@
       "revId": "ca175a5299bce594a67392d0ed7199cd5e7c0691",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a491da62_0a240d12",
+        "filename": "drivers/misc/goldfish_address_space.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-09-25T18:35:47Z",
+      "side": 1,
+      "message": "yeah that\u0027s the plan; e.g. for graphics, all the possible memory any instance of the subdevice could use would be allocated already",
+      "parentUuid": "8db59141_e2cf68de",
+      "range": {
+        "startLine": 700,
+        "startChar": 9,
+        "endLine": 700,
+        "endChar": 50
+      },
+      "revId": "ca175a5299bce594a67392d0ed7199cd5e7c0691",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
