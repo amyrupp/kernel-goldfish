@@ -1,0 +1,9 @@
+Verified+1: Lingfeng Yang <lfy@google.com>
+Code-Review+1: Lingfeng Yang <lfy@google.com>
+Code-Review+2: Roman Kiryanov <rkir@google.com>
+Presubmit-Ready+1: Lingfeng Yang <lfy@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Sat, 12 Oct 2019 00:49:14 +0000
+Reviewed-on: https://android-review.googlesource.com/c/kernel/goldfish/+/1128192
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-4.14-dev
