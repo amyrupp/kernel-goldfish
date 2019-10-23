@@ -1,0 +1,9 @@
+Verified+1: Roman Kiryanov <rkir@google.com>
+Code-Review+1: Roman Kiryanov <rkir@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Roman Kiryanov <rkir@google.com>
+Submitted-at: Wed, 23 Oct 2019 23:33:33 +0000
+Reviewed-on: https://android-review.googlesource.com/c/kernel/goldfish/+/1149888
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-4.14-dev
