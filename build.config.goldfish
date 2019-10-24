@@ -1,0 +1,12 @@
+CC=clang
+CLANG_TRIPLE=aarch64-linux-gnu-
+CLANG_PREBUILT_BIN=prebuilts-master/clang/host/linux-x86/clang-r365631c/bin
+CROSS_COMPILE=aarch64-linux-androidkernel-
+BUILDTOOLS_PREBUILT_BIN=build/build-tools/path/linux-x86
+LINUX_GCC_CROSS_COMPILE_PREBUILTS_BIN=prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin
+
+KERNEL_DIR=goldfish
+BRANCH=mirror-aosp-android-goldfish-4.14-dev
+EXTRA_CMDS=''
+POST_DEFCONFIG_CMDS="check_defconfig"
+STOP_SHIP_TRACEPRINTK=1
