@@ -1,0 +1,9 @@
+Code-Review+2: Roman Kiryanov <rkir@google.com>
+Verified+1: Roman Kiryanov <rkir@google.com>
+Autosubmit+1: Roman Kiryanov <rkir@google.com>
+Presubmit-Ready+1: Roman Kiryanov <rkir@google.com>
+Submitted-by: Roman Kiryanov <rkir@google.com>
+Submitted-at: Thu, 31 Oct 2019 21:53:25 +0000
+Reviewed-on: https://android-review.googlesource.com/c/kernel/goldfish/+/1156863
+Project: kernel/goldfish
+Branch: refs/heads/android-goldfish-4.14-dev
