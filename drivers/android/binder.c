@@ -453,7 +453,10 @@ struct binder_ref {
 	/*   node + proc => ref (transaction) */
 	/*   desc + proc => ref (transaction, inc/dec ref) */
 	/*   node => refs + procs (proc exit) */
-	struct binder_ref_data data;
+	union {
+		struct binder_ref_data data;
+		struct binder_ref *freelist_next;
+	};
 	struct rb_node rb_node_desc;
 	struct rb_node rb_node_node;
 	struct hlist_node node_entry;
@@ -1655,35 +1658,15 @@ static struct binder_ref *binder_get_ref_olocked(struct binder_proc *proc,
 	return NULL;
 }
 
-/**
- * binder_get_ref_for_node_olocked() - get the ref associated with given node
- * @proc:	binder_proc that owns the ref
- * @node:	binder_node of target
- * @new_ref:	newly allocated binder_ref to be initialized or %NULL
- *
- * Look up the ref for the given node and return it if it exists
- *
- * If it doesn't exist and the caller provides a newly allocated
- * ref, initialize the fields of the newly allocated ref and insert
- * into the given proc rb_trees and node refs list.
- *
- * Return:	the ref for node. It is possible that another thread
- *		allocated/initialized the ref first in which case the
- *		returned ref would be different than the passed-in
- *		new_ref. new_ref must be kfree'd by the caller in
- *		this case.
- */
-static struct binder_ref *binder_get_ref_for_node_olocked(
-					struct binder_proc *proc,
-					struct binder_node *node,
-					struct binder_ref *new_ref)
+static struct binder_ref *binder_search_ref_by_node_olocked(
+	struct binder_proc *proc,
+	struct binder_node *node,
+	struct rb_node ***p_out,
+	struct rb_node **parent_out)
 {
-	struct binder_context *context = proc->context;
 	struct rb_node **p = &proc->refs_by_node.rb_node;
 	struct rb_node *parent = NULL;
 	struct binder_ref *ref;
-	struct rb_node *n;
-
 	while (*p) {
 		parent = *p;
 		ref = rb_entry(parent, struct binder_ref, rb_node_node);
@@ -1695,37 +1678,125 @@ static struct binder_ref *binder_get_ref_for_node_olocked(
 		else
 			return ref;
 	}
+	*p_out = p;
+	*parent_out = parent;
+	return NULL;
+}
+
+static int binder_find_ref_insertion_spot_olocked(
+	struct binder_proc *proc, uint32_t desc,
+	struct rb_node ***p_out, struct rb_node **parent_out)
+{
+	struct rb_node **p = &proc->refs_by_desc.rb_node;
+	struct rb_node *parent = NULL;
+	struct binder_ref *ref;
+	while (*p) {
+		parent = *p;
+		ref = rb_entry(parent, struct binder_ref, rb_node_desc);
+
+		if (desc < ref->data.desc)
+			p = &(*p)->rb_left;
+		else if (desc > ref->data.desc)
+			p = &(*p)->rb_right;
+		else {
+			return -EOVERFLOW;
+		}
+	}
+	*p_out = p;
+	*parent_out = parent;
+	return 0;
+}
+
+static uint32_t binder_find_unused_desc_olocked(
+	struct binder_proc *proc,
+	struct binder_node *node)
+{
+	struct rb_node *n;
+	bool is_context_mgr = node == proc->context->binder_context_mgr_node;
+	uint32_t desc = is_context_mgr ? 0 : 1;
+	struct binder_ref *ref;
+	for (n = rb_first(&proc->refs_by_desc); n != NULL; n = rb_next(n)) {
+		ref = rb_entry(n, struct binder_ref, rb_node_desc);
+		if (ref->data.desc > desc)
+			break;
+		desc = ref->data.desc + 1;
+	}
+	return desc;
+}
+
+/**
+ * binder_get_ref_for_node_olocked() - get the ref associated with given node
+ * @proc:	binder_proc that owns the ref
+ * @node:	binder_node of target
+ * @new_ref:	newly allocated binder_ref to be initialized or %NULL
+ * @new_desc:   optional pointer to descriptor value for any new reference
+ *
+ * Look up the ref for the given node and return it if it exists
+ *
+ * If it doesn't exist and the caller provides a newly allocated
+ * ref, initialize the fields of the newly allocated ref and insert
+ * into the given proc rb_trees and node refs list.
+ *
+ * If new_desc isn't NULL and we make a new reference, use *new_desc
+ * as the numeric value of that reference. If new_desc is NULL, use
+ * the smallest unused numeric descriptor value for the new reference.
+ *
+ * Return:	the ref for node. It is possible that another thread
+ *		allocated/initialized the ref first in which case the
+ *		returned ref would be different than the passed-in
+ *		new_ref. new_ref must be kfree'd by the caller in
+ *		this case.
+ */
+static struct binder_ref *binder_get_ref_for_node_olocked(
+					struct binder_proc *proc,
+					struct binder_node *node,
+					struct binder_ref *new_ref,
+					const uint32_t *new_desc)
+{
+	struct rb_node **p_by_node, **p_by_desc;
+	struct rb_node *parent_by_node, *parent_by_desc;
+	struct binder_ref *ref;
+	int ret;
+
+	/*
+	 * Look up the prospective ref in both the by-desc and by-node
+	 * trees before committing to inserting a new ref. This way,
+	 * if the by-descriptor lookup fails (because we have no
+	 * descriptor values left or because the caller supplied
+	 * new_desc and the descriptor in new_desc is in use) we can
+	 * bail out without having to unlink our new ref.
+	 */
+
+	ref = binder_search_ref_by_node_olocked(
+		proc, node, &p_by_node, &parent_by_node);
+	if (ref)
+		return ref;
 	if (!new_ref)
 		return NULL;
+
+	new_ref->data.desc = new_desc
+		? *new_desc
+		: binder_find_unused_desc_olocked(proc, node);
+
+	ret = binder_find_ref_insertion_spot_olocked(
+		proc,
+		new_ref->data.desc,
+		&p_by_desc,
+		&parent_by_desc);
+
+	if (ret)
+		return ERR_PTR(ret);
+
+	/* Can't fail past this point. */
 
 	binder_stats_created(BINDER_STAT_REF);
 	new_ref->data.debug_id = atomic_inc_return(&binder_last_id);
 	new_ref->proc = proc;
 	new_ref->node = node;
-	rb_link_node(&new_ref->rb_node_node, parent, p);
+	rb_link_node(&new_ref->rb_node_node, parent_by_node, p_by_node);
 	rb_insert_color(&new_ref->rb_node_node, &proc->refs_by_node);
 
-	new_ref->data.desc = (node == context->binder_context_mgr_node) ? 0 : 1;
-	for (n = rb_first(&proc->refs_by_desc); n != NULL; n = rb_next(n)) {
-		ref = rb_entry(n, struct binder_ref, rb_node_desc);
-		if (ref->data.desc > new_ref->data.desc)
-			break;
-		new_ref->data.desc = ref->data.desc + 1;
-	}
-
-	p = &proc->refs_by_desc.rb_node;
-	while (*p) {
-		parent = *p;
-		ref = rb_entry(parent, struct binder_ref, rb_node_desc);
-
-		if (new_ref->data.desc < ref->data.desc)
-			p = &(*p)->rb_left;
-		else if (new_ref->data.desc > ref->data.desc)
-			p = &(*p)->rb_right;
-		else
-			BUG();
-	}
-	rb_link_node(&new_ref->rb_node_desc, parent, p);
+	rb_link_node(&new_ref->rb_node_desc, parent_by_desc, p_by_desc);
 	rb_insert_color(&new_ref->rb_node_desc, &proc->refs_by_desc);
 
 	binder_node_lock(node);
@@ -1894,17 +1965,30 @@ err_no_ref:
 }
 
 /**
- * binder_free_ref() - free the binder_ref
- * @ref:	ref to free
+ * binder_free_ref_internal() - free internal contents of binder_ref
+ * @ref:        ref to clear
  *
- * Free the binder_ref. Free the binder_node indicated by ref->node
- * (if non-NULL) and the binder_ref_death indicated by ref->death.
+ * Free the internal contents of the binder_ref without freeing the
+ * ref object itself. Frees ref->node (if non-NULL) and the
+ * binder_ref_death indicated by ref->death.
  */
-static void binder_free_ref(struct binder_ref *ref)
+static void binder_free_ref_internal(struct binder_ref *ref)
 {
 	if (ref->node)
 		binder_free_node(ref->node);
 	kfree(ref->death);
+}
+
+/**
+ * binder_free_ref() - free the binder_ref
+ * @ref:	ref to free
+ *
+ * Like binder_free_ref_internal(), but also frees the ref object itself.
+ *
+ */
+static void binder_free_ref(struct binder_ref *ref)
+{
+	binder_free_ref_internal(ref);
 	kfree(ref);
 }
 
@@ -1995,14 +2079,23 @@ static int binder_inc_ref_for_node(struct binder_proc *proc,
 	int ret = 0;
 
 	binder_proc_lock(proc);
-	ref = binder_get_ref_for_node_olocked(proc, node, NULL);
+	ref = binder_get_ref_for_node_olocked(proc, node, NULL, NULL);
+	if (unlikely(IS_ERR(ref)))
+		return PTR_ERR(ref);
+
 	if (!ref) {
 		binder_proc_unlock(proc);
 		new_ref = kzalloc(sizeof(*ref), GFP_KERNEL);
 		if (!new_ref)
 			return -ENOMEM;
 		binder_proc_lock(proc);
-		ref = binder_get_ref_for_node_olocked(proc, node, new_ref);
+		ref = binder_get_ref_for_node_olocked(
+			proc, node, new_ref, NULL);
+		if (unlikely(IS_ERR(ref))) {
+			binder_proc_unlock(proc);
+			kfree(new_ref);
+			return PTR_ERR(ref);
+		}
 	}
 	ret = binder_inc_ref_olocked(ref, strong, target_list);
 	*rdata = ref->data;
@@ -4674,6 +4767,12 @@ static struct binder_thread *binder_get_thread(struct binder_proc *proc)
 	thread = binder_get_thread_ilocked(proc, NULL);
 	binder_inner_proc_unlock(proc);
 	if (!thread) {
+		/* TODO: should we just fail binder_get_thread if the current
+		 * group leader doesn't match? */
+		if (unlikely(!proc->tsk)) {
+			binder_user_error("misuse of forking binder file\n");
+			return ERR_PTR(-EINVAL);
+		}
 		new_thread = kzalloc(sizeof(*thread), GFP_KERNEL);
 		if (new_thread == NULL)
 			return NULL;
@@ -4691,7 +4790,8 @@ static void binder_free_proc(struct binder_proc *proc)
 	BUG_ON(!list_empty(&proc->todo));
 	BUG_ON(!list_empty(&proc->delivered_death));
 	binder_alloc_deferred_release(&proc->alloc);
-	put_task_struct(proc->tsk);
+	if (proc->tsk)
+		put_task_struct(proc->tsk);
 	binder_stats_deleted(BINDER_STAT_PROC);
 	kfree(proc);
 }
@@ -4799,7 +4899,7 @@ static unsigned int binder_poll(struct file *filp,
 	bool wait_for_proc_work;
 
 	thread = binder_get_thread(proc);
-	if (!thread)
+	if (unlikely(IS_ERR_OR_NULL(thread)))
 		return POLLERR;
 
 	binder_inner_proc_lock(thread->proc);
@@ -4991,11 +5091,315 @@ static int binder_ioctl_get_node_debug_info(struct binder_proc *proc,
 	return 0;
 }
 
+/**
+ * binder_copy_ref_olocked() - duplicate one reference in a binder_proc
+ * @orig_ref: the reference in the original binder_proc
+ * @new_proc: the binder_proc to populate with the reference
+ * @new_ref_inout: pointer to binder_ref to use for the copy
+ *
+ * *new_ref_inout must be zero-filled.
+ *
+ * On success, consume the ref in *new_ref_inout and set
+ * *new_ref_inout to NULL, On error, the binder_ref may or may not be
+ * consumed; if it is, *new_ref_inout will be set to NULL.
+ *
+ * "Consumes" here means inserted into new_proc's rbtree, possibly (in
+ * the case of error) without any actual references held.
+ *
+ * Return: error or zero
+ */
+static int binder_copy_ref_olocked(const struct binder_ref *orig_ref,
+				   struct binder_proc *new_proc,
+				   struct binder_ref **new_ref_inout)
+{
+	int ret;
+	struct binder_ref *ref;
+
+	ref = binder_get_ref_for_node_olocked(
+		new_proc,
+		orig_ref->node,
+		*new_ref_inout,
+		&orig_ref->data.desc);
+
+	if (IS_ERR(ref)) {
+		WARN(1, "Unexpected error copying binder handle: %d\n", ret);
+		return PTR_ERR(ref);
+	}
+
+	if (ref != *new_ref_inout) {
+		WARN(1, "Duplicate node reference\n");
+		return -EADDRINUSE /* ??? */;
+	}
+
+	BUG_ON(ref->node != orig_ref->node);
+	*new_ref_inout = NULL;
+
+	/*
+	 * Don't use binder_inc_ref_olocked: we want to _copy_ the
+	 * reference count, not increment it. The NULL worklist below
+	 * should be fine because the state of the node's
+	 * has_strong_ref and has_weak_ref flags shouldn't be
+	 * changing: orig_ref has already adjusted node for the
+	 * references it owns, and we're just piling on
+	 * more references.
+	 */
+
+	if (orig_ref->data.strong) {
+		ret = binder_inc_node(orig_ref->node, 1, 1, NULL);
+		if (ret)
+			return ret;
+		ref->data.strong = orig_ref->data.strong;
+	}
+
+	if (orig_ref->data.weak) {
+		ret = binder_inc_node(orig_ref->node, 0, 1, NULL);
+		if (ret)
+			return ret;
+		ref->data.weak = orig_ref->data.weak;
+	}
+
+	return 0;
+}
+
+/**
+ * binder_try_copy_refs_olocked() - copy proc references to a new proc
+ *
+ * Attempt to copy all references from orig_proc to new_proc, using
+ * empty binder_ref objects in freelist to hold the new proc
+ * references. If we run out of references in the freelist, increment
+ * nr_needed_refs_out for each additional binder_ref on the next pass.
+ *
+ * As a precondition, new_proc must have an empty references list.
+ * On success, return zero with *nr_needed_refs_out zero. On any other
+ * return (error or out-of-refs) new_proc is again empty of all
+ * references, all its references having been cleaned up and returned
+ * to the freelist.
+ *
+ * Return: error or zero.
+ *
+ */
+static int binder_try_copy_refs_olocked(struct binder_proc *orig_proc,
+					struct binder_proc *new_proc,
+					struct binder_ref **freelist_inout,
+					size_t *nr_needed_refs_out)
+{
+	int ret;
+	struct rb_node *n;
+	size_t nr_needed_refs = 0;
+	struct binder_ref *freelist = *freelist_inout;
+	struct binder_ref *orig_ref;
+	struct binder_ref *new_ref = NULL;
+
+	BUG_ON(rb_first(&new_proc->refs_by_desc));
+	BUG_ON(rb_first(&new_proc->refs_by_node));
+
+	for (n = rb_first(&orig_proc->refs_by_desc); n != NULL; n = rb_next(n)) {
+		if (!freelist) {
+			++nr_needed_refs;
+			continue;
+		}
+		new_ref = freelist;
+		freelist = new_ref->freelist_next;
+		new_ref->freelist_next = NULL;
+		orig_ref = rb_entry(n, struct binder_ref, rb_node_desc);
+		ret = binder_copy_ref_olocked(orig_ref, new_proc, &new_ref);
+		if (ret)
+			goto out;
+	}
+
+out:
+	/*
+	 * Unless we totally succeeded without running out of
+	 * binder_ref structures, remove all the refs we added already
+	 * and return them to the freelist for the next pass. Don't
+	 * bother trying to preserve the references we've already
+	 * added: we release the lock before the next attempt, and
+	 * orig_proc's reference set could change arbitrarily in
+	 * that time.
+	 */
+	if (ret || nr_needed_refs) {
+		while ((n = rb_first(&new_proc->refs_by_desc))) {
+			struct binder_ref *ref;
+			ref = rb_entry(n, struct binder_ref, rb_node_desc);
+			binder_cleanup_ref_olocked(ref);
+			ref->freelist_next = freelist;
+			freelist = ref;
+		}
+	}
+
+	/*
+	 * If new_ref was left unconsumed (which happens only on
+	 * failure), return it to the freelist so we remember to free
+	 * it later.
+	 */
+	if (new_ref) {
+		BUG_ON(ret == 0);
+		new_ref->freelist_next = freelist;
+		freelist = new_ref;
+	}
+
+	*freelist_inout = freelist;
+	*nr_needed_refs_out = nr_needed_refs;
+	return ret;
+}
+
+/**
+ * binder_copy_ref() - duplicate references in a binder_proc
+ * @orig_proc: the binder_proc providing references
+ * @new_proc: the binder_proc to populate
+ *
+ * Copy all references from orig_proc to new_proc. new_proc should
+ * be a new empty binder_proc object. The copied references have the same
+ * numeric value in the old and new binder_proc objects.
+ *
+ * Return: error or zero
+ */
+static int binder_copy_refs(struct binder_proc *orig_proc,
+			    struct binder_proc *new_proc)
+{
+	/*
+	 * We don't want to allocate new reference objects with the
+	 * binder_proc spinlock held; at the same time, we can't know
+	 * how many reference objects we'll need without taking the
+	 * spinlock and counting the references. So the copy refs in
+	 * multiple passes: lock, count the references, and allocate
+	 * as many of them as we think we need.  Having counted the
+	 * references, lock again and actually copy the references. If
+	 * we run out of references in the second pass, fail, but keep
+	 * counting, then try again with the new estimated
+	 * count. Repeat until success.
+	 */
+	struct binder_ref *ref;
+	size_t nr_needed_refs = 0;
+
+	/*
+	 * Nodes on the freelist are guaranteed to be cleared to zero
+	 * except for the freelist_next field.
+	 */
+	struct binder_ref *freelist = NULL;
+	int ret;
+
+	do {
+		/*
+		 * Entries on the freelist may be the result of
+		 * binder_cleanup_ref_olocked, which is allowed to
+		 * leave ref->node non-NULL to indicate that we should
+		 * free the corresponding node because
+		 * binder_cleanup_ref_olocked dropped its last strong
+		 * reference. Scan the freelist here, outside the
+		 * lock, and drop any nodes that need dropping. See
+		 * similar code in binder_free_ref, which we don't
+		 * want to call because we want to clear the ref and
+		 * reuse its memory.
+		 */
+		for (ref = freelist; ref; ref = ref->freelist_next) {
+			struct binder_ref *saved_next = ref->freelist_next;
+			ref->freelist_next = NULL;
+			binder_free_ref_internal(ref);
+			memset(ref, 0, sizeof (*ref));
+			ref->freelist_next = saved_next;
+		}
+
+		while (nr_needed_refs--) {
+			ref = kzalloc(sizeof (*ref), GFP_KERNEL);
+			if (!ref) {
+				ret = -ENOMEM;
+				goto err;
+			}
+			ref->freelist_next = freelist;
+			freelist = ref;
+		}
+
+		binder_proc_lock(orig_proc);
+		binder_proc_lock(new_proc);
+		ret = binder_try_copy_refs_olocked(
+			orig_proc, new_proc, &freelist, &nr_needed_refs);
+		binder_proc_unlock(new_proc);
+		binder_proc_unlock(orig_proc);
+		if (ret)
+			goto err;
+	} while (nr_needed_refs > 0);
+
+	ret = 0;
+
+err:
+	while (freelist) {
+		ref = freelist;
+		freelist = freelist->freelist_next;
+		ref->freelist_next = NULL;
+		binder_free_ref(ref);
+	}
+
+	return ret;
+}
+
+static int binder_ioctl_before_fork(struct file *orig_filp, int flags)
+{
+	int ret;
+	struct file *new_filp = NULL;
+	struct binder_proc *new_proc = NULL;
+
+	if (flags) {
+		ret = -EINVAL;
+		goto out;
+	}
+
+	new_filp = dentry_open(&orig_filp->f_path,
+			       orig_filp->f_flags,
+			       current_cred());
+	if (IS_ERR(new_filp)) {
+		ret = PTR_ERR(new_filp);
+		new_filp = NULL;
+		goto out;
+	}
+
+	new_proc = new_filp->private_data;
+
+	/*
+	 * Setting new_proc->tsk to NULL is how we signal that this
+	 * binder connection will be dormant until
+	 * BINDER_AFTER_FORK_IN_CHILD.
+	 */
+	put_task_struct(new_proc->tsk);
+	new_proc->tsk = NULL;
+
+	ret = binder_copy_refs(orig_filp->private_data, new_proc);
+	if (ret)
+		goto out;
+
+	ret = get_unused_fd_flags(O_CLOEXEC);
+	if (ret < 0)
+		goto out;
+
+	fd_install(ret, new_filp);
+	new_filp = NULL;
+
+out:
+        if (new_filp)
+		put_filp(new_filp);
+
+	return ret;
+}
+
+static int binder_ioctl_after_fork_in_child(struct binder_proc *proc, int flags) {
+	if (flags)
+		return -EINVAL;
+	if (proc->tsk) {
+		binder_user_error("%d illegal BINDER_AFTER_FORK_IN_CHILD\n",
+				  current->pid);
+		return -EPERM;
+	}
+	BUG_ON(proc->files);
+	get_task_struct(current->group_leader);
+	proc->tsk = current->group_leader;
+	return 0;
+}
+
 static long binder_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	int ret;
 	struct binder_proc *proc = filp->private_data;
-	struct binder_thread *thread;
+	struct binder_thread *thread = NULL;
 	unsigned int size = _IOC_SIZE(cmd);
 	void __user *ubuf = (void __user *)arg;
 
@@ -5010,10 +5414,17 @@ static long binder_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 	if (ret)
 		goto err_unlocked;
 
-	thread = binder_get_thread(proc);
-	if (thread == NULL) {
-		ret = -ENOMEM;
-		goto err;
+	if (cmd != BINDER_AFTER_FORK_IN_CHILD) {
+		thread = binder_get_thread(proc);
+		if (thread == NULL) {
+			ret = -ENOMEM;
+			goto err;
+		}
+		if (unlikely(IS_ERR(thread))) {
+			ret = PTR_ERR(thread);
+			thread = NULL;
+			goto err;
+		}
 	}
 
 	switch (cmd) {
@@ -5107,6 +5518,18 @@ static long binder_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 			ret = -EFAULT;
 			goto err;
 		}
+		break;
+	}
+	case BINDER_CHECK_FORK_SUPPORT:
+		break;
+	case BINDER_BEFORE_FORK: {
+		ret = binder_ioctl_before_fork(filp, arg);
+		goto err;  /* Preserve ret */
+	}
+	case BINDER_AFTER_FORK_IN_CHILD: {
+		ret = binder_ioctl_after_fork_in_child(proc, arg);
+		if (ret < 0)
+			goto err;
 		break;
 	}
 	default:

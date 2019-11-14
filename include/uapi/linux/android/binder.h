@@ -275,6 +275,23 @@ struct binder_node_info_for_ref {
 #define BINDER_GET_NODE_INFO_FOR_REF	_IOWR('b', 12, struct binder_node_info_for_ref)
 #define BINDER_SET_CONTEXT_MGR_EXT	_IOW('b', 13, struct flat_binder_object)
 
+// Check whether BINDER_COPY_AFTER_FORK is supported without actually
+// calling it. On older versions of binder, this ioctl will fail
+// harmlessly with EINVAL. For versions of binder that support
+// BINDER_COPY_AFTER_FORK, this ioctl succeeds without doing anything.
+#define BINDER_CHECK_FORK_SUPPORT _IO('b', 14)
+
+// Make a new binder file object with all the same handles as the
+// binder object on which this ioctl is being called. Return a new
+// file descriptor with O_CLOEXEC set.  The single argument is a flags
+// parameter, which must currently be zero.  The close-on-exec flag of
+// the returned file descriptor.
+#define BINDER_BEFORE_FORK              _IO('b', 15)
+
+// Detact the given binder object from its hosting process and re-attach
+// it to the calling process.
+#define BINDER_AFTER_FORK_IN_CHILD      _IO('b', 16)
+
 /*
  * NOTE: Two special error codes you should check for when calling
  * in to the driver are:
