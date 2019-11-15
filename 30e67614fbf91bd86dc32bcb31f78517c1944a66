@@ -249,6 +249,24 @@
     },
     {
       "key": {
+        "uuid": "0df425b1_770f7a3c",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5417,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-11-15T22:27:03Z",
+      "side": 1,
+      "message": "Then it sounds like \"if (!proc-\u003etsk)\" would be better than checking \"cmd !\u003d BINDER_AFTER_FORK_IN_CHILD)\". This isn\u0027t about the command so much as the premature state of the binder_proc.",
+      "parentUuid": "99a1f04f_7ab63d36",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbe96306_c83bf593",
         "filename": "include/uapi/linux/android/binder.h",
         "patchSetId": 1
