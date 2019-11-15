@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ff5a157d_a6aaf1cb",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4771,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-11-15T21:49:37Z",
+      "side": 1,
+      "message": "And we probably want to add this check this regardless of this patch",
+      "parentUuid": "d8c8d515_52338557",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82f34d3a_f012eff2",
         "filename": "drivers/android/binder.c",
         "patchSetId": 1
@@ -207,6 +225,24 @@
       "side": 1,
       "message": "binder_get_thread() isn\u0027t allocating a thread, it would create a binder_thread struct to correspond to the current thread -- it is a child thread isn\u0027t it?\n\nAnyway, this is a small thing that we can work on once we are doing this for real.",
       "parentUuid": "d75b06c7_2e031289",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a1f04f_7ab63d36",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5417,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-11-15T21:49:37Z",
+      "side": 1,
+      "message": "We don\u0027t want people to use binder objects created by BINDER_BEFORE_FORK before the child calls BINDER_AFTER_FORK_IN_CHILD. We enforce this restriction by setting proc-\u003etsk to NULL and making binder_get_thread fail if proc-\u003etsk is NULL. Without this check here, the binder_get_thread immediately belo would fail even for BINDER_AFTER_FORK_IN_CHILD and we\u0027d never get a chance to actually execute this ioctl command and attach the binder object to the child process.",
+      "parentUuid": "90a0156f_8a2792a6",
       "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
