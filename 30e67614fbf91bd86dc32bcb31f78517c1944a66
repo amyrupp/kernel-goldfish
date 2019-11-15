@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf4fe3a3_06e5a4f2",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-11-15T18:52:50Z",
+      "side": 1,
+      "message": "All of this refactoring is just for being able to pass-in the new_desc? I\u0027d prefer to move the refactor to a separate patch so this patch just adds the new_desc parameter.",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c8d515_52338557",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4771,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-11-15T18:52:50Z",
+      "side": 1,
+      "message": "Yes, sounds sensible.",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f34d3a_f012eff2",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5095,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-11-15T18:52:50Z",
+      "side": 1,
+      "message": "Surely this ref copy stuff can be simplified...but looks fine for a proto.",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b372677_2ba89349",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5374,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-11-15T18:52:50Z",
+      "side": 1,
+      "message": "How does the child process know which fd corresponds to this new filp?",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b63459_f1004d0f",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5417,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-11-15T18:52:50Z",
+      "side": 1,
+      "message": "Do we really need this exception? Seems like the first time we are entered in the child process there is no harm in allocating a binder thread.",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbe96306_c83bf593",
+        "filename": "include/uapi/linux/android/binder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-11-15T18:52:50Z",
+      "side": 1,
+      "message": "If we go ahead with this, I\u0027d prefer a more generic \"capabilities\" ioctl for which this is the first supported capability.",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8bc2d27_86d5cdca",
+        "filename": "include/uapi/linux/android/binder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-11-15T18:52:50Z",
+      "side": 1,
+      "message": "Detach.",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
