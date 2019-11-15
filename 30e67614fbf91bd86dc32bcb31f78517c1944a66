@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e5f87221_94e38e79",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-11-15T20:22:49Z",
+      "side": 1,
+      "message": "Sure. We can do this work in a few steps.",
+      "parentUuid": "bf4fe3a3_06e5a4f2",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8c8d515_52338557",
         "filename": "drivers/android/binder.c",
         "patchSetId": 1
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "cfda62d2_398ed6f2",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5095,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-11-15T20:22:49Z",
+      "side": 1,
+      "message": "It can\u0027t be simplified much. We don\u0027t want to allocate in context and the rest of binder goes to a lot of trouble not to do that.",
+      "parentUuid": "82f34d3a_f012eff2",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b372677_2ba89349",
         "filename": "drivers/android/binder.c",
         "patchSetId": 1
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "7ea69bc5_c0d8b6cf",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5374,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-11-15T20:22:49Z",
+      "side": 1,
+      "message": "See the corresponding Zygote patches. We inherit the file descriptor across fork.",
+      "parentUuid": "9b372677_2ba89349",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1b63459_f1004d0f",
         "filename": "drivers/android/binder.c",
         "patchSetId": 1
@@ -81,6 +135,24 @@
       "writtenOn": "2019-11-15T18:52:50Z",
       "side": 1,
       "message": "Do we really need this exception? Seems like the first time we are entered in the child process there is no harm in allocating a binder thread.",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d75b06c7_2e031289",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5417,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-11-15T20:22:49Z",
+      "side": 1,
+      "message": "We can\u0027t create the thread at this point: we block thread allocation generally in binder objects we\u0027ve prepared for forking.",
+      "parentUuid": "f1b63459_f1004d0f",
       "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
