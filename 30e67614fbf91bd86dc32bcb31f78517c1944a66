@@ -267,6 +267,24 @@
     },
     {
       "key": {
+        "uuid": "98607d71_25cf03c7",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5417,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-11-15T23:26:37Z",
+      "side": 1,
+      "message": "It\u0027s about both. We need to disallow all operations except BINDER_AFTER_FORK_IN_CHILD when proc-\u003etsk is NULL. binder_get_thread is called before both ioctl and poll, so making it fail in the proc-\u003etask\u003d\u003dNULL case is a natural way to enforce the proc-\u003etsk!\u003dNULL invariant for interacting with the binder object. We just need to punch one tiny hole in this scheme for BINDER_AFTER_FORK_IN_CHILD.",
+      "parentUuid": "0df425b1_770f7a3c",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbe96306_c83bf593",
         "filename": "include/uapi/linux/android/binder.h",
         "patchSetId": 1
