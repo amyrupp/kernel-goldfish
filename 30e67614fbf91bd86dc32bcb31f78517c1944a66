@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3ca6112f_b52a1d3e",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-11-18T18:06:30Z",
+      "side": 1,
+      "message": "Do we even need this? We have the hlist_node below which is for a singly-linked list. Maybe just change it\u0027s name to \"next_ref\" or something like that since it can\u0027t be on the freelist and node-\u003erefs list at the same time. (and I\u0027d prefer we use the linked-list helpers).",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf4fe3a3_06e5a4f2",
         "filename": "drivers/android/binder.c",
         "patchSetId": 1
@@ -119,6 +136,23 @@
       "side": 1,
       "message": "Ok, we\u0027ll see (if we do this for real). I agree with the principle, just seems more complex than it should be for what it is doing... but admittedly I haven\u0027t tried to simplify it (yet).",
       "parentUuid": "cfda62d2_398ed6f2",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809bc266_1af81239",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5321,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-11-18T18:06:30Z",
+      "side": 1,
+      "message": "Do we even need to handle the nr_needed_refs \u003e 0 case? This means one or more new refs were added when we dropped the lock for kzalloc(), but it seems like we can just use the ones that we got and skip the new ones -- they can be added by the child via the normal mechanism. That will be a rare case and won\u0027t make any difference to app startup times (the point of this series). It\u0027s exactly the same as if the new refs were added after returning from the ioctl(BINDER_BEFORE_FORK). We get no benefit from this complexity.\n\nThen you can fold binder_try_copy_refs_olocked() into this function (or just make it much simpler) and drop this loop.",
       "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
