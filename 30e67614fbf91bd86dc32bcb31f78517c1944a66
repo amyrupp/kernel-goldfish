@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "6d9b2899_ed19f4b6",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5321,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-12-05T01:32:28Z",
+      "side": 1,
+      "message": "Actually, maybe you just take a new \"proc-\u003eref_add_lock\" mutex for the whole copy process to prevent new refs from being added. It would also be taken in binder_inc_ref_for_node() in the allocation case...something like:\n\n  static int binder_inc_ref_for_node(...)  \n  ...\n\n  try_again:\n\tbinder_proc_lock(proc);\n\tref \u003d binder_get_ref_for_node_olocked(proc, node, NULL);\n\tif (!ref) {\n\t\tbinder_proc_unlock(proc);\n\t\tBUG_ON(new_ref); /* maybe too strong */\n\t\tmutex_lock(\u0026proc-\u003eref_add_lock);\n\t\tnew_ref \u003d kzalloc(sizeof(*ref), GFP_KERNEL);\n\t\tif (!new_ref)\n\t\t\treturn -ENOMEM;\n\t\tbinder_proc_lock(proc);\n\t\tref \u003d binder_get_ref_for_node_olocked(proc, node, new_ref);\n\t\tbinder_proc_unlock(proc);\n\t\tmutex_unlock(\u0026proc-\u003eref_add_lock);\n\t\tgoto try_again;\n\t}\n\n  ... \n\nRemoves the complexity for your copies and no need for a new \"AFTER_FORK\" op.",
+      "parentUuid": "31d1c04d_f186e125",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b372677_2ba89349",
         "filename": "drivers/android/binder.c",
         "patchSetId": 1
