@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "31d1c04d_f186e125",
+        "filename": "drivers/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5321,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-12-05T00:37:22Z",
+      "side": 1,
+      "message": "Regardless of what happens after BINDER_BEFORE_FORK and the actual fork, it\u0027s important that BINDER_BEFORE_FORK be consistent in itself. I don\u0027t think it\u0027s a good API if we spec it as copying some arbitrary (if you race) subset of the caller\u0027s refs just so that we can get rid of a loop. If we want to close the fork race you mention, we could have BINDER_BEFORE_FORK block new ref creation in the parent until it calls a new BINDER_AFTER_FORK_IN_PARENT operation that we define. This approach would also allow us to get rid of the reallocation loop.",
+      "parentUuid": "809bc266_1af81239",
+      "revId": "30e67614fbf91bd86dc32bcb31f78517c1944a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b372677_2ba89349",
         "filename": "drivers/android/binder.c",
         "patchSetId": 1
