@@ -121,4 +121,9 @@ config VIRT_WIFI
 	  This option adds support for ethernet connections to appear as if they
 	  are wifi connections through a special rtnetlink device.
 
+config VIRTIO_WIFI
+    tristate "VirtIO WiFi device based on Mac80211"
+    depends on MAC80211
+    ---help---
+	  This driver is a VirtIO driver to faciliate wireless testing. 
 endif # WLAN
