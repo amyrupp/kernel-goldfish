@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f391a756_998e31a9",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-02-25T21:52:07Z",
+      "side": 1,
+      "message": "It looks like we kfree(vqs) in both error and non-error cases. Can we allocate vqs on stack instead?",
+      "range": {
+        "startLine": 661,
+        "startChar": 2,
+        "endLine": 661,
+        "endChar": 13
+      },
+      "revId": "2dfa2ddcba12425a5fd1489ea7da054b3e1addd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
