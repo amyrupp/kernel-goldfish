@@ -68,6 +68,23 @@
       "revId": "2dfa2ddcba12425a5fd1489ea7da054b3e1addd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91a836eb_0f1238fd",
+        "filename": "drivers/net/wireless/virtio_wifi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-02-25T22:19:51Z",
+      "side": 1,
+      "message": "Is this included from somewhere else outside of virtio_wifi.c?",
+      "revId": "2dfa2ddcba12425a5fd1489ea7da054b3e1addd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
