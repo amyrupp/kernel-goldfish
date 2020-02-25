@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "8ac54c85_941fe85b",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-02-25T22:04:04Z",
+      "side": 1,
+      "message": "I don\u0027t think you can have printk in your driver.",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 8
+      },
+      "revId": "2dfa2ddcba12425a5fd1489ea7da054b3e1addd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03a56814_40fc0704",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-02-25T22:04:04Z",
+      "side": 1,
+      "message": "I looks like this cycle ends here only with err\u003d\u003d0.",
+      "range": {
+        "startLine": 325,
+        "startChar": 27,
+        "endLine": 325,
+        "endChar": 28
+      },
+      "revId": "2dfa2ddcba12425a5fd1489ea7da054b3e1addd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f391a756_998e31a9",
         "filename": "drivers/net/wireless/virtio_wifi.c",
         "patchSetId": 3
