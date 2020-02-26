@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ca80c33_41e325b1",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2020-02-26T00:43:46Z",
+      "side": 1,
+      "message": "Will do. still WIP.",
+      "parentUuid": "8ac54c85_941fe85b",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 8
+      },
+      "revId": "2dfa2ddcba12425a5fd1489ea7da054b3e1addd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03a56814_40fc0704",
         "filename": "drivers/net/wireless/virtio_wifi.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-25T22:04:04Z",
       "side": 1,
       "message": "I looks like this cycle ends here only with err\u003d\u003d0.",
+      "range": {
+        "startLine": 325,
+        "startChar": 27,
+        "endLine": 325,
+        "endChar": 28
+      },
+      "revId": "2dfa2ddcba12425a5fd1489ea7da054b3e1addd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce455073_bd084051",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2020-02-26T00:43:46Z",
+      "side": 1,
+      "message": "rq-\u003evq-\u003enum_free is updated in virtqueue_add_inbuf.",
+      "parentUuid": "03a56814_40fc0704",
       "range": {
         "startLine": 325,
         "startChar": 27,
@@ -82,6 +130,24 @@
       "writtenOn": "2020-02-25T22:19:51Z",
       "side": 1,
       "message": "Is this included from somewhere else outside of virtio_wifi.c?",
+      "revId": "2dfa2ddcba12425a5fd1489ea7da054b3e1addd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79fa41c3_006e5b6a",
+        "filename": "drivers/net/wireless/virtio_wifi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2020-02-26T00:43:46Z",
+      "side": 1,
+      "message": "No it is not yet.",
+      "parentUuid": "91a836eb_0f1238fd",
       "revId": "2dfa2ddcba12425a5fd1489ea7da054b3e1addd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
