@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75508257_494a6018",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-29T01:48:21Z",
+      "side": 1,
+      "message": "nit: const?",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf39532_273fc9d2",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-29T01:48:21Z",
+      "side": 1,
+      "message": "nit: field looks unused.",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 15
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99ac8ab5_57c41456",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-29T01:48:21Z",
+      "side": 1,
+      "message": "nit: field looks unused.",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346a0940_e7371aec",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-29T01:48:21Z",
+      "side": 1,
+      "message": "Should this be freeing the buffers?\n\nExample: https://elixir.bootlin.com/linux/v5.5.7/source/drivers/virtio/virtio_input.c#L97\n\nvirtqueue_get_buf also mentions it can\u0027t be used concurrently with other operations ( https://elixir.bootlin.com/linux/v5.5.7/source/drivers/virtio/virtio_ring.c#L1888 ) so using a lock like the above example also seems valuable.",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 13
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b893b23_8ed7b736",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-29T01:48:21Z",
+      "side": 1,
+      "message": "Using ieee80211_stop_queues already seems like the right solution to the queue filling up; if the host isn\u0027t picking up anything off the queues, the guest can\u0027t fix it so informing the mac80211 subsystem it can\u0027t accept more packets is right.\n\nThe alternative is to start dropping packets when the queues fill up, but I don\u0027t know if it\u0027s possible to \"steal back\" buffers placed in the output queue.",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 48
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3209c94b_c88d79ab",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-29T01:48:21Z",
+      "side": 1,
+      "message": "virtqueue_kick also says it needs to be synchronized with other virtqueue operations:\nhttps://elixir.bootlin.com/linux/v5.5.7/source/drivers/virtio/virtio_ring.c#L1864",
+      "range": {
+        "startLine": 285,
+        "startChar": 2,
+        "endLine": 285,
+        "endChar": 25
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6268382_7e7d03a9",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-29T01:48:21Z",
+      "side": 1,
+      "message": "Should also be synchronized: https://elixir.bootlin.com/linux/v5.5.7/source/drivers/virtio/virtio_ring.c#L1775",
+      "range": {
+        "startLine": 318,
+        "startChar": 8,
+        "endLine": 318,
+        "endChar": 27
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba60c12a_4b4f8e95",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-29T01:48:21Z",
+      "side": 1,
+      "message": "Are these intended to be mutable? Don\u0027t understand why the virtwifi_info struct needs a copy of these, can the pointers into global memory be used instead?",
+      "range": {
+        "startLine": 693,
+        "startChar": 1,
+        "endLine": 697,
+        "endChar": 59
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
