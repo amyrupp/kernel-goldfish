@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a67b9d04_fcb6c38f",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2020-03-05T00:53:57Z",
+      "side": 1,
+      "message": "will do.",
+      "parentUuid": "75508257_494a6018",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbf39532_273fc9d2",
         "filename": "drivers/net/wireless/virtio_wifi.c",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef395f0a_8eadcc88",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2020-03-05T00:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf39532_273fc9d2",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 15
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ea8064b3_25e0df54",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2020-03-05T00:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99ac8ab5_57c41456",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "346a0940_e7371aec",
         "filename": "drivers/net/wireless/virtio_wifi.c",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "397451bf_3931d77f",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2020-03-05T00:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "346a0940_e7371aec",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 13
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -183,6 +279,30 @@
       "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffad7c3d_93cc89da",
+        "filename": "drivers/net/wireless/virtio_wifi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2020-03-05T00:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba60c12a_4b4f8e95",
+      "range": {
+        "startLine": 693,
+        "startChar": 1,
+        "endLine": 697,
+        "endChar": 59
+      },
+      "revId": "c2c9d7d7c64d2ff05fb40d19c02c216db33ca0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
