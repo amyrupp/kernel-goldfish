@@ -16,6 +16,23 @@
       "message": "From Chat:\n\nryepishev\u003e I noticed kernel-goldfish has force push permission on refs/heads/* - do you usually use that permission or you are going through review process generally (refs/for/...)\n\nrkir\u003e We go through the review process. I have never used force submission.",
       "revId": "9f2d5402329ff26ff1fb1c758af0f600554e7f76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "432fe160_7c71810e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1895570
+      },
+      "writtenOn": "2022-07-13T18:34:51Z",
+      "side": 1,
+      "message": "From delphij@: hmm I don\u0027t think they need these permissions\nwhat they need to do is that they would need a side branch where they have full push access with force\n\nI am going to proceed with the current change for now.",
+      "revId": "9f2d5402329ff26ff1fb1c758af0f600554e7f76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
