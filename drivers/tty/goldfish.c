@@ -27,13 +27,27 @@
 #include <linux/mm.h>
 #include <linux/dma-mapping.h>
 #include <linux/serial_core.h>
+#include <linux/of.h>
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 enum {
 	/* Goldfish tty register's offsets */
 	GOLDFISH_TTY_PUT_CHAR		= 0x00,
 	GOLDFISH_TTY_BYTES_READY	= 0x04,
 	GOLDFISH_TTY_CMD		= 0x08,
+=======
+/* Goldfish tty register's offsets */
+enum {
+	GOLDFISH_TTY_REG_BYTES_READY	= 0x04,
+	GOLDFISH_TTY_REG_CMD		= 0x08,
+	GOLDFISH_TTY_REG_DATA_PTR	= 0x10,
+	GOLDFISH_TTY_REG_DATA_LEN	= 0x14,
+	GOLDFISH_TTY_REG_DATA_PTR_HIGH	= 0x18,
+	GOLDFISH_TTY_REG_VERSION	= 0x20,
+};
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	GOLDFISH_TTY_DATA_PTR		= 0x10,
 	GOLDFISH_TTY_DATA_LEN		= 0x14,
 	GOLDFISH_TTY_DATA_PTR_HIGH	= 0x18,
@@ -41,6 +55,10 @@ enum {
 	GOLDFISH_TTY_VERSION		= 0x20,
 
 	/* Goldfish tty commands */
+=======
+/* Goldfish tty commands */
+enum {
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	GOLDFISH_TTY_CMD_INT_DISABLE	= 0,
 	GOLDFISH_TTY_CMD_INT_ENABLE	= 1,
 	GOLDFISH_TTY_CMD_WRITE_BUFFER	= 2,
@@ -85,28 +103,62 @@ static void do_rw_io(struct goldfish_tty *qtty,
 	spin_unlock_irqrestore(&qtty->lock, irq_flags);
 }
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 static inline void goldfish_tty_rw(
 	struct goldfish_tty *qtty,
 	unsigned long address,
 	unsigned count,
 	int is_write)
+=======
+static void goldfish_tty_rw(struct goldfish_tty *qtty,
+			    const void *address_ptr,
+			    unsigned int count,
+			    int is_write)
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 {
 	dma_addr_t dma_handle;
 	enum dma_data_direction dma_dir;
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
+=======
+	uintptr_t address;
+
+	address = (uintptr_t)address_ptr;
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	dma_dir = (is_write ? DMA_TO_DEVICE : DMA_FROM_DEVICE);
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	if (qtty->version) {
 		/* Goldfish TTY for Ranchu platform uses
+=======
+	if (qtty->version > 0) {
+		/*
+		 * Goldfish TTY for Ranchu platform uses
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 		 * physical addresses and DMA for read/write operations
 		 */
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 		unsigned long address_end = address + count;
 		while (address < address_end) {
 			unsigned long page_end = (address & PAGE_MASK) + PAGE_SIZE;
 			unsigned long next     = page_end < address_end ? page_end
 									: address_end;
 			unsigned long avail    = next - address;
+=======
+		uintptr_t address_end = address + count;
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 			/* Map the buffer's virtual address to the DMA address
+=======
+		while (address < address_end) {
+			uintptr_t page_end = (address & PAGE_MASK) + PAGE_SIZE;
+			uintptr_t next     = page_end < address_end ?
+						page_end : address_end;
+			uintptr_t avail    = next - address;
+
+			/*
+			 * Map the buffer's virtual address to the DMA address
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 			 * so the buffer can be accessed by the device.
 			 */
 			dma_handle = dma_map_single(qtty->dev, (void *)address,
@@ -139,16 +191,14 @@ static void goldfish_tty_do_write(int line, const char *buf,
 				  unsigned int count)
 {
 	struct goldfish_tty *qtty = &goldfish_ttys[line];
-	unsigned long address = (unsigned long)(void *)buf;
 
-	goldfish_tty_rw(qtty, address, count, 1);
+	goldfish_tty_rw(qtty, buf, count, 1);
 }
 
 static irqreturn_t goldfish_tty_interrupt(int irq, void *dev_id)
 {
 	struct goldfish_tty *qtty = dev_id;
 	void __iomem *base = qtty->base;
-	unsigned long address;
 	unsigned char *buf;
 	u32 count;
 
@@ -157,9 +207,7 @@ static irqreturn_t goldfish_tty_interrupt(int irq, void *dev_id)
 		return IRQ_NONE;
 
 	count = tty_prepare_flip_string(&qtty->port, &buf, count);
-
-	address = (unsigned long)(void *)buf;
-	goldfish_tty_rw(qtty, address, count, 0);
+	goldfish_tty_rw(qtty, buf, count, 0);
 
 	tty_schedule_flip(&qtty->port);
 	return IRQ_HANDLED;
@@ -181,6 +229,7 @@ static void goldfish_tty_shutdown(struct tty_port *port)
 static int goldfish_tty_open(struct tty_struct *tty, struct file *filp)
 {
 	struct goldfish_tty *qtty = &goldfish_ttys[tty->index];
+
 	return tty_port_open(&qtty->port, tty, filp);
 }
 
@@ -210,7 +259,12 @@ static int goldfish_tty_chars_in_buffer(struct tty_struct *tty)
 {
 	struct goldfish_tty *qtty = &goldfish_ttys[tty->index];
 	void __iomem *base = qtty->base;
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	return readl(base + GOLDFISH_TTY_BYTES_READY);
+=======
+
+	return readl(base + GOLDFISH_TTY_REG_BYTES_READY);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 }
 
 static void goldfish_tty_console_write(struct console *co, const char *b, unsigned count)

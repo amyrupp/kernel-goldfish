@@ -1,4 +1,5 @@
 ARCH=arm64
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 BRANCH=aarch64
 
 CLANG_TRIPLE=aarch64-linux-gnu-
@@ -6,6 +7,15 @@ CROSS_COMPILE=aarch64-linux-androidkernel-
 LINUX_GCC_CROSS_COMPILE_PREBUILTS_BIN=prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin
 
 FILES="
+=======
+
+CLANG_TRIPLE=aarch64-linux-gnu-
+CROSS_COMPILE=aarch64-linux-androidkernel-
+LINUX_GCC_CROSS_COMPILE_PREBUILTS_BIN=prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin
+
+FILES="
+arch/arm64/boot/Image
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 arch/arm64/boot/Image.gz
 vmlinux
 System.map

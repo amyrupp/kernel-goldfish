@@ -47,6 +47,7 @@
  * exchange is properly mapped during a transfer.
  */
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
 #include <linux/spinlock.h>
@@ -62,6 +63,15 @@
 #include <linux/bug.h>
 #include <uapi/linux/goldfish/goldfish_dma.h>
 #include "goldfish_pipe_qemu.h"
+=======
+#include <linux/printk.h>
+#include <linux/dma-mapping.h>
+#include <linux/platform_device.h>
+#include <linux/types.h>
+#include <linux/kernel.h>
+#include <linux/bug.h>
+#include <uapi/linux/goldfish/goldfish_dma.h>
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 #include "goldfish_pipe.h"
 
 /*
@@ -70,13 +80,89 @@
  * Notes:
  *	version 2 was an intermediate release and isn't supported anymore.
  *	version 3 is goldfish_pipe_v2 without DMA support.
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
  *	version 4 (current) is goldfish_pipe_v2 with DMA support.
+=======
+	version 4 (current) is goldfish_pipe_v2 with DMA support.
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
  */
 enum {
 	PIPE_DRIVER_VERSION = 4,
 	PIPE_CURRENT_DEVICE_VERSION = 2
 };
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
+=======
+/* IMPORTANT: The following constants must match the ones used and defined
+ * in external/qemu/hw/goldfish_pipe.c in the Android source tree.
+ */
+
+/* List of bitflags returned in status of CMD_POLL command */
+enum PipePollFlags {
+	PIPE_POLL_IN	= 1 << 0,
+	PIPE_POLL_OUT	= 1 << 1,
+	PIPE_POLL_HUP	= 1 << 2
+};
+
+/*
+ * Possible status values used to signal errors - see
+ * goldfish_pipe_error_convert
+ */
+enum PipeErrors {
+	PIPE_ERROR_INVAL  = -1,
+	PIPE_ERROR_AGAIN  = -2,
+	PIPE_ERROR_NOMEM  = -3,
+	PIPE_ERROR_IO     = -4
+};
+
+/* Bit-flags used to signal events from the emulator */
+enum PipeWakeFlags {
+	PIPE_WAKE_CLOSED = BIT(0),  /* emulator closed pipe */
+	PIPE_WAKE_READ   = BIT(1),  /* pipe can now be read from */
+	PIPE_WAKE_WRITE  = BIT(2),  /* pipe can now be written to */
+};
+
+/* Bit flags for the 'flags' field */
+enum PipeFlagsBits {
+	BIT_CLOSED_ON_HOST = 0,  /* pipe closed by host */
+	BIT_WAKE_ON_WRITE  = 1,  /* want to be woken on writes */
+	BIT_WAKE_ON_READ   = 2,  /* want to be woken on reads */
+};
+
+enum PipeRegs {
+	PIPE_REG_CMD = 0,
+
+	PIPE_REG_SIGNAL_BUFFER_HIGH = 4,
+	PIPE_REG_SIGNAL_BUFFER = 8,
+	PIPE_REG_SIGNAL_BUFFER_COUNT = 12,
+
+	PIPE_REG_OPEN_BUFFER_HIGH = 20,
+	PIPE_REG_OPEN_BUFFER = 24,
+
+	PIPE_REG_VERSION = 36,
+
+	PIPE_REG_GET_SIGNALLED = 48,
+};
+
+enum PipeCmdCode {
+	PIPE_CMD_OPEN = 1,	/* to be used by the pipe device itself */
+	PIPE_CMD_CLOSE,
+	PIPE_CMD_POLL,
+	PIPE_CMD_WRITE,
+	PIPE_CMD_WAKE_ON_WRITE,
+	PIPE_CMD_READ,
+	PIPE_CMD_WAKE_ON_READ,
+
+	/*
+	 * TODO(zyy): implement a deferred read/write execution to allow
+	 * parallel processing of pipe operations on the host.
+	*/
+	PIPE_CMD_WAKE_ON_DONE_IO,
+	PIPE_CMD_DMA_HOST_MAP,
+	PIPE_CMD_DMA_HOST_UNMAP,
+};
+
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 enum {
 	MAX_BUFFERS_PER_COMMAND = 336,
 	MAX_SIGNALLED_PIPES = 64,
@@ -190,14 +276,18 @@ struct goldfish_pipe {
 
 	/* Pointer to the parent goldfish_pipe_dev instance */
 	struct goldfish_pipe_dev *dev;
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 
 	/* A buffer of pages, too large to fit into a stack frame */
 	struct page *pages[MAX_BUFFERS_PER_COMMAND];
 
+=======
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	/* Holds information about reserved DMA region for this pipe */
 	struct goldfish_dma_context *dma;
 };
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 /* The global driver data. Holds a reference to the i/o page used to
  * communicate with the emulator, and a wake queue for blocked tasks
  * waiting to be awoken.
@@ -205,7 +295,11 @@ struct goldfish_pipe {
 struct goldfish_pipe_dev {
 	/* Needed for 'remove' */
 	struct goldfish_pipe_dev_base super;
+=======
+struct goldfish_pipe_dev goldfish_pipe_dev;
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	/*
 	 * Global device spinlock. Protects the following members:
 	 *  - pipes, pipes_capacity
@@ -255,6 +349,10 @@ struct goldfish_pipe_dev {
 
 static int goldfish_pipe_cmd_locked(struct goldfish_pipe *pipe,
 				    enum PipeCmdCode cmd)
+=======
+static int goldfish_pipe_cmd_locked(
+	struct goldfish_pipe *pipe, enum PipeCmdCode cmd)
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 {
 	pipe->command_buffer->cmd = cmd;
 	/* failure by default */
@@ -269,7 +367,13 @@ static int goldfish_pipe_cmd(struct goldfish_pipe *pipe, enum PipeCmdCode cmd)
 
 	if (mutex_lock_interruptible(&pipe->lock))
 		return PIPE_ERROR_IO;
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	status = goldfish_pipe_cmd_locked(pipe, cmd);
+=======
+
+	status = goldfish_pipe_cmd_locked(pipe, cmd);
+
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	mutex_unlock(&pipe->lock);
 	return status;
 }
@@ -372,6 +476,7 @@ static void populate_rw_params(struct page **pages,
 }
 
 static int transfer_max_buffers(struct goldfish_pipe *pipe,
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 				unsigned long address,
 				unsigned long address_end,
 				int is_write,
@@ -379,6 +484,11 @@ static int transfer_max_buffers(struct goldfish_pipe *pipe,
 				unsigned int last_page_size,
 				s32 *consumed_size,
 				int *status)
+=======
+	unsigned long address, unsigned long address_end, int is_write,
+	unsigned long last_page, unsigned int last_page_size,
+	s32 *consumed_size, int *status)
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 {
 	unsigned long first_page = address & PAGE_MASK;
 	unsigned int iter_last_page_size;
@@ -401,26 +511,48 @@ static int transfer_max_buffers(struct goldfish_pipe *pipe,
 			   pipe->command_buffer);
 
 	/* Transfer the data */
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	*status = goldfish_pipe_cmd_locked(pipe,
 				is_write ? PIPE_CMD_WRITE : PIPE_CMD_READ);
+=======
+	*status = goldfish_pipe_cmd_locked(
+		pipe,
+		is_write ? PIPE_CMD_WRITE : PIPE_CMD_READ);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
 	*consumed_size = pipe->command_buffer->rw_params.consumed_size;
 
 	release_user_pages(pipe->pages, pages_count, is_write, *consumed_size);
 
 	mutex_unlock(&pipe->lock);
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
+=======
+
+	release_user_pages(pages, pages_count, is_write, *consumed_size);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	return 0;
 }
 
 static int wait_for_host_signal(struct goldfish_pipe *pipe, int is_write)
 {
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	u32 wake_bit = is_write ? BIT_WAKE_ON_WRITE : BIT_WAKE_ON_READ;
 
 	set_bit(wake_bit, &pipe->flags);
+=======
+	u32 wakeBit = is_write ? BIT_WAKE_ON_WRITE : BIT_WAKE_ON_READ;
+	u32 cmdBit = is_write ? PIPE_CMD_WAKE_ON_WRITE : PIPE_CMD_WAKE_ON_READ;
+
+	set_bit(wakeBit, &pipe->flags);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
 	/* Tell the emulator we're going to wait for a wake event */
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	goldfish_pipe_cmd(pipe,
 		is_write ? PIPE_CMD_WAKE_ON_WRITE : PIPE_CMD_WAKE_ON_READ);
+=======
+	goldfish_pipe_cmd(pipe, cmdBit);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
 	while (test_bit(wake_bit, &pipe->flags)) {
 		if (wait_event_interruptible(pipe->wake_queue,
@@ -443,6 +575,7 @@ static ssize_t goldfish_pipe_read_write(struct file *filp,
 	int count = 0, ret = -EINVAL;
 	unsigned long address, address_end, last_page;
 	unsigned int last_page_size;
+	struct device *pdev_dev;
 
 	/* If the emulator already closed the pipe, no need to go further */
 	if (unlikely(test_bit(BIT_CLOSED_ON_HOST, &pipe->flags)))
@@ -459,6 +592,8 @@ static ssize_t goldfish_pipe_read_write(struct file *filp,
 	address_end = address + bufflen;
 	last_page = (address_end - 1) & PAGE_MASK;
 	last_page_size = ((address_end - 1) & ~PAGE_MASK) + 1;
+
+	pdev_dev = pipe->dev->pdev_dev;
 
 	while (address < address_end) {
 		s32 consumed_size;
@@ -492,8 +627,13 @@ static ssize_t goldfish_pipe_read_write(struct file *filp,
 			 * err.
 			 */
 			if (status != PIPE_ERROR_AGAIN)
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 				dev_err_ratelimited(pipe->dev->pdev_dev,
 					"backend error %d on %s\n",
+=======
+				dev_err_ratelimited(pdev_dev,
+					"goldfish_pipe: backend error %d on %s\n",
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 					status, is_write ? "write" : "read");
 			break;
 		}
@@ -560,26 +700,46 @@ static unsigned int goldfish_pipe_poll(struct file *filp, poll_table *wait)
 	return mask;
 }
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 static void signalled_pipes_add_locked(struct goldfish_pipe_dev *dev,
 				       u32 id, u32 flags)
+=======
+static int signalled_pipes_add_locked(struct goldfish_pipe_dev *dev,
+	u32 id, u32 flags)
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 {
 	struct goldfish_pipe *pipe;
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	if (WARN_ON(id >= dev->pipes_capacity))
 		return;
+=======
+	if (id >= dev->pipes_capacity)
+		return -EINVAL;
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
 	pipe = dev->pipes[id];
 	if (!pipe)
-		return;
+		return -ENXIO;
+
 	pipe->signalled_flags |= flags;
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	if (pipe->prev_signalled || pipe->next_signalled ||
 		dev->first_signalled_pipe == pipe)
 		return;	/* already in the list */
+=======
+	if (pipe->prev_signalled || pipe->next_signalled
+		|| dev->first_signalled_pipe == pipe)
+		return 0;  /* already in the list */
+
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	pipe->next_signalled = dev->first_signalled_pipe;
 	if (dev->first_signalled_pipe)
 		dev->first_signalled_pipe->prev_signalled = pipe;
 	dev->first_signalled_pipe = pipe;
+
+	return 0;
 }
 
 static void signalled_pipes_remove_locked(struct goldfish_pipe_dev *dev,
@@ -630,7 +790,12 @@ static void goldfish_interrupt_task(unsigned long dev_addr)
 	struct goldfish_pipe *pipe;
 	int wakes;
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	while ((pipe = signalled_pipes_pop_front(dev, &wakes)) != NULL) {
+=======
+	while ((pipe = signalled_pipes_pop_front(&goldfish_pipe_dev, &wakes)) !=
+			NULL) {
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 		if (wakes & PIPE_WAKE_CLOSED) {
 			pipe->flags = 1 << BIT_CLOSED_ON_HOST;
 		} else {
@@ -667,7 +832,11 @@ static irqreturn_t goldfish_pipe_interrupt(int irq, void *dev_id)
 	unsigned long flags;
 	struct goldfish_pipe_dev *dev = dev_id;
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	if (dev->super.deinit != &goldfish_pipe_device_deinit)
+=======
+	if (dev != &goldfish_pipe_dev)
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 		return IRQ_NONE;
 
 	/* Request the signalled pipes from the device */
@@ -740,7 +909,12 @@ static struct goldfish_pipe_dev *to_goldfish_pipe_dev(struct file *file)
  */
 static int goldfish_pipe_open(struct inode *inode, struct file *file)
 {
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	struct goldfish_pipe_dev *dev = to_goldfish_pipe_dev(file);
+=======
+	struct goldfish_pipe_dev *dev = &goldfish_pipe_dev;
+	struct device *pdev_dev;
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	unsigned long flags;
 	int id;
 	int status;
@@ -748,12 +922,18 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 	/* Allocate new pipe kernel object */
 	struct goldfish_pipe *pipe = kzalloc(sizeof(*pipe), GFP_KERNEL);
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	if (!pipe)
+=======
+	if (pipe == NULL)
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 		return -ENOMEM;
 
 	pipe->dev = dev;
 	mutex_init(&pipe->lock);
 	init_waitqueue_head(&pipe->wake_queue);
+
+	pdev_dev = dev->pdev_dev;
 
 	/*
 	 * Command buffer needs to be allocated on its own page to make sure
@@ -763,6 +943,10 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 	pipe->command_buffer =
 		(struct goldfish_pipe_command *)__get_free_page(GFP_KERNEL);
 	if (!pipe->command_buffer) {
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
+=======
+		dev_err(pdev_dev, "Could not alloc pipe command buffer!\n");
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 		status = -ENOMEM;
 		goto err_pipe;
 	}
@@ -771,6 +955,10 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 
 	id = get_free_pipe_id_locked(dev);
 	if (id < 0) {
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
+=======
+		dev_err(pdev_dev, "Could not get free pipe id!\n");
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 		status = id;
 		goto err_id_locked;
 	}
@@ -783,11 +971,27 @@ static int goldfish_pipe_open(struct inode *inode, struct file *file)
 	dev->buffers->open_command_params.rw_params_max_count =
 			MAX_BUFFERS_PER_COMMAND;
 	dev->buffers->open_command_params.command_buffer_ptr =
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 			(u64)(unsigned long)__pa(pipe->command_buffer);
+=======
+			(u64)__pa(pipe->command_buffer);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	status = goldfish_pipe_cmd_locked(pipe, PIPE_CMD_OPEN);
 	spin_unlock_irqrestore(&dev->lock, flags);
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	if (status < 0)
+=======
+	if (status < 0) {
+		dev_err(pdev_dev,
+			"Could not tell host of new pipe! status=%d\n",
+			status);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 		goto err_cmd;
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
+=======
+	}
+
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	pipe->dma = NULL;
 
 	/* All is done, save the pipe into the file's private data field */
@@ -816,6 +1020,7 @@ static void goldfish_pipe_dma_release_host(struct goldfish_pipe *pipe)
 	pdev_dev = pipe->dev->pdev_dev;
 
 	if (dma->dma_vaddr) {
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 		pipe->command_buffer->dma_maphost_params.dma_paddr =
 			dma->phys_begin;
 		pipe->command_buffer->dma_maphost_params.sz = dma->dma_size;
@@ -836,6 +1041,43 @@ static void goldfish_pipe_dma_release_guest(struct goldfish_pipe *pipe)
 				  dma->dma_vaddr,
 				  dma->phys_begin);
 		pipe->dev->dma_alloc_total -= dma->dma_size;
+=======
+		dev_dbg(pdev_dev, "Last ref for dma region @ 0x%llx\n",
+			dma->phys_begin);
+
+		pipe->command_buffer->dma_maphost_params.dma_paddr =
+			dma->phys_begin;
+		pipe->command_buffer->dma_maphost_params.sz = dma->dma_size;
+		goldfish_pipe_cmd(pipe, PIPE_CMD_DMA_HOST_UNMAP);
+	}
+
+	dev_dbg(pdev_dev,
+		"after delete of dma @ 0x%llx: alloc total %zu\n",
+		dma->phys_begin, pipe->dev->dma_alloc_total);
+}
+
+static void goldfish_pipe_dma_release_guest(struct goldfish_pipe *pipe)
+{
+	struct goldfish_dma_context *dma = pipe->dma;
+	struct device *pdev_dev;
+
+	if (!dma)
+		return;
+
+	pdev_dev = pipe->dev->pdev_dev;
+
+	if (dma->dma_vaddr) {
+		dma_free_coherent(
+				dma->pdev_dev,
+				dma->dma_size,
+				dma->dma_vaddr,
+				dma->phys_begin);
+		pipe->dev->dma_alloc_total -= dma->dma_size;
+
+		dev_dbg(pdev_dev,
+			"after delete of dma @ 0x%llx: alloc total %zu\n",
+			dma->phys_begin, pipe->dev->dma_alloc_total);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	}
 }
 
@@ -920,6 +1162,7 @@ static bool check_region_size_valid(size_t size)
 static int goldfish_pipe_dma_alloc_locked(struct goldfish_pipe *pipe)
 {
 	struct goldfish_dma_context *dma = pipe->dma;
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 
 	if (dma->dma_vaddr)
 		return 0;
@@ -1077,6 +1320,191 @@ static long goldfish_dma_ioctl_create_region(struct goldfish_pipe *pipe,
 
 static long goldfish_dma_ioctl(struct file *file, unsigned int cmd,
 			       unsigned long arg)
+=======
+	struct device *pdev_dev = pipe->dev->pdev_dev;
+
+	dev_dbg(pdev_dev, "%s: try alloc dma for pipe %p\n",
+			__func__, pipe);
+
+	if (dma->dma_vaddr) {
+		dev_dbg(pdev_dev, "%s: already alloced, return.\n",
+			__func__);
+		return 0;
+	}
+
+	dma->phys_begin = 0;
+	dma->dma_vaddr =
+		dma_alloc_coherent(
+				dma->pdev_dev,
+				dma->dma_size,
+				&dma->phys_begin,
+				GFP_KERNEL);
+	if (!dma->dma_vaddr)
+		return -ENOMEM;
+
+	dma->phys_end = dma->phys_begin + dma->dma_size;
+	pipe->dev->dma_alloc_total += dma->dma_size;
+
+	dev_dbg(pdev_dev, "%s: got v/p addrs "
+		"%p 0x%llx sz %zu total alloc %zu\n",
+		__func__,
+		dma->dma_vaddr,
+		dma->phys_begin,
+		dma->dma_size,
+		pipe->dev->dma_alloc_total);
+	pipe->command_buffer->dma_maphost_params.dma_paddr = dma->phys_begin;
+	pipe->command_buffer->dma_maphost_params.sz = dma->dma_size;
+	return goldfish_pipe_cmd_locked(pipe, PIPE_CMD_DMA_HOST_MAP);
+}
+
+static int goldfish_dma_mmap_locked(
+	struct goldfish_pipe *pipe, struct vm_area_struct *vma)
+{
+	struct goldfish_dma_context *dma = pipe->dma;
+	struct device *pdev_dev = pipe->dev->pdev_dev;
+	size_t sz_requested = vma->vm_end - vma->vm_start;
+	int status;
+
+	if (!check_region_size_valid(sz_requested)) {
+		dev_err(pdev_dev, "%s: bad size (%zu) requested\n", __func__,
+			sz_requested);
+		return -EINVAL;
+	}
+
+	dev_dbg(pdev_dev, "Mapping dma at 0x%llx\n", dma->phys_begin);
+
+	/* Alloc phys region if not allocated already. */
+	status = goldfish_pipe_dma_alloc_locked(pipe);
+	if (status)
+		return status;
+
+	status =
+		remap_pfn_range(
+				vma,
+				vma->vm_start,
+				dma->phys_begin >> PAGE_SHIFT,
+				sz_requested,
+				vma->vm_page_prot);
+	if (status < 0) {
+		dev_err(pdev_dev, "Cannot remap pfn range....\n");
+		return -EAGAIN;
+	}
+
+	vma->vm_ops = &goldfish_dma_vm_ops;
+	dev_dbg(pdev_dev, "goldfish_dma_mmap for host vaddr 0x%llx succeeded\n",
+		dma->phys_begin);
+
+	return 0;
+}
+
+/* When we call mmap() on a pipe fd, we obtain a pointer into
+ * the physically contiguous DMA region of the pipe device
+ * (Goldfish DMA).
+ */
+static int goldfish_dma_mmap(struct file *filp, struct vm_area_struct *vma)
+{
+	struct goldfish_pipe *pipe =
+		(struct goldfish_pipe *)(filp->private_data);
+	int status;
+
+	if (mutex_lock_interruptible(&pipe->lock))
+		return -ERESTARTSYS;
+
+	status = goldfish_dma_mmap_locked(pipe, vma);
+	mutex_unlock(&pipe->lock);
+	return status;
+}
+
+static int goldfish_pipe_dma_create_region(
+	struct goldfish_pipe *pipe, size_t size)
+{
+	struct goldfish_dma_context *dma =
+		kzalloc(sizeof(struct goldfish_dma_context), GFP_KERNEL);
+	struct device *pdev_dev = pipe->dev->pdev_dev;
+
+	if (dma) {
+		if (mutex_lock_interruptible(&pipe->lock)) {
+			kfree(dma);
+			return -ERESTARTSYS;
+		}
+
+		if (pipe->dma) {
+			mutex_unlock(&pipe->lock);
+			kfree(dma);
+			dev_err(pdev_dev, "The DMA region already allocated\n");
+			return -EBUSY;
+		}
+
+		dma->dma_size = size;
+		dma->pdev_dev = pipe->dev->pdev_dev;
+		pipe->dma = dma;
+		mutex_unlock(&pipe->lock);
+		return 0;
+	}
+
+	dev_err(pdev_dev, "Could not allocate DMA context info!\n");
+	return -ENOMEM;
+}
+
+static long goldfish_dma_ioctl_getoff(struct goldfish_pipe *pipe,
+	unsigned long arg)
+{
+	struct device *pdev_dev = pipe->dev->pdev_dev;
+	struct goldfish_dma_ioctl_info ioctl_data;
+	struct goldfish_dma_context *dma;
+
+	BUILD_BUG_ON(FIELD_SIZEOF(struct goldfish_dma_ioctl_info, phys_begin) <
+		FIELD_SIZEOF(struct goldfish_dma_context, phys_begin));
+
+	if (mutex_lock_interruptible(&pipe->lock)) {
+		dev_err(pdev_dev, "DMA_GETOFF: the pipe is not locked\n");
+		return -EACCES;
+	}
+
+	dma = pipe->dma;
+	if (dma) {
+		ioctl_data.phys_begin = dma->phys_begin;
+		ioctl_data.size = dma->dma_size;
+	} else {
+		ioctl_data.phys_begin = 0;
+		ioctl_data.size = 0;
+	}
+
+	if (copy_to_user((void __user *)arg, &ioctl_data,
+		sizeof(ioctl_data))) {
+		mutex_unlock(&pipe->lock);
+		return -EFAULT;
+	}
+
+	dev_dbg(pdev_dev,
+		"DMA_IOC_GETOFF: phys_begin=0x%llx size=%lld\n",
+		ioctl_data.phys_begin, ioctl_data.size);
+
+	mutex_unlock(&pipe->lock);
+	return 0;
+}
+
+static long goldfish_dma_ioctl_create_region(struct goldfish_pipe *pipe,
+	unsigned long arg)
+{
+	struct goldfish_dma_ioctl_info ioctl_data;
+
+	if (copy_from_user(&ioctl_data, (void __user *)arg, sizeof(ioctl_data)))
+		return -EFAULT;
+
+	if (!check_region_size_valid(ioctl_data.size)) {
+		dev_err(pipe->dev->pdev_dev,
+			"DMA_CREATE_REGION: bad size (%lld) requested\n",
+			ioctl_data.size);
+		return -EINVAL;
+	}
+
+	return goldfish_pipe_dma_create_region(pipe, ioctl_data.size);
+}
+
+static long goldfish_dma_ioctl(
+	struct file *file, unsigned int cmd, unsigned long arg)
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 {
 	struct goldfish_pipe *pipe =
 		(struct goldfish_pipe *)(file->private_data);
@@ -1108,8 +1536,28 @@ static const struct file_operations goldfish_pipe_fops = {
 	.compat_ioctl = goldfish_dma_ioctl,
 };
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 static void init_miscdevice(struct miscdevice *miscdev)
+=======
+static struct miscdevice goldfish_pipe_miscdev = {
+	.minor = MISC_DYNAMIC_MINOR,
+	.name = "goldfish_pipe",
+	.fops = &goldfish_pipe_fops,
+};
+
+
+static void write_pa_addr(void *addr, void __iomem *portl, void __iomem *porth)
 {
+	const unsigned long paddr = __pa(addr);
+
+	writel(paddr >> 32, porth);
+	writel((u32)paddr, portl);
+}
+
+static int goldfish_pipe_device_init_v2(struct platform_device *pdev)
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
+{
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	memset(miscdev, 0, sizeof(*miscdev));
 
 	miscdev->minor = MISC_DYNAMIC_MINOR;
@@ -1145,20 +1593,37 @@ int goldfish_pipe_device_v2_init(struct platform_device *pdev,
 	err = devm_request_irq(&pdev->dev, irq,
 			       goldfish_pipe_interrupt,
 			       IRQF_SHARED, DEVICE_NAME, dev);
+=======
+	struct goldfish_pipe_dev *dev = &goldfish_pipe_dev;
+	struct device *pdev_dev = &pdev->dev;
+	char *page;
+	int err;
+
+	err = devm_request_irq(pdev_dev, dev->irq, goldfish_pipe_interrupt,
+				IRQF_SHARED, "goldfish_pipe", dev);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	if (err) {
-		dev_err(&pdev->dev, "unable to allocate IRQ for v2\n");
+		dev_err(pdev_dev, "unable to allocate IRQ for v2\n");
 		return err;
 	}
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	init_miscdevice(&dev->miscdev);
 	err = misc_register(&dev->miscdev);
+=======
+	err = misc_register(&goldfish_pipe_miscdev);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	if (err) {
-		dev_err(&pdev->dev, "unable to register v2 device\n");
+		dev_err(pdev_dev, "unable to register v2 device\n");
 		return err;
 	}
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	dev->base = base;
 	dev->pdev_dev = &pdev->dev;
+=======
+	dev->pdev_dev = pdev_dev;
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	dev->first_signalled_pipe = NULL;
 	dev->pipes_capacity = INITIAL_PIPES_CAPACITY;
 	dev->pipes = kcalloc(dev->pipes_capacity, sizeof(*dev->pipes),
@@ -1174,31 +1639,58 @@ int goldfish_pipe_device_v2_init(struct platform_device *pdev,
 	 * needs to be contained in a single physical page. The easiest choice
 	 * is to just allocate a page and place the buffers in it.
 	 */
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	BUILD_BUG_ON(sizeof(struct goldfish_pipe_dev_buffers) > PAGE_SIZE);
 	dev->buffers = (struct goldfish_pipe_dev_buffers *)
 		__get_free_page(GFP_KERNEL);
 	if (!dev->buffers) {
+=======
+	BUILD_BUG_ON(sizeof(*dev->buffers) > PAGE_SIZE);
+	page = (char *)__get_free_page(GFP_KERNEL);
+	if (!page) {
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 		kfree(dev->pipes);
 		misc_deregister(&dev->miscdev);
 		return -ENOMEM;
 	}
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
+=======
+	dev->buffers = (struct goldfish_pipe_dev_buffers *)page;
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
 	/* Send the buffer addresses to the host */
 	write_pa_addr(&dev->buffers->signalled_pipe_buffers,
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 		      dev->base + PIPE_V2_REG_SIGNAL_BUFFER,
 		      dev->base + PIPE_V2_REG_SIGNAL_BUFFER_HIGH);
+=======
+		dev->base + PIPE_REG_SIGNAL_BUFFER,
+		dev->base + PIPE_REG_SIGNAL_BUFFER_HIGH);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 	writel(MAX_SIGNALLED_PIPES,
 	       dev->base + PIPE_V2_REG_SIGNAL_BUFFER_COUNT);
+=======
+	writel((u32)MAX_SIGNALLED_PIPES,
+		dev->base + PIPE_REG_SIGNAL_BUFFER_COUNT);
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
 	write_pa_addr(&dev->buffers->open_command_params,
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 		      dev->base + PIPE_V2_REG_OPEN_BUFFER,
 		      dev->base + PIPE_V2_REG_OPEN_BUFFER_HIGH);
 
 	platform_set_drvdata(pdev, dev);
+=======
+		dev->base + PIPE_REG_OPEN_BUFFER,
+		dev->base + PIPE_REG_OPEN_BUFFER_HIGH);
+
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	return 0;
 }
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 static int goldfish_pipe_device_deinit(void *raw_dev,
 				       struct platform_device *pdev)
 {
@@ -1208,6 +1700,111 @@ static int goldfish_pipe_device_deinit(void *raw_dev,
 	tasklet_kill(&dev->irq_tasklet);
 	kfree(dev->pipes);
 	free_page((unsigned long)dev->buffers);
+=======
+static void goldfish_pipe_device_deinit_v2(struct platform_device *pdev)
+{
+	misc_deregister(&goldfish_pipe_miscdev);
+	kfree(goldfish_pipe_dev.pipes);
+	free_page((unsigned long)goldfish_pipe_dev.buffers);
+}
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
+=======
+static int goldfish_pipe_probe(struct platform_device *pdev)
+{
+	int err;
+	struct resource *r;
+	struct goldfish_pipe_dev *dev = &goldfish_pipe_dev;
+	struct device *pdev_dev = &pdev->dev;
+
+	BUILD_BUG_ON(sizeof(struct goldfish_pipe_command) > PAGE_SIZE);
+
+	/* not thread safe, but this should not happen */
+	WARN_ON(dev->base != NULL);
+
+	spin_lock_init(&dev->lock);
+
+	r = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	if (r == NULL || resource_size(r) < PAGE_SIZE) {
+		dev_err(pdev_dev, "can't allocate i/o page\n");
+		return -EINVAL;
+	}
+	dev->base = devm_ioremap(pdev_dev, r->start, PAGE_SIZE);
+	if (dev->base == NULL) {
+		dev_err(pdev_dev, "ioremap failed\n");
+		return -EINVAL;
+	}
+
+	r = platform_get_resource(pdev, IORESOURCE_IRQ, 0);
+	if (r == NULL) {
+		err = -EINVAL;
+		goto error;
+	}
+	dev->irq = r->start;
+
+	/*
+	 * Exchange the versions with the host device
+	 *
+	 * Note: v1 driver used to not report its version, so we write it before
+	 *  reading device version back: this allows the host implementation to
+	 *  detect the old driver (if there was no version write before read).
+	 */
+	writel((u32)PIPE_DRIVER_VERSION, dev->base + PIPE_REG_VERSION);
+	dev->version = readl(dev->base + PIPE_REG_VERSION);
+	if (dev->version < PIPE_CURRENT_DEVICE_VERSION) {
+		/* initialize the old device version */
+		err = goldfish_pipe_device_init_v1(pdev);
+	} else {
+		/* Host device supports the new interface */
+		err = goldfish_pipe_device_init_v2(pdev);
+	}
+	if (!err)
+		return 0;
+
+error:
+	dev->base = NULL;
+	return err;
+}
+
+static int goldfish_pipe_remove(struct platform_device *pdev)
+{
+	struct goldfish_pipe_dev *dev = &goldfish_pipe_dev;
+
+	if (dev->version < PIPE_CURRENT_DEVICE_VERSION)
+		goldfish_pipe_device_deinit_v1(pdev);
+	else
+		goldfish_pipe_device_deinit_v2(pdev);
+	dev->base = NULL;
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 	return 0;
 }
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
+=======
+
+static const struct acpi_device_id goldfish_pipe_acpi_match[] = {
+	{ "GFSH0003", 0 },
+	{ },
+};
+MODULE_DEVICE_TABLE(acpi, goldfish_pipe_acpi_match);
+
+static const struct of_device_id goldfish_pipe_of_match[] = {
+	{ .compatible = "google,android-pipe", },
+	{},
+};
+MODULE_DEVICE_TABLE(of, goldfish_pipe_of_match);
+
+static struct platform_driver goldfish_pipe_driver = {
+	.probe = goldfish_pipe_probe,
+	.remove = goldfish_pipe_remove,
+	.driver = {
+		.name = "goldfish_pipe",
+		.of_match_table = goldfish_pipe_of_match,
+		.acpi_match_table = ACPI_PTR(goldfish_pipe_acpi_match),
+	}
+};
+
+module_platform_driver(goldfish_pipe_driver);
+MODULE_AUTHOR("David Turner <digit@google.com>");
+MODULE_LICENSE("GPL v2");
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)

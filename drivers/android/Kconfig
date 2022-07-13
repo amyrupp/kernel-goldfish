@@ -9,7 +9,7 @@ if ANDROID
 
 config ANDROID_BINDER_IPC
 	bool "Android Binder IPC Driver"
-	depends on MMU
+	depends on MMU && !M68K
 	default n
 	---help---
 	  Binder is used in Android for both communication between processes,
@@ -31,6 +31,7 @@ config ANDROID_BINDER_DEVICES
 	  created. Each binder device has its own context manager, and is
 	  therefore logically separated from the other devices.
 
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 config ANDROID_BINDER_IPC_32BIT
 	bool "Android Binder 32-bit support"
 	depends on !64BIT && ANDROID_BINDER_IPC
@@ -44,6 +45,8 @@ config ANDROID_BINDER_IPC_32BIT
 
 	  Note that enabling this will break newer Android user-space.
 
+=======
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 config ANDROID_BINDER_IPC_SELFTEST
 	bool "Android Binder IPC Driver Selftest"
 	depends on ANDROID_BINDER_IPC

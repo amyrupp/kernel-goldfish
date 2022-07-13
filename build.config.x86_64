@@ -1,5 +1,8 @@
 ARCH=x86_64
+<<<<<<< HEAD   (2207b2 Update our defconfigs)
 BRANCH=x86_64
+=======
+>>>>>>> BRANCH (875c0c Merge 4.4.302 into android-4.4-p)
 
 CLANG_TRIPLE=x86_64-linux-gnu-
 CROSS_COMPILE=x86_64-linux-androidkernel-
