@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4009b8cf_64a483ad",
+        "filename": "drivers/net/wireless/mac80211_hwsim.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3206,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2022-11-21T21:09:56Z",
+      "side": 1,
+      "message": "struct ieee80211_hdr *",
+      "range": {
+        "startLine": 3206,
+        "startChar": 8,
+        "endLine": 3206,
+        "endChar": 14
+      },
+      "revId": "0695e17fed6dbacdff65b99acdaca695927e1608",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
