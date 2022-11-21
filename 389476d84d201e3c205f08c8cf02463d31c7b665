@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3c4c0f_beb760a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2022-11-21T22:29:53Z",
+      "side": 1,
+      "message": "Used ./checkpatch.pl --fix-inplace to resolve the issue. Hopefully, it will pass this time.",
+      "revId": "389476d84d201e3c205f08c8cf02463d31c7b665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
