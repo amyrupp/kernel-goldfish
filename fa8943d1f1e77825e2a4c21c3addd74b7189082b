@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eabfa47b_575a64f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2022-11-21T22:24:31Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#39: FILE: drivers/net/wireless/mac80211_hwsim.c:3208:\n+\tif (ieee80211_is_beacon(hdr-\u003eframe_control) ||\n+\t\tieee80211_is_probe_resp(hdr-\u003eframe_control))\n\ntotal: 0 errors, 0 warnings, 1 checks, 18 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.",
+      "revId": "fa8943d1f1e77825e2a4c21c3addd74b7189082b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
