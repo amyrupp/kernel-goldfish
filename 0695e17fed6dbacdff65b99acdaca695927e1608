@@ -22,6 +22,30 @@
       },
       "revId": "0695e17fed6dbacdff65b99acdaca695927e1608",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4a3faa_0b4629d8",
+        "filename": "drivers/net/wireless/mac80211_hwsim.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3206,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2022-11-21T21:11:41Z",
+      "side": 1,
+      "message": "https://android.git.corp.google.com/kernel/goldfish/+/05d610af3e71a782fa28a1351b687da982d208ee%5E%21/#F0\n\nNot sure why the original author is doing that.",
+      "parentUuid": "4009b8cf_64a483ad",
+      "range": {
+        "startLine": 3206,
+        "startChar": 8,
+        "endLine": 3206,
+        "endChar": 14
+      },
+      "revId": "0695e17fed6dbacdff65b99acdaca695927e1608",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
