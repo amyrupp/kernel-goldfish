@@ -16,6 +16,24 @@
       "message": "Thanks Roman!\ndoes this need to merge into 4.4 as well ?",
       "revId": "fcbae589fc8abff21497fb6fbc34e637a591798c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678671f8_8b219ec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2023-03-13T16:34:02Z",
+      "side": 1,
+      "message": "4.4 is already updated (including the prebuilt in pi-emu-dev).\n\nhttps://android-review.git.corp.google.com/c/kernel/goldfish/+/2477979/1/arch/arm64/configs/arm64_ranchu_defconfig#399",
+      "parentUuid": "6214fc64_9e02b3dc",
+      "revId": "fcbae589fc8abff21497fb6fbc34e637a591798c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
