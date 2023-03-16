@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25740f1_29799bf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945845
+      },
+      "writtenOn": "2023-03-16T16:55:08Z",
+      "side": 1,
+      "message": "No objection here, but it might be nice to have a better explanation of the issue in the commit message, as its not immediately obvious what the issue is.",
+      "revId": "5d5ee12f468595c27d873c5ecc6689aac5ad436f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
