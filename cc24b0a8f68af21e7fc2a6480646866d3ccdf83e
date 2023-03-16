@@ -16,6 +16,24 @@
       "message": "Apologies, I don\u0027t mean to be a pain on this (and I may just be missing something as I\u0027m still working on my coffee).\n\nThis and the following change doesn\u0027t quite make sense to me. The order of entries/index in the dummy_heaps array shouldn\u0027t matter to userland, as they are being added to the system via ion_heap_create() (where the type and ids are specified properly which should then match the bitfield index used by userland).\n\nSo I\u0027m not sure how keeping the dummy_heaps array indexed the same but skipping calling ion_heap_create() would be any different. Have you validated this change does resolve the issue?\n\nI\u0027m a little worried the userland is just expecting ION_HEAP_TYPE_SYSTEM_CONTIG exists, and so it will fail either way.",
       "revId": "cc24b0a8f68af21e7fc2a6480646866d3ccdf83e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd69662f_a55a70a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2023-03-16T17:18:03Z",
+      "side": 1,
+      "message": "\u003e The order of entries/index in the dummy_heaps array shouldn\u0027t matter \n\nIt does, e.g. here: dummy_heaps[ION_HEAP_TYPE_CHUNK]",
+      "parentUuid": "fdc26e2f_6bed7302",
+      "revId": "cc24b0a8f68af21e7fc2a6480646866d3ccdf83e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
