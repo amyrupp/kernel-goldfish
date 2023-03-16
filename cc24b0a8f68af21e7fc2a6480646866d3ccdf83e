@@ -34,6 +34,24 @@
       "parentUuid": "fdc26e2f_6bed7302",
       "revId": "cc24b0a8f68af21e7fc2a6480646866d3ccdf83e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d582998_7c3c1555",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1945845
+      },
+      "writtenOn": "2023-03-16T17:25:12Z",
+      "side": 1,
+      "message": "Oh! I see it, apologies. The driver *itself* is using the types to index into the dummy_heaps array. Sorry, the reference to the uapi header and rebuilding userland made me think it was a problem with userspace. \n\nThanks for the extra explanation!",
+      "parentUuid": "cd69662f_a55a70a1",
+      "revId": "cc24b0a8f68af21e7fc2a6480646866d3ccdf83e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
