@@ -70,6 +70,24 @@
       "parentUuid": "9d582998_7c3c1555",
       "revId": "cc24b0a8f68af21e7fc2a6480646866d3ccdf83e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae481d9_7299e8c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1945845
+      },
+      "writtenOn": "2023-03-16T18:19:38Z",
+      "side": 1,
+      "message": "Right, The uapi has to stay fixed. I just wasn\u0027t understanding the issue was the driver\u0027s indexing. Thanks again for walking me through it. :)",
+      "parentUuid": "0f28f519_d4f8396f",
+      "revId": "cc24b0a8f68af21e7fc2a6480646866d3ccdf83e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
