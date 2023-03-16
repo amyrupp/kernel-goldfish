@@ -52,6 +52,24 @@
       "parentUuid": "cd69662f_a55a70a1",
       "revId": "cc24b0a8f68af21e7fc2a6480646866d3ccdf83e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f28f519_d4f8396f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2023-03-16T17:28:12Z",
+      "side": 1,
+      "message": "The problem with userspace is that removing `ION_HEAP_TYPE_SYSTEM_CONTIG` will shift all indexes after, so if userspace uses `ION_HEAP_TYPE_CHUNK` it will mismatch with the kernel (unless we update the header and rebuild the userspace).",
+      "parentUuid": "9d582998_7c3c1555",
+      "revId": "cc24b0a8f68af21e7fc2a6480646866d3ccdf83e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
