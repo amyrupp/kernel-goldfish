@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef20f20d_6959e75d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130703
+      },
+      "writtenOn": "2023-03-31T09:02:00Z",
+      "side": 1,
+      "message": "Just a heads up: preserving authorship instead of claiming that something was done by someone else should happen, especially if it\u0027s not a random person not familiar with git...\nAnd since there was already an existing commit, one could also use the original commit message and change-id and just add stuff like the bug id etc to id...",
+      "revId": "df2282fe1b3fcc2b0b31d5e49c73972ed12b4a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
