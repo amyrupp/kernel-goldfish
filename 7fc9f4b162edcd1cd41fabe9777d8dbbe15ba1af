@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3d1b4e_bc2bb94b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2023-04-28T18:53:41Z",
+      "side": 1,
+      "message": "Can you diff .config to check what options are needed? I guess most options here are already enabled indirectly or by default or have no effect at all.",
+      "revId": "7fc9f4b162edcd1cd41fabe9777d8dbbe15ba1af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
